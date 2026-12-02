@@ -7,7 +7,7 @@
 | **Status** | Backlog (drafted) |
 | **Priority** | P0 |
 | **Version** | V1.0 |
-| **Blocked By** | F3-T1 |
+| **Blocked By** | — |
 | **Started** | — |
 | **Completed** | — |
 | **Feature Doc** | — |
