@@ -35,9 +35,10 @@ A Gradle build that every later task stands on: pinned toolchain, one version ca
 
 **Acceptance Criteria:**
 - [ ] Gradle wrapper pinned with its SHA-256; JDK 17 minimum; `gradle/libs.versions.toml` holds every version, each verified on a stated date
-- [ ] Convention plugins: JVM library, Android library, Compose, feature, application; Kotlin warnings are errors; explicit API mode in libraries
+- [ ] Convention plugins: JVM library, Android library, Compose, feature, application; Kotlin warnings are errors; explicit API mode in libraries, **proved in an Android library too** (the draft enables it only `if (this is KotlinProjectExtension)`, unverified under AGP's built-in Kotlin)
 - [ ] Module boundaries enforced while Gradle configures (`ModuleRules.kt`); proved by adding a forbidden dependency and seeing the build fail, then removing it
 - [ ] Source rules (`checkSourceRules`) wired into `check`; proved by a deliberate violation
+- [ ] A file-length rule (200 lines for production Kotlin files) in `checkSourceRules`: detekt has no per-file length rule (`docs/architecture/coding-standards.md`)
 - [ ] Spotless (ktlint), detekt, Android Lint run in `./gradlew check`, all green
 - [ ] CI workflow: `assemble` every brand variant, `check`
 - [ ] Configuration cache on and reused
