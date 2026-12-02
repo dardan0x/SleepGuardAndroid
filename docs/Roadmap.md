@@ -7,13 +7,13 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 | # | Feature | Status | Tasks | Notes |
 |---|---------|--------|-------|-------|
 | F0 | Process and trackers | Done | 1/1 | Workflow, templates, tracker, roadmap, session log |
-| F1 | Research and architecture proposal | In Review | 0/1 | `ARCHITECTURE_PLAN.md` and `RESEARCH.md`: the iOS analysis, verified versions, references, decisions, self-critique. **Needs the owner's approval** before F2 |
+| F1 | Research and architecture proposal | Done | 1/1 | `ARCHITECTURE_PLAN.md` and `RESEARCH.md`: the iOS analysis, verified versions, references, decisions, self-critique. Approved 2026-12-02 |
 
 ## M1 — Architecture
 
 | # | Feature | Status | Tasks | Notes |
 |---|---------|--------|-------|-------|
-| F2 | Architecture docs and ADRs | Backlog | 0/1 | `docs/architecture/*` and `decision-records/`, from the approved proposal |
+| F2 | Architecture docs and ADRs | In Progress | 0/1 | `docs/architecture/*` and `decision-records/`, from the approved proposal |
 | F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | Backlog | 0/1 | The rules, the skills and plugins chosen in F1, project hooks |
 
 ## M2 — Foundation and the reference slice

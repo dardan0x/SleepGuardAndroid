@@ -4,11 +4,11 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Backlog |
+| **Status** | In Progress |
 | **Priority** | P0 |
 | **Version** | V1.0 |
-| **Blocked By** | F1-T1 (owner's approval) |
-| **Started** | — |
+| **Blocked By** | — |
+| **Started** | 2026-12-02 |
 | **Completed** | — |
 | **Feature Doc** | — |
 
@@ -20,7 +20,7 @@ The approved proposal becomes the reference a senior Android engineer can build 
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F2-T1 | Architecture docs and ADRs | Docs | Backlog | F1-T1 | docs/architecture | — | — |
+| F2-T1 | Architecture docs and ADRs | Docs | In Progress | F1-T1 | docs/architecture | 2026-12-02 | — |
 
 ## Task Details
 
@@ -28,9 +28,9 @@ The approved proposal becomes the reference a senior Android engineer can build 
 
 | Field | Value |
 |-------|-------|
-| Arch Ref | `docs/ARCHITECTURE_PLAN.md` (approved) |
-| Status | Backlog |
-| Started | — |
+| Arch Ref | `docs/ARCHITECTURE_PLAN.md` (approved; kept local), `docs/RESEARCH.md` |
+| Status | In Progress |
+| Started | 2026-12-02 |
 | Completed | — |
 
 **Acceptance Criteria:**

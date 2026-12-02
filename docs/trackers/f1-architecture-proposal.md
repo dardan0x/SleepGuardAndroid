@@ -4,13 +4,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In Review (awaiting approval) |
+| **Status** | Done |
 | **Priority** | P0 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
 | **Started** | 2026-12-02 |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Completed** | 2026-12-02 |
+| **Feature Doc** | [f1-architecture-proposal.md](../features/f1-architecture-proposal.md) |
 
 ## Summary
 
@@ -20,7 +20,7 @@ One reviewed proposal for the whole Android architecture (`ARCHITECTURE_PLAN.md`
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F1-T1 | Research and architecture proposal | Docs | In Review | F0-T1 | docs | 2026-12-02 | — |
+| F1-T1 | Research and architecture proposal | Docs | Done | F0-T1 | docs | 2026-12-02 | 2026-12-02 |
 
 ## Task Details
 
@@ -29,9 +29,9 @@ One reviewed proposal for the whole Android architecture (`ARCHITECTURE_PLAN.md`
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/RESEARCH.md` |
-| Status | In Review |
+| Status | Done |
 | Started | 2026-12-02 |
-| Completed | — |
+| Completed | 2026-12-02 |
 
 **Acceptance Criteria:**
 - [x] `docs/RESEARCH.md`: every version checked against its repository on a stated date; every reference project inspected in its source (commit date, what was read); every Claude Code skill/plugin/MCP verified to exist
@@ -40,13 +40,13 @@ One reviewed proposal for the whole Android architecture (`ARCHITECTURE_PLAN.md`
 - [x] Open decisions for the owner are listed, each with a recommendation
 - [x] The proposed F2–F7 scope matches the plan (trackers corrected if not)
 - [x] The drafted code is checked against the plan; differences listed for F4–F6
-- [ ] **The owner approves the proposal** (or the requested changes are made)
+- [x] **The owner approves the proposal**: pull request #1 merged 2026-12-02. The answers to its open decisions (§ R) are collected at the start of F2-T1
 
 **Prompt Used:**
 "Research, Architect and Initialize SleepGuardAndroid" (sections 1–17: research, architecture, docs, CLAUDE.md, minimal app), narrowed by the owner to "F0 + F1, then stop": the research and the proposal, nothing built.
 
 **Notes:**
-- Done except the approval. Decisions for the owner: `ARCHITECTURE_PLAN.md` § R (11 items, each with a recommendation).
+- Decisions for the owner: `ARCHITECTURE_PLAN.md` § R (11 items, each with a recommendation).
 - Re-running the draft from clean (`--rerun-tasks`) showed `:adapter:persistence` fails Room's KSP step (Room 3 `@Relation` API); earlier "compiles" was cached. Recorded in F6 and corrected in both documents. Unverified claims were softened rather than kept (a test-case count, Room 2's status, Metro's 1.0 date, detekt's Kotlin version, the bundled driver's size).
 - The research itself was done in the 2026-12-02 sitting, before the switch to this process: the iOS app's architecture notes, ADRs, ports, use cases and SleepCore's rules read; versions read from Google Maven, Maven Central, the Gradle Plugin Portal and services.gradle.org; Now in Android, Bitwarden, Element X, Thunderbird, Pokedex Compose, architecture-samples, Somn, Plees Tracker and Fossify Voice Recorder cloned and inspected; android/skills, chrisbanes/skills and claude-plugins-official cloned.
 
