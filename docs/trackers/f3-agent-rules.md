@@ -4,11 +4,11 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Backlog |
+| **Status** | In Progress |
 | **Priority** | P0 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
-| **Started** | — |
+| **Started** | 2026-12-02 |
 | **Completed** | — |
 | **Feature Doc** | — |
 
@@ -20,7 +20,7 @@ The working rules for people and agents, short and authoritative, pointing at th
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F3-T1 | AGENTS.md / CLAUDE.md and Claude Code tooling | Docs | Backlog | F2-T1 | root, .claude | — | — |
+| F3-T1 | AGENTS.md / CLAUDE.md and Claude Code tooling | Docs | In Progress | F2-T1 | root, .claude | 2026-12-02 | — |
 
 ## Task Details
 
@@ -29,8 +29,8 @@ The working rules for people and agents, short and authoritative, pointing at th
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/`, `docs/RESEARCH.md` (tooling) |
-| Status | Backlog |
-| Started | — |
+| Status | In Progress |
+| Started | 2026-12-02 |
 | Completed | — |
 
 **Acceptance Criteria:**

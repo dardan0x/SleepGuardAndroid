@@ -47,7 +47,7 @@ A Gradle build that every later task stands on: pinned toolchain, one version ca
 _(filled after task completion)_
 
 **Notes:**
-- **Drafted 2026-12-02, uncommitted:** wrapper (Gradle 9.9.3, checksum), version catalog, `build-logic` with the five plugins, `ModuleRules.kt`, `SourceRules.kt`, detekt config, `settings.gradle.kts` with the eight planned modules, module build files. `./gradlew help` configures every module. Not yet run: `check`, detekt, Spotless, Lint, the forbidden-dependency proof, CI.
+- **Drafted 2026-12-02, uncommitted, in `../SleepGuardAndroid-draft/` (moved out of the repo; copy back at the start of this task):** wrapper (Gradle 9.9.3, checksum), version catalog, `build-logic` with the five plugins, `ModuleRules.kt`, `SourceRules.kt`, detekt config, `settings.gradle.kts` with the eight planned modules, module build files. `./gradlew help` configures every module. Not yet run: `check`, detekt, Spotless, Lint, the forbidden-dependency proof, CI.
 
 ---
 
