@@ -10,3 +10,5 @@ captures/
 .cxx/
 docs/SESSION_SUMMARY.md
 docs/ARCHITECTURE_PLAN.md
+docs/architecture/
+docs/CODING_WORKFLOW.md

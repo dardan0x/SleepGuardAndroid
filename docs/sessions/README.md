@@ -15,7 +15,7 @@ Each coding session is its own file. Branches only ever add files here, so sessi
 ---
 date: 2026-12-02
 feature: F1              # feature ID, "none" for a standalone fix, or "multiple"
-branch: feature/f1/t1-architecture-proposal
+branch: feature/f2/t1-architecture-docs   # the task branch
 title: Short description of the session
 ---
 

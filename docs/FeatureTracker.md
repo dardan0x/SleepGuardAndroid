@@ -6,24 +6,37 @@ Last updated: 2026-12-02
 
 ---
 
+## Resume point
+
+_Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). "Continue" starts here._
+
+| Field | Value |
+|-------|-------|
+| Feature | F2 — Architecture docs and ADRs |
+| Task | F2-T1 (Done) |
+| Branch | `feature/f2-architecture-docs` (pushed, complete) |
+| Step | `awaiting-github-merge` |
+| Next action | Owner opens and merges the pull request `feature/f2-architecture-docs` → `main` on GitHub. Then "continue": pull `main`, create and push `feature/f3-agent-rules`, start F3-T1 |
+
+---
+
 ## Dashboard
 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 8 |
-| Done | 1 |
+| Done | 3 |
 | In Progress | 0 |
-| In Review | 1 |
-| Backlog | 6 |
+| Backlog | 5 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 8 |
-| Tasks Done | 1 |
-| Tasks In Review | 1 |
+| Tasks Done | 3 |
+| Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 6 |
+| Tasks Backlog | 5 |
 | — | — |
-| **Progress** | **13%** |
+| **Progress** | **38%** |
 
 F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -32,8 +45,8 @@ F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | ID | Feature | Priority | Status | Tasks | Progress | File |
 |----|---------|----------|--------|-------|----------|------|
 | F0 | Process and trackers | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f0-process.md) |
-| F1 | Research and architecture proposal | P0 | In Review | 0/1 | █████████░ 90% | [tracker](trackers/f1-architecture-proposal.md) |
-| F2 | Architecture docs and ADRs | P0 | Backlog | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f2-architecture-docs.md) |
+| F1 | Research and architecture proposal | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f1-architecture-proposal.md) |
+| F2 | Architecture docs and ADRs | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f2-architecture-docs.md) |
 | F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | P0 | Backlog | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f3-agent-rules.md) |
 | F4 | Build foundation | P0 | Backlog (drafted) | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f4-build-foundation.md) |
 | F5 | Domain | P0 | Backlog (drafted) | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f5-domain.md) |
@@ -46,6 +59,9 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-02 | F2-T1 | Completed | 17 architecture notes, 11 ADRs; owner's decisions recorded. F2 done, waiting for the GitHub merge |
+| 2026-12-02 | F2 | Started | Feature branch `feature/f2-architecture-docs` created and pushed. Workflow: feature branch on GitHub, task branches merged locally, resume point |
+| 2026-12-02 | F1-T1 | Completed | Approved: pull request #1 merged |
 | 2026-12-02 | F1-T1 | In Review | `ARCHITECTURE_PLAN.md` and `RESEARCH.md` written; 11 decisions for the owner (§ R). Draft re-run from clean: domain 28/28 pass, persistence adapter fails Room 3 KSP (recorded in F6) |
 | 2026-12-02 | F1-T1 | Started | Research done this sitting (iOS project, versions, reference repos, Claude tooling); writing it up |
 | 2026-12-02 | F0-T1 | Completed | Process set up: workflow, templates, tracker, roadmap, session log. Uncommitted |
@@ -55,13 +71,12 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F1-T1 | Research and architecture proposal (in review) | 2026-12-02 | Owner |
+| — | F2 waiting for the owner's GitHub merge | 2026-12-02 | Owner |
 
 ## Blocked
 
 | Task | Feature | Blocker | Since |
 |------|---------|---------|-------|
-| F2-T1 | Architecture docs and ADRs | The owner's approval of `ARCHITECTURE_PLAN.md` (F1-T1) | 2026-12-02 |
 
 ## Up Next
 
@@ -69,13 +84,14 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F1-T1 | Research and architecture proposal | P0 | The owner's review and approval (`ARCHITECTURE_PLAN.md` § R) |
-| F2-T1 | Architecture docs and ADRs | P0 | Once F1 is approved |
+| F3-T1 | AGENTS.md / CLAUDE.md and Claude Code tooling | P0 | F2 done; starts once F2 is on `main` |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F2-T1 | Architecture docs and ADRs | 2026-12-02 | 1 sitting |
+| F1-T1 | Research and architecture proposal | 2026-12-02 | 1 sitting |
 | F0-T1 | Process and trackers | 2026-12-02 | 1 sitting |
 
 ---
