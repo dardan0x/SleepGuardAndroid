@@ -1,0 +1,55 @@
+# SleepGuardAndroid Roadmap
+
+SleepGuard as a native Android app: the same product as on iOS, designed for Android rather than translated. Vertical slices: the process and the architecture first, approved before any code is committed; then the foundation and one reference slice; then one complete product feature at a time. Each milestone is demoable or reviewable. Full reasoning: `ARCHITECTURE_PLAN.md` (F1). Live status: `FeatureTracker.md`.
+
+## M0 — Groundwork
+
+| # | Feature | Status | Tasks | Notes |
+|---|---------|--------|-------|-------|
+| F0 | Process and trackers | Done | 1/1 | Workflow, templates, tracker, roadmap, session log |
+| F1 | Research and architecture proposal | In Review | 0/1 | `ARCHITECTURE_PLAN.md` and `RESEARCH.md`: the iOS analysis, verified versions, references, decisions, self-critique. **Needs the owner's approval** before F2 |
+
+## M1 — Architecture
+
+| # | Feature | Status | Tasks | Notes |
+|---|---------|--------|-------|-------|
+| F2 | Architecture docs and ADRs | Backlog | 0/1 | `docs/architecture/*` and `decision-records/`, from the approved proposal |
+| F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | Backlog | 0/1 | The rules, the skills and plugins chosen in F1, project hooks |
+
+## M2 — Foundation and the reference slice
+
+| # | Feature | Status | Tasks | Notes |
+|---|---------|--------|-------|-------|
+| F4 | Build foundation | Backlog (drafted) | 0/1 | Gradle 9, AGP 9, version catalog, convention plugins that enforce module boundaries, formatting, detekt, Lint, CI |
+| F5 | Domain | Backlog (drafted) | 0/1 | The night, its rules (ported from SleepCore with the iOS goldens), ports, use cases, fakes and port contracts |
+| F6 | Persistence adapter | Backlog (drafted) | 0/1 | Room 3 behind `NightRepository`, the clip store, the contract test |
+| F7 | History → Night detail | Backlog | 0/1 | The reference slice: two feature modules, ViewModels, the composition root, Navigation 3, deep links, two brands, Compose UI tests |
+
+## M3 — Product (planned after F7; trackers written when each is planned)
+
+| # | Feature | Status | Notes |
+|---|---------|--------|-------|
+| F8 | Statistics | Planned | Dashboard, trends, calendar, last 7 nights |
+| F9 | Recording and detection | Planned | Microphone foreground service, capture, classifier (YAMNet on LiteRT), the detection state machine ported from SleepCore, checkpoints and recovery. The hard part |
+| F10 | Clip playback | Planned | Media3 player, events in sequence |
+| F11 | Settings and storage limits | Planned | DataStore preferences, storage sweep |
+| F12 | Onboarding and permissions | Planned | Microphone, notifications, battery guidance |
+| F13 | Health Connect | Planned | Sleep stages in, nights out; a brand capability |
+| F14 | Snore Interrupter | Planned | Melody on snoring, capture paused while it plays; a brand capability |
+| F15 | Learn, morning briefing, report and sharing | Planned | Custom Tabs, briefing engine, PDF report, clip sharing |
+
+## Dependencies between features
+
+```
+F0 → F1 (approval) → F2 → F3 → F4 → F5 → F6 → F7 → F8 … F15
+                                                 F9 → F10, F14
+                                                 F11 → F12, F14
+```
+
+## Drafted ahead of approval
+
+Before the owner switched this project to the task-by-task process (2026-12-02), foundation code was drafted to prove the toolchain: `build-logic/`, `:core:domain` (28 tests, the iOS golden score reproduced), `:core:testing`, and most of `:adapter:persistence` (which fails Room's KSP step: Room 3 renamed `@Relation`'s parameters). It is uncommitted. F4, F5 and F6 review it against the approved architecture, finish it, and commit it; anything the approval changes is changed there.
+
+## Out of scope (until decided otherwise)
+
+Wear OS, widgets, cloud sync, analytics, Firebase. Sharing Kotlin code with iOS (Kotlin Multiplatform) is discussed in F1 as an alternative, not planned.

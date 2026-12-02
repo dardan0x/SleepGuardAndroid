@@ -1,0 +1,62 @@
+# F4 — Build foundation
+
+> Auto-updated by the AI after every task in this feature.
+
+| Field | Value |
+|-------|-------|
+| **Status** | Backlog (drafted) |
+| **Priority** | P0 |
+| **Version** | V1.0 |
+| **Blocked By** | F3-T1 |
+| **Started** | — |
+| **Completed** | — |
+| **Feature Doc** | — |
+
+## Summary
+
+A Gradle build that every later task stands on: pinned toolchain, one version catalog, convention plugins per kind of module that also enforce which module may depend on which, formatting, static analysis, Lint, and CI. Empty modules build; a forbidden dependency fails the build with the rule in the message.
+
+## Tasks
+
+| ID | Task | Type | Status | Depends On | Module | Started | Completed |
+|----|------|------|--------|------------|--------|---------|-----------|
+| F4-T1 | Build foundation | Build | Backlog (drafted) | F3-T1 | build-logic, root | — | — |
+
+## Task Details
+
+### F4-T1 — Build foundation
+
+| Field | Value |
+|-------|-------|
+| Arch Ref | `docs/architecture/modularization.md`, `coding-standards.md`, ADR on toolchain and versions |
+| Status | Backlog (drafted) |
+| Started | — |
+| Completed | — |
+
+**Acceptance Criteria:**
+- [ ] Gradle wrapper pinned with its SHA-256; JDK 17 minimum; `gradle/libs.versions.toml` holds every version, each verified on a stated date
+- [ ] Convention plugins: JVM library, Android library, Compose, feature, application; Kotlin warnings are errors; explicit API mode in libraries
+- [ ] Module boundaries enforced while Gradle configures (`ModuleRules.kt`); proved by adding a forbidden dependency and seeing the build fail, then removing it
+- [ ] Source rules (`checkSourceRules`) wired into `check`; proved by a deliberate violation
+- [ ] Spotless (ktlint), detekt, Android Lint run in `./gradlew check`, all green
+- [ ] CI workflow: `assemble` every brand variant, `check`
+- [ ] Configuration cache on and reused
+
+**Prompt Used:**
+_(filled after task completion)_
+
+**Notes:**
+- **Drafted 2026-12-02, uncommitted:** wrapper (Gradle 9.9.3, checksum), version catalog, `build-logic` with the five plugins, `ModuleRules.kt`, `SourceRules.kt`, detekt config, `settings.gradle.kts` with the eight planned modules, module build files. `./gradlew help` configures every module. Not yet run: `check`, detekt, Spotless, Lint, the forbidden-dependency proof, CI.
+
+---
+
+## Update Rules (for the AI)
+
+After completing a task in this feature:
+1. Check off acceptance criteria boxes
+2. Fill Started/Completed dates in task table and detail section
+3. Set task Status to **Done**
+4. Fill "Prompt Used" with the prompt summary
+5. Add any notes about decisions or deviations
+6. If ALL tasks are Done → set feature Status to **Done**, fill Completed date
+7. Also update the index file (docs/FeatureTracker.md)

@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+docs/SESSION_SUMMARY.md
+docs/ARCHITECTURE_PLAN.md
