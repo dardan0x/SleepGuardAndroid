@@ -13,7 +13,7 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 
 | # | Feature | Status | Tasks | Notes |
 |---|---------|--------|-------|-------|
-| F2 | Architecture docs and ADRs | In Progress | 0/1 | `docs/architecture/*` and `decision-records/`, from the approved proposal |
+| F2 | Architecture docs and ADRs | Done | 1/1 | `docs/architecture/*` and `decision-records/`, from the approved proposal |
 | F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | Backlog | 0/1 | The rules, the skills and plugins chosen in F1, project hooks |
 
 ## M2 — Foundation and the reference slice
