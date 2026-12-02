@@ -4,13 +4,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In Progress |
+| **Status** | Done |
 | **Priority** | P0 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
 | **Started** | 2026-12-02 |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Completed** | 2026-12-03 |
+| **Feature Doc** | [f3-agent-rules.md](../features/f3-agent-rules.md) |
 
 ## Summary
 
@@ -20,7 +20,7 @@ The working rules for people and agents, short and authoritative, pointing at th
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F3-T1 | AGENTS.md / CLAUDE.md and Claude Code tooling | Docs | In Progress | F2-T1 | root, .claude | 2026-12-02 | — |
+| F3-T1 | AGENTS.md / CLAUDE.md and Claude Code tooling | Docs | Done | F2-T1 | root, .claude | 2026-12-02 | 2026-12-03 |
 
 ## Task Details
 
@@ -29,23 +29,32 @@ The working rules for people and agents, short and authoritative, pointing at th
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/`, `docs/RESEARCH.md` (tooling) |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-02 |
-| Completed | — |
+| Completed | 2026-12-03 |
 
 **Acceptance Criteria:**
-- [ ] `AGENTS.md` with `CLAUDE.md` an exact copy (AGENTS.md wins), as on iOS
-- [ ] Every generic rule of the iOS CLAUDE.md kept; every iOS-specific rule replaced by its Android equivalent or dropped with a reason (listed in the session fragment)
-- [ ] Sections: overview, stack, principles, module boundaries, domain, data, screens (MVVM/UDF, Compose), navigation, DI, concurrency, error handling, testing, quality, brands, workflow and trackers, build and report, never-do list, architecture reference table
-- [ ] Each rule says how it is enforced, or links the note that explains it
-- [ ] The skills and plugins chosen in F1 installed at project scope and listed with their responsibility; project-specific skills written if F1 chose any
-- [ ] Short enough to read in one sitting (detail lives in `docs/architecture`)
+- [x] `AGENTS.md` with `CLAUDE.md` an exact copy (AGENTS.md wins; only the title line differs)
+- [x] Every generic rule of the iOS agent rules kept; every iOS-specific rule replaced by its Android equivalent or dropped with a reason (listed in a local note, `docs/architecture/agent-rules-origin.md`)
+- [x] Sections: overview, stack, principles, module boundaries, domain, data, screens (MVVM/UDF, Compose), navigation, DI, concurrency, error handling, testing, quality, brands, workflow and trackers, build and report, never-do list, architecture reference table
+- [x] Each rule says how it is enforced, or links the note that explains it
+- [x] The skills and plugins chosen in F1 installed at project scope and listed with their responsibility; project-specific skills written if F1 chose any (plugins enabled in `.claude/settings.json`; their installation when a session opens the project not yet seen)
+- [x] Short enough to read in one sitting (256 lines) (detail lives in `docs/architecture`)
 
 **Prompt Used:**
-_(filled after task completion)_
+"continue" after F2 merged; owner chose to publish AGENTS.md, CLAUDE.md, `.claude/skills/` and `.claude/settings.json`, and to install kotlin-lsp; "go on" after review.
 
 **Notes:**
-_(decisions, issues, deviations)_
+- **Owner's decisions:** AGENTS.md, CLAUDE.md, `.claude/skills/` and `.claude/settings.json` are public; install `kotlin-lsp`.
+- **Skills:** vendored unmodified, with licenses and source commits in `.claude/third-party/README.md`.
+  - 5 from Google's `android/skills`.
+  - 10 from `chrisbanes/skills`, as a closed set so none of their cross-links break.
+  - `litert-runtime` waits for F9.
+  - 4 project skills: `verify`, `new-feature-module`, `port-shared-rule`, `session-handover`.
+- **Plugins:** enabled at project scope in `.claude/settings.json` (`kotlin-lsp`, `security-guidance`, `pr-review-toolkit`, `claude-md-management`, from `claude-plugins-official`). Claude Code offers to install them when the project is opened; not verified in a fresh session.
+- **Conflicts:** some vendored skills allow event channels, show Hilt/Koin recipes, or use api/impl modules. AGENTS.md states that it wins.
+- `mobile-mcp` waits for F7, when there is an app to drive.
+- `kotlin-lsp` 271.3588.0 installed with Homebrew (`JetBrains/utils/kotlin-lsp`). It bundles a JetBrains EULA (`kotlin-lsp --show-eula`), which may need accepting on first run.
 
 ---
 
