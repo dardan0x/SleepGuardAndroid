@@ -22,7 +22,9 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="${deepLinkScheme}" android:host="night" />
+                <data android:scheme="${deepLinkScheme}" />
+                <data android:host="night" />
+                <data android:host="last7nights" />
             </intent-filter>
         </activity>
     </application>

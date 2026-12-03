@@ -8,21 +8,31 @@ class AppRouteTest {
     private fun parse(link: String) = AppRoute.parse(link, scheme = "sleepguard")
 
     @Test
-    fun `a night link opens the night with History beneath`() {
+    fun `a night link opens the night on the History tab, with History beneath`() {
         val route = parse("sleepguard://night/0b6f2c1e-8d3a-4c55-9a51-1f7e2d9c4b10")
 
         assertEquals(AppRoute.Night(NightId("0b6f2c1e-8d3a-4c55-9a51-1f7e2d9c4b10")), route)
+        assertEquals(Tab.HISTORY, route.tab)
         assertEquals(listOf(HistoryKey, NightDetailKey("0b6f2c1e-8d3a-4c55-9a51-1f7e2d9c4b10")), route.backStack())
     }
 
     @Test
+    fun `the last 7 nights link opens them over the dashboard`() {
+        val route = parse("sleepguard://last7nights")
+
+        assertEquals(AppRoute.LastSevenNights, route)
+        assertEquals(Tab.STATISTICS, route.tab)
+        assertEquals(listOf(StatisticsKey, LastSevenNightsKey), route.backStack())
+    }
+
+    @Test
     fun `the scheme is the brand's`() {
-        assertEquals(AppRoute.History, parse("sleepguardlite://night/abc"))
+        assertEquals(AppRoute.Home, parse("sleepguardlite://night/abc"))
         assertEquals(AppRoute.Night(NightId("abc")), AppRoute.parse("sleepguardlite://night/abc", "sleepguardlite"))
     }
 
     @Test
-    fun `anything else opens History`() {
+    fun `anything else opens the start tab`() {
         listOf(
             "sleepguard://night",
             "sleepguard://night/",
@@ -30,14 +40,22 @@ class AppRouteTest {
             "sleepguard://nights/abc",
             "sleepguard://night/..",
             "sleepguard://night/a%2Fb",
+            "sleepguard://last7nights/extra",
             "https://night/abc",
             "not a link",
             ""
-        ).forEach { link -> assertEquals(AppRoute.History, parse(link), link) }
+        ).forEach { link -> assertEquals(AppRoute.Home, parse(link), link) }
     }
 
     @Test
-    fun `History is its own back stack`() {
-        assertEquals(listOf(HistoryKey), AppRoute.History.backStack())
+    fun `a route starts its own tab's stack and leaves the others at their roots`() {
+        assertEquals(
+            mapOf(Tab.STATISTICS to listOf(StatisticsKey), Tab.HISTORY to listOf(HistoryKey, NightDetailKey("n"))),
+            AppRoute.Night(NightId("n")).stacks()
+        )
+        assertEquals(
+            mapOf(Tab.STATISTICS to listOf(StatisticsKey), Tab.HISTORY to listOf(HistoryKey)),
+            AppRoute.Home.stacks()
+        )
     }
 }

@@ -28,6 +28,7 @@ private const val MAX_SCORE = 100f
 private const val RING_WIDTH = 0.08f
 private const val NUMBER_SIZE = 0.35f
 private const val BADGE_NUMBER_SIZE = 0.38f
+private val CAPTION_MIN_SIZE = 80.dp
 
 /** The score in a circle of its band's colour. One semantics node: "Sleep score, 81 out of 100". */
 @Composable
@@ -72,12 +73,15 @@ public fun ScoreGauge(score: Int, modifier: Modifier = Modifier, size: Dp = 120.
                 fontWeight = FontWeight.Bold,
                 fontSize = (size.value * NUMBER_SIZE).sp
             )
-            Text(
-                stringResource(R.string.designsystem_sleep_score_caption),
-                color = palette.textTertiary,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 11.sp
-            )
+            // A small ring (a row's) has room for the number only.
+            if (size >= CAPTION_MIN_SIZE) {
+                Text(
+                    stringResource(R.string.designsystem_sleep_score_caption),
+                    color = palette.textTertiary,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 11.sp
+                )
+            }
         }
     }
 }

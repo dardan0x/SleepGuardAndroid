@@ -5,29 +5,53 @@ import com.dardan.sleepguard.core.domain.model.NightId
 import java.net.URI
 import java.net.URISyntaxException
 
-/** Where a link leads, and the back stack beneath it: a night opens with History under it. */
+/** Where a link leads: a tab, and that tab's back stack beneath the destination. */
 sealed interface AppRoute {
+    val tab: Tab
+
     fun backStack(): List<NavKey>
 
-    data object History : AppRoute {
-        override fun backStack(): List<NavKey> = listOf(HistoryKey)
+    /** Every tab's starting stack: this route's for its tab, the others at their roots. */
+    fun stacks(): Map<Tab, List<NavKey>> = Tab.entries.associateWith { if (it == tab) backStack() else listOf(it.root) }
+
+    /** The start tab at its root. */
+    data object Home : AppRoute {
+        override val tab = Tab.START
+
+        override fun backStack(): List<NavKey> = listOf(tab.root)
     }
 
+    /** A night, with History beneath it. */
     data class Night(val id: NightId) : AppRoute {
+        override val tab = Tab.HISTORY
+
         override fun backStack(): List<NavKey> = listOf(HistoryKey, NightDetailKey(id.value))
+    }
+
+    /** Last 7 Nights, with the dashboard beneath it. */
+    data object LastSevenNights : AppRoute {
+        override val tab = Tab.STATISTICS
+
+        override fun backStack(): List<NavKey> = listOf(StatisticsKey, LastSevenNightsKey)
     }
 
     companion object {
         private const val NIGHT = "night"
+        private const val LAST_SEVEN_NIGHTS = "last7nights"
         private val ID = Regex("[A-Za-z0-9-]{1,64}")
 
         /**
-         * `<scheme>://night/<id>` → [Night]. Anything else (another scheme, an
-         * unknown path, a malformed id) opens the start, [History].
+         * `<scheme>://night/<id>` → [Night]; `<scheme>://last7nights` → [LastSevenNights].
+         * Anything else (another scheme, an unknown path, a malformed id) opens [Home].
          */
         fun parse(link: String, scheme: String): AppRoute {
-            val id = segments(link, scheme)?.takeIf { it.size == 2 && it[0] == NIGHT }?.get(1)
-            return if (id != null && ID.matches(id)) Night(NightId(id)) else History
+            val segments = segments(link, scheme).orEmpty()
+            val id = segments.takeIf { it.size == 2 && it[0] == NIGHT }?.get(1)
+            return when {
+                id != null && ID.matches(id) -> Night(NightId(id))
+                segments == listOf(LAST_SEVEN_NIGHTS) -> LastSevenNights
+                else -> Home
+            }
         }
 
         /** The link's host and path segments; `null` when it isn't a link in [scheme]. */

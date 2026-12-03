@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Dashboard -->
+    <string name="statistics_title">Statistics</string>
+    <string name="statistics_calendar_button">Calendar</string>
+    <string name="statistics_this_week">THIS WEEK</string>
+    <string name="statistics_view_month">View month</string>
+    <string name="statistics_last_seven_nights">Last 7 Nights</string>
+    <string name="statistics_see_all">See all</string>
+    <string name="statistics_last_night">LAST NIGHT</string>
+    <string name="statistics_last_time">LAST TIME</string>
+    <plurals name="statistics_recordings">
+        <item quantity="one">%d RECORDING</item>
+        <item quantity="other">%d RECORDINGS</item>
+    </plurals>
+    <!-- "Nov 9 · 11:10 PM – 6:45 AM": the date, then the start and end times. -->
+    <string name="statistics_date_and_times">%1$s · %2$s – %3$s</string>
+    <string name="statistics_empty_title">No sessions yet</string>
+    <string name="statistics_empty_message">Start your first recording to see how you slept and detect snoring patterns.</string>
+    <!-- Trends -->
+    <string name="statistics_trends_title">Trends</string>
+    <string name="statistics_week">Week</string>
+    <string name="statistics_month">Month</string>
+    <string name="statistics_avg_snoring">AVG SNORING</string>
+    <string name="statistics_avg_per_night">avg / night</string>
+    <string name="statistics_avg_score">AVG SCORE</string>
+    <string name="statistics_best_night">BEST NIGHT</string>
+    <string name="statistics_worst_night">WORST NIGHT</string>
+    <string name="statistics_total_events">TOTAL EVENTS</string>
+    <!-- Calendar -->
+    <string name="statistics_calendar_title">Calendar</string>
+    <string name="statistics_sessions">SESSIONS</string>
+    <string name="statistics_loud_nights">LOUD NIGHTS</string>
+    <string name="statistics_selected_night">SELECTED NIGHT</string>
+    <!-- Last 7 Nights -->
+    <string name="statistics_best">BEST</string>
+    <string name="statistics_worst">WORST</string>
+    <string name="statistics_all_nights">ALL NIGHTS</string>
+    <string name="statistics_avg_sleep_score">avg sleep score</string>
+    <!-- The difference in points, with its sign: "+5 vs prev wk". -->
+    <string name="statistics_trend_vs_previous_week" tools:ignore="PluralsCandidate">%1$+d vs prev wk</string>
+    <string name="statistics_snoring_minutes">SNORING · MIN</string>
+    <!-- "1h 2 mins snoring": a day's total snoring. -->
+    <string name="statistics_snoring_total">%1$s snoring</string>
+    <!-- A day's score and weekday: "91 Tue". -->
+    <string name="statistics_score_and_day">%1$d %2$s</string>
+    <!-- Snoring levels -->
+    <string name="statistics_quiet">Quiet</string>
+    <string name="statistics_light">Light</string>
+    <string name="statistics_loud">Loud</string>
+    <string name="statistics_light_snoring">Light snoring</string>
+    <string name="statistics_loud_snoring">Loud snoring</string>
+    <string name="statistics_epic_snoring">Epic</string>
+    <!-- Shared -->
+    <!-- The number is a score, not a count of the words after it. -->
+    <string name="statistics_score_out_of_100" tools:ignore="PluralsCandidate">%1$d out of 100</string>
+    <!-- Two facts read together: "Monday 9, Light snoring"; "Loud snoring · 82 out of 100". -->
+    <string name="statistics_and">%1$s, %2$s</string>
+    <string name="statistics_dot_separated">%1$s · %2$s</string>
+</resources>

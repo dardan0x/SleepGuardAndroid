@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F7 — History → Night detail (Done) |
-| Task | F7-T1 (Done) |
-| Branch | `feature/f7-history-night-detail` (pushed, complete) |
+| Feature | F8 — Statistics (Done) |
+| Task | F8-T2 (Done) |
+| Branch | `feature/f8-statistics` (pushed, complete) |
 | Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f7-history-night-detail` → `main` (check CI on GitHub). Then "continue": pull `main`, plan F8 (Statistics) as a tracker, or the feature the owner picks from `Roadmap.md` M3. Open questions: install an emulator image; JDK 21 |
+| Next action | Owner merges the pull request `feature/f8-statistics` → `main` (check CI on GitHub). Then "continue": pull `main`, plan JDK 21 (approved: toolchain, CI, Robolectric on Android 16), then F9 (Recording and detection) |
 
 ---
 
@@ -24,21 +24,21 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 8 |
-| Done | 8 |
+| Features (tracked) | 9 |
+| Done | 9 |
 | In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 8 |
-| Tasks Done | 8 |
+| Total Tasks | 10 |
+| Tasks Done | 10 |
 | Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
 | **Progress** | **100%** |
 
-F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
+F9–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
 ## Features
 
@@ -52,6 +52,7 @@ F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F5 | Domain | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f5-domain.md) |
 | F6 | Persistence adapter | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f6-persistence.md) |
 | F7 | History → Night detail | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f7-history-night-detail.md) |
+| F8 | Statistics | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f8-statistics.md) |
 
 ## Activity Log
 
@@ -59,6 +60,11 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-03 | F8-T2 | Completed | Manifest accepts `last7nights` (with a test resolving every parsed link through the package manager); Calendar counts in a centred tile; both brands walked on the Android 16 emulator; `assemble check` green. F8 done, waiting for the GitHub merge |
+| 2026-12-03 | F8-T2 | Started | First device run (Android 16 emulator, both brands): `last7nights` links never reached the app (manifest), Calendar counts wrapped. Owner approved the emulator, JDK 21, and tabs staying fixed until brands differ |
+| 2026-12-03 | F8-T1 | Completed | Statistics rules ported (28 tests); charts in the design system; dashboard, Trends, Calendar, Last 7 Nights; tabs with a back stack each, `last7nights` link; `assemble check` green. Not run on a device. F8 done, waiting for the GitHub merge |
+| 2026-12-03 | F8 | Started | Feature branch `feature/f8-statistics` created and pushed; one task, F8-T1 |
+| 2026-12-03 | F7 | Merged | Pull request #7 |
 | 2026-12-03 | F7-T1 | Completed | Event list ported; design system, History, night detail, app with Navigation 3, deep links and two brands; 4 APKs; `assemble check --rerun-tasks` green. Not run on a device (none available). F7 done, waiting for the GitHub merge |
 | 2026-12-03 | F7 | Started | Feature branch `feature/f7-history-night-detail` created and pushed |
 | 2026-12-03 | F6 | Merged | Pull request #6 |
@@ -86,7 +92,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| — | F7 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
+| — | F8 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
 
 ## Blocked
 
@@ -99,12 +105,15 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | F8 | P1 | Next in `Roadmap.md` M3; gets its tracker when planned |
+| — | JDK 21 | P1 | Approved by the owner; planned after F8 merges (build, CI, Robolectric on Android 16) |
+| — | F9 | P1 | Next in `Roadmap.md` M3; gets its tracker when planned |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F8-T2 | Fixes from the first device run | 2026-12-03 | 1 sitting |
+| F8-T1 | Statistics | 2026-12-03 | 1 sitting |
 | F7-T1 | History → Night detail | 2026-12-03 | 1 sitting |
 | F6-T1 | Persistence adapter | 2026-12-03 | 1 sitting |
 | F5-T1 | Domain | 2026-12-03 | 1 sitting |

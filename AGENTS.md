@@ -75,10 +75,10 @@ Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in
 
 ## Navigation (`:app`)
 
-- **Navigation 3, used only by `:app`.** Keys are `@Serializable` types in `:app` carrying ids and plain values, never domain objects. The back stack is app-owned state.
-- **`AppNavigator`** is a plain class over the back stack's list, and holds every navigation decision. Entries create the ViewModel from `AppGraph` and map a feature's lambdas to navigator calls. It is tested on a plain list, with no Compose and no spy.
+- **Navigation 3, used only by `:app`.** Keys are `@Serializable` types in `:app` carrying ids and plain values, never domain objects. The back stacks are app-owned state: one per tab, each kept (with its entries' saved state and ViewModels) while another tab shows.
+- **`AppNavigator`** is a plain class over the tabs' back stacks and the selected tab, and holds every navigation decision (Back from another tab's root goes to the start tab). Entries create the ViewModel from `AppGraph` and map a feature's lambdas to navigator calls. It is tested on a plain list, with no Compose and no spy.
 - **Features never navigate:** no Navigation dependency, no `NavController`/`NavBackStack`, no `startActivity` (checked).
-- **Deep links** (`<brand scheme>://night/<id>`, …) parse to an `AppRoute` that builds a synthetic back stack (History, then the night). While a night is recording, they are held until it ends.
+- **Deep links** (`<brand scheme>://night/<id>`, `…://last7nights`, …) parse to an `AppRoute`: a tab and a synthetic back stack on it (History, then the night). While a night is recording, they are held until it ends.
 - Recording a night belongs to a foreground service and its session, not to a screen; screens observe it.
 
 ## Dependency injection

@@ -6,6 +6,11 @@ import com.dardan.sleepguard.core.domain.usecase.DeleteNightsUseCase
 import com.dardan.sleepguard.core.domain.usecase.LoadNightDetailUseCase
 import com.dardan.sleepguard.feature.history.HistoryViewModel
 import com.dardan.sleepguard.feature.nightdetail.NightDetailViewModel
+import com.dardan.sleepguard.feature.statistics.CalendarViewModel
+import com.dardan.sleepguard.feature.statistics.LastSevenNightsViewModel
+import com.dardan.sleepguard.feature.statistics.StatisticsViewModel
+import com.dardan.sleepguard.feature.statistics.TrendsViewModel
+import java.time.Clock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -14,7 +19,12 @@ import kotlinx.coroutines.SupervisorJob
  * The composition root: the one place that builds use cases and ViewModels
  * (dependency-injection.md). Wiring only: no logic, no navigation, no brand `if`s.
  */
-class AppGraph(val infrastructure: Infrastructure, val brand: BrandConfiguration) {
+class AppGraph(
+    val infrastructure: Infrastructure,
+    val brand: BrandConfiguration,
+    /** The time and zone screens read; fixed in tests. */
+    private val clock: Clock = Clock.systemDefaultZone()
+) {
     /** Work that outlives every screen. A failure in one job doesn't cancel the others. */
     val applicationScope: CoroutineScope by lazy { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
 
@@ -27,4 +37,13 @@ class AppGraph(val infrastructure: Infrastructure, val brand: BrandConfiguration
     fun historyViewModel(): HistoryViewModel = HistoryViewModel(infrastructure.nights, deleteNights)
 
     fun nightDetailViewModel(id: NightId): NightDetailViewModel = NightDetailViewModel(id, loadNightDetail)
+
+    fun statisticsViewModel(): StatisticsViewModel = StatisticsViewModel(infrastructure.nights, clock)
+
+    fun trendsViewModel(): TrendsViewModel = TrendsViewModel(infrastructure.nights, clock)
+
+    fun calendarViewModel(): CalendarViewModel = CalendarViewModel(infrastructure.nights, clock)
+
+    fun lastSevenNightsViewModel(): LastSevenNightsViewModel =
+        LastSevenNightsViewModel(infrastructure.nights, clock.zone)
 }
