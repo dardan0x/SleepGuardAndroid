@@ -4,11 +4,11 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Backlog (drafted) |
+| **Status** | In Progress |
 | **Priority** | P0 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
-| **Started** | — |
+| **Started** | 2026-12-03 |
 | **Completed** | — |
 | **Feature Doc** | — |
 
@@ -20,7 +20,7 @@ The night and everything computed from it, in pure Kotlin on the JVM: entities, 
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F5-T1 | Domain | Domain | Backlog (drafted) | F4-T1 | :core:domain, :core:testing | — | — |
+| F5-T1 | Domain | Domain | In Progress | F4-T1 | :core:domain, :core:testing | 2026-12-03 | — |
 
 ## Task Details
 
@@ -29,8 +29,8 @@ The night and everything computed from it, in pure Kotlin on the JVM: entities, 
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/domain-layer.md`, `testing-strategy.md` |
-| Status | Backlog (drafted) |
-| Started | — |
+| Status | In Progress |
+| Started | 2026-12-03 |
 | Completed | — |
 
 **Acceptance Criteria:**
