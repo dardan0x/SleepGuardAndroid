@@ -14,7 +14,7 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 | # | Feature | Status | Tasks | Notes |
 |---|---------|--------|-------|-------|
 | F2 | Architecture docs and ADRs | Done | 1/1 | `docs/architecture/*` and `decision-records/`, from the approved proposal |
-| F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | Backlog | 0/1 | The rules, the skills and plugins chosen in F1, project hooks |
+| F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | Done | 1/1 | The rules, the skills and plugins chosen in F1, project hooks |
 
 ## M2 — Foundation and the reference slice
 
@@ -48,7 +48,7 @@ F0 → F1 (approval) → F2 → F3 → F4 → F5 → F6 → F7 → F8 … F15
 
 ## Drafted ahead of approval
 
-Before the owner switched this project to the task-by-task process (2026-12-02), foundation code was drafted to prove the toolchain: `build-logic/`, `:core:domain` (28 tests, the iOS golden score reproduced), `:core:testing`, and most of `:adapter:persistence` (which fails Room's KSP step: Room 3 renamed `@Relation`'s parameters). It is uncommitted. F4, F5 and F6 review it against the approved architecture, finish it, and commit it; anything the approval changes is changed there.
+Before the owner switched this project to the task-by-task process (2026-12-02), foundation code was drafted to prove the toolchain: `build-logic/`, `:core:domain` (28 tests, the iOS golden score reproduced), `:core:testing`, and most of `:adapter:persistence` (which fails Room's KSP step: Room 3 renamed `@Relation`'s parameters). It is uncommitted and kept outside the repository, in a sibling folder `SleepGuardAndroid-draft/`; each part comes back in the task that reviews it. F4, F5 and F6 review it against the approved architecture, finish it, and commit it; anything the approval changes is changed there.
 
 ## Out of scope (until decided otherwise)
 

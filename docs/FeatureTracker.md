@@ -2,7 +2,7 @@
 
 > Updated by the AI after every task. This is the source of truth for project state.
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 ---
 
@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F2 — Architecture docs and ADRs |
-| Task | F2-T1 (Done) |
-| Branch | `feature/f2-architecture-docs` (pushed, complete) |
+| Feature | F3 — AGENTS.md / CLAUDE.md and Claude Code tooling (Done) |
+| Task | F3-T1 (Done) |
+| Branch | `feature/f3-agent-rules` (pushed, complete) |
 | Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f2-architecture-docs` → `main` on GitHub. Then "continue": pull `main`, create and push `feature/f3-agent-rules`, start F3-T1 |
+| Next action | Owner opens and merges the pull request `feature/f3-agent-rules` → `main`. Then "continue": pull `main`, create and push `feature/f4-build-foundation`, copy the build setup back from `../SleepGuardAndroid-draft/` (wrapper, `gradle/`, `build-logic/`, `config/`, root Gradle files, `.editorconfig`; modules stay out until F5–F7), start F4-T1 |
 
 ---
 
@@ -25,18 +25,18 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 8 |
-| Done | 3 |
+| Done | 4 |
 | In Progress | 0 |
-| Backlog | 5 |
+| Backlog | 4 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 8 |
-| Tasks Done | 3 |
+| Tasks Done | 4 |
 | Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 5 |
+| Tasks Backlog | 4 |
 | — | — |
-| **Progress** | **38%** |
+| **Progress** | **50%** |
 
 F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -47,7 +47,7 @@ F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F0 | Process and trackers | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f0-process.md) |
 | F1 | Research and architecture proposal | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f1-architecture-proposal.md) |
 | F2 | Architecture docs and ADRs | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f2-architecture-docs.md) |
-| F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | P0 | Backlog | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f3-agent-rules.md) |
+| F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f3-agent-rules.md) |
 | F4 | Build foundation | P0 | Backlog (drafted) | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f4-build-foundation.md) |
 | F5 | Domain | P0 | Backlog (drafted) | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f5-domain.md) |
 | F6 | Persistence adapter | P0 | Backlog (drafted) | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f6-persistence.md) |
@@ -59,6 +59,9 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-03 | F3-T1 | Completed | AGENTS.md (CLAUDE.md mirrors it), 4 project skills, 15 vendored skills, project plugins, kotlin-lsp installed. F3 done, waiting for the GitHub merge |
+| 2026-12-02 | F3 | Started | Feature branch `feature/f3-agent-rules` created and pushed. Drafted code moved to `../SleepGuardAndroid-draft/` |
+| 2026-12-02 | F2 | Merged | Pull request #2. Architecture notes and the workflow are kept local (git-ignored) |
 | 2026-12-02 | F2-T1 | Completed | 17 architecture notes, 11 ADRs; owner's decisions recorded. F2 done, waiting for the GitHub merge |
 | 2026-12-02 | F2 | Started | Feature branch `feature/f2-architecture-docs` created and pushed. Workflow: feature branch on GitHub, task branches merged locally, resume point |
 | 2026-12-02 | F1-T1 | Completed | Approved: pull request #1 merged |
@@ -71,7 +74,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| — | F2 waiting for the owner's GitHub merge | 2026-12-02 | Owner |
+| — | F3 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
 
 ## Blocked
 
@@ -84,12 +87,13 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F3-T1 | AGENTS.md / CLAUDE.md and Claude Code tooling | P0 | F2 done; starts once F2 is on `main` |
+| F4-T1 | Build foundation | P0 | F3 done; starts once F3 is on `main` (draft in `../SleepGuardAndroid-draft/`) |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F3-T1 | AGENTS.md / CLAUDE.md and Claude Code tooling | 2026-12-03 | 2 sittings |
 | F2-T1 | Architecture docs and ADRs | 2026-12-02 | 1 sitting |
 | F1-T1 | Research and architecture proposal | 2026-12-02 | 1 sitting |
 | F0-T1 | Process and trackers | 2026-12-02 | 1 sitting |

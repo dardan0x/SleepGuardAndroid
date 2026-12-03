@@ -45,7 +45,7 @@ The night and everything computed from it, in pure Kotlin on the JVM: entities, 
 _(filled after task completion)_
 
 **Notes:**
-- **Drafted 2026-12-02, uncommitted:** everything above exists; `./gradlew :core:domain:test :core:testing:test` ran 28 tests, all passing, the golden night included. To review against the approved plan before committing.
+- **Drafted 2026-12-02, uncommitted, in `../SleepGuardAndroid-draft/` (moved out of the repo; copy back at the start of this task):** everything above exists; `./gradlew :core:domain:test :core:testing:test` ran 28 tests, all passing, the golden night included. To review against the approved plan before committing.
 
 ---
 

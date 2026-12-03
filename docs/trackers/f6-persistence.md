@@ -46,7 +46,7 @@ Nights are stored with Room 3 behind `NightRepository`, with their summary besid
 _(filled after task completion)_
 
 **Notes:**
-- **Drafted 2026-12-02, uncommitted:** entities, DAO (transactions for replace and all-or-none delete), database, mappers with codecs for bursts and gaps, `RoomNightRepository`, `FileClipStore`, `PersistenceAdapters`. **Does not compile from clean:** Room 3's `@Relation` takes `parentColumns`/`entityColumns` arrays; `NightWithEvents` uses Room 2's `parentColumn`/`entityColumn` (KSP error, found in F1-T1 with `--rerun-tasks`; an earlier success was cached). Not yet written: the tests, the backup rules. Not yet run: KSP schema export check.
+- **Drafted 2026-12-02, uncommitted, in `../SleepGuardAndroid-draft/` (moved out of the repo; copy back at the start of this task):** entities, DAO (transactions for replace and all-or-none delete), database, mappers with codecs for bursts and gaps, `RoomNightRepository`, `FileClipStore`, `PersistenceAdapters`. **Does not compile from clean:** Room 3's `@Relation` takes `parentColumns`/`entityColumns` arrays; `NightWithEvents` uses Room 2's `parentColumn`/`entityColumn` (KSP error, found in F1-T1 with `--rerun-tasks`; an earlier success was cached). Not yet written: the tests, the backup rules. Not yet run: KSP schema export check.
 
 ---
 
