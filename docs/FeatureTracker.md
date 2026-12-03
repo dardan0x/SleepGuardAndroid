@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F6 — Persistence adapter (Done) |
-| Task | F6-T1 (Done) |
-| Branch | `feature/f6-persistence` (pushed, complete) |
-| Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f6-persistence` → `main` (check CI on GitHub). Then "continue": pull `main`, create and push `feature/f7-history-night-detail`, bring back `app/` and `feature/` build files from `../SleepGuardAndroid-draft/`, start F7-T1 (read F5's and F6's notes in the F7 tracker first) |
+| Feature | F7 — History → Night detail |
+| Task | F7-T1 |
+| Branch | `feature/f7-history-night-detail` (pushed); task branch `feature/f7/t1-history-night-detail` (local) |
+| Step | `building` |
+| Next action | Port `EventFilter`/`EventListRow` into `:core:domain`; bring `app/` and `feature/` build files back from `../SleepGuardAndroid-draft/`; build `:core:designsystem`, `:feature:history`, `:feature:nightdetail`, `:app` per F7-T1's acceptance criteria |
 
 ---
 
@@ -26,15 +26,15 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 |--------|-------|
 | Features (tracked) | 8 |
 | Done | 7 |
-| In Progress | 0 |
-| Backlog | 1 |
+| In Progress | 1 |
+| Backlog | 0 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 8 |
 | Tasks Done | 7 |
-| Tasks In Progress | 0 |
+| Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 1 |
+| Tasks Backlog | 0 |
 | — | — |
 | **Progress** | **88%** |
 
@@ -51,7 +51,7 @@ F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F4 | Build foundation | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f4-build-foundation.md) |
 | F5 | Domain | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f5-domain.md) |
 | F6 | Persistence adapter | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f6-persistence.md) |
-| F7 | History → Night detail | P0 | Backlog | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f7-history-night-detail.md) |
+| F7 | History → Night detail | P0 | In Progress | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f7-history-night-detail.md) |
 
 ## Activity Log
 
@@ -59,6 +59,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-03 | F7 | Started | Feature branch `feature/f7-history-night-detail` created and pushed |
+| 2026-12-03 | F6 | Merged | Pull request #6 |
 | 2026-12-03 | F6-T1 | Completed | Room 3 adapter brought back and fixed; repository contract passes against Room; backup rules; CI checks the schema. Robolectric on SDK 35 (JDK 17). F6 done, waiting for the GitHub merge |
 | 2026-12-03 | F6 | Started | Feature branch `feature/f6-persistence` created and pushed |
 | 2026-12-03 | F5 | Merged | Pull request #5 |
@@ -83,7 +85,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| — | F6 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
+| F7-T1 | History → Night detail | 2026-12-03 | AI |
 
 ## Blocked
 
@@ -96,7 +98,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F7-T1 | History → Night detail | P0 | F6 done; starts once F6 is on `main` (build files in `../SleepGuardAndroid-draft/app/`, `feature/`) |
+| — | — | — | F8–F15 get trackers when planned (`Roadmap.md`) |
 
 ## Completed (last 10)
 

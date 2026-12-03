@@ -4,11 +4,11 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Backlog |
+| **Status** | In Progress |
 | **Priority** | P0 |
 | **Version** | V1.0 |
-| **Blocked By** | F6-T1 |
-| **Started** | — |
+| **Blocked By** | — |
+| **Started** | 2026-12-03 |
 | **Completed** | — |
 | **Feature Doc** | — |
 
@@ -20,7 +20,7 @@ The reference slice, as F3 was on iOS: the History list of nights, updating live
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F7-T1 | History → Night detail | Feature | Backlog | F6-T1 | :feature:history, :feature:nightdetail, :core:designsystem, :app | — | — |
+| F7-T1 | History → Night detail | Feature | In Progress | F6-T1 | :feature:history, :feature:nightdetail, :core:designsystem, :app | — | — |
 
 ## Task Details
 
