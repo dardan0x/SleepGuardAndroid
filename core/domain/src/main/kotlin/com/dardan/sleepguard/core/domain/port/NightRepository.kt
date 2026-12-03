@@ -22,8 +22,12 @@ public interface NightRepository {
     /** The whole night, events included and in time order. Throws [NightNotFoundException]. */
     public suspend fun night(id: NightId): Night
 
-    /** Inserts or replaces the night with its summary, in one write. */
-    public suspend fun save(night: Night, summary: NightSummary)
+    /**
+     * Inserts or replaces the night with its summary, in one write. [scoreVersion]
+     * is `SleepScore.cacheVersion` of the config that scored [summary], stored
+     * beside it so a later formula or config can tell which summaries are stale.
+     */
+    public suspend fun save(night: Night, summary: NightSummary, scoreVersion: String)
 
     /**
      * Removes these nights and their events in one write: all of them, or none

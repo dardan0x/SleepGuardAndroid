@@ -3,6 +3,8 @@ package com.dardan.sleepguard.core.domain.usecase
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.core.domain.port.NightNotFoundException
 import com.dardan.sleepguard.core.domain.rules.SaveRules
+import com.dardan.sleepguard.core.domain.rules.SleepScore
+import com.dardan.sleepguard.core.domain.rules.SleepScoreConfig
 import com.dardan.sleepguard.core.domain.rules.summary
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
 import com.dardan.sleepguard.core.testing.FakeNightRepository
@@ -85,7 +87,7 @@ class CommitNightUseCaseTest {
     }
 
     @Test
-    fun `a saved night is stored with its computed summary`() = runTest {
+    fun `a saved night is stored with its computed summary and score version`() = runTest {
         val nights = FakeNightRepository()
         val recorded = Sample.night(events = listOf(Sample.event(0.seconds)))
 
@@ -93,5 +95,6 @@ class CommitNightUseCaseTest {
 
         assertEquals(CommitNightUseCase.Result.SAVED, result)
         assertEquals(listOf(recorded.summary()), nights.observeSummaries().first())
+        assertEquals(SleepScore.cacheVersion(SleepScoreConfig.Default), nights.scoreVersions[recorded.id])
     }
 }

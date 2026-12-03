@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The backup rules live with the module that owns the files they name; the
+     manifest merger carries them into the app's <application>. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules" />
+</manifest>

@@ -42,7 +42,7 @@ The evidence behind `ARCHITECTURE_PLAN.md`. Every fact here was checked against 
 | Koin | 4.2.2; compiler plugin 1.2.3 | Maven Central | Evaluated, not chosen. The compiler plugin's checks were not evaluated in depth |
 | Metro | 1.6.1 | Maven Central (`dev.zacsweers.metro`) | Evaluated; the named upgrade path (plan § 6) |
 | JUnit 4 | 4.13.2 | Maven Central | JUnit 6.1.3 exists; Robolectric and Compose's test rule run on JUnit 4 |
-| Robolectric | 4.18.1 | Maven Central | |
+| Robolectric | 4.18.1 | Maven Central | Runs SDK 35 and below on Java 17; SDK 36 and later need Java 21 (its `DefaultSdkProvider`; found in F6) |
 | Turbine | 1.2.1 | Maven Central | |
 | MockK | 1.14.13 | Maven Central | Not adopted (fakes policy) |
 | Roborazzi | 1.80.0 | Maven Central | Screenshot tests, later |
@@ -52,7 +52,7 @@ The evidence behind `ARCHITECTURE_PLAN.md`. Every fact here was checked against 
 | ktlint | 1.8.0 | Maven Central | Through Spotless 8.9.0 |
 | dependency-analysis plugin | 3.9.0 | Plugin Portal | Candidate for later (plan § 11) |
 
-Proved locally: Gradle 9.9.3 + AGP 9.5.3 + Kotlin 2.5.0 + KSP 2.3.14 + Room 3.0.3 + detekt 2.0.0-alpha.7 + Spotless 8.9.0 configure together, and the drafted `:core:domain` and `:core:testing` compile with 28 passing tests (re-run with `--rerun-tasks`). `:adapter:persistence` **fails** in Room's KSP step when forced to re-run: Room 3's `@Relation` takes `parentColumns`/`entityColumns` (arrays), the draft used Room 2's `parentColumn`/`entityColumn`. An earlier "compiles" was a cached result. Not yet proved: detekt, Spotless and Lint actually running, Robolectric on SDK 36, Compose on the BOM above.
+Proved locally: Gradle 9.9.3 + AGP 9.5.3 + Kotlin 2.5.0 + KSP 2.3.14 + Room 3.0.3 + detekt 2.0.0-alpha.7 + Spotless 8.9.0 configure together, and the drafted `:core:domain` and `:core:testing` compile with 28 passing tests (re-run with `--rerun-tasks`). `:adapter:persistence` **fails** in Room's KSP step when forced to re-run: Room 3's `@Relation` takes `parentColumns`/`entityColumns` (arrays), the draft used Room 2's `parentColumn`/`entityColumn`. An earlier "compiles" was a cached result. Not yet proved: detekt, Spotless and Lint actually running, Robolectric on SDK 36, Compose on the BOM above. (F4 proved the first three. F6 fixed the `@Relation` names and found that Robolectric needs Java 21 for SDK 36, so tests run SDK 35.)
 
 ## 3. Reference projects
 
