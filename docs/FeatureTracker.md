@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F4 — Build foundation (Done; JDK 21) |
-| Task | F4-T2 (Done) |
-| Branch | `feature/f4-jdk-21` (pushed, complete) |
-| Step | `awaiting-github-merge` |
-| Next action | Owner merges the pull request `feature/f4-jdk-21` → `main` (check that CI passes on Java 21). Then "continue": pull `main`, plan F9 (Recording and detection) as a tracker |
+| Feature | F9 — Recording and detection |
+| Task | F9-T1 — Recording and detection |
+| Branch | `feature/f9/t1-recording-detection` (local, off `feature/f9-recording-detection`) |
+| Step | `in-progress` |
+| Next action | Domain first: port SleepCore's detection with its tests and replay goldens; then ports, `RecordingSession` and its tests; then `:adapter:audio`, the checkpoint store, `:feature:recording`, the service in `:app` (tracker criteria, in order) |
 
 ---
 
@@ -24,19 +24,19 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 9 |
+| Features (tracked) | 10 |
 | Done | 9 |
-| In Progress | 0 |
+| In Progress | 1 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 11 |
+| Total Tasks | 12 |
 | Tasks Done | 11 |
-| Tasks In Progress | 0 |
+| Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **100%** |
+| **Progress** | **92%** |
 
 F9–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -53,6 +53,7 @@ F9–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F6 | Persistence adapter | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f6-persistence.md) |
 | F7 | History → Night detail | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f7-history-night-detail.md) |
 | F8 | Statistics | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f8-statistics.md) |
+| F9 | Recording and detection | P1 | In Progress | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f9-recording-detection.md) |
 
 ## Activity Log
 
@@ -60,6 +61,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-03 | F9 | Started | Feature branch `feature/f9-recording-detection`; one task, F9-T1. Owner: YAMNet on LiteRT; no phone for now |
+| 2026-12-03 | F4 | Merged | Pull request #9 (JDK 21) |
 | 2026-12-03 | F4-T2 | Completed | Gradle requires JDK 21 (daemon JVM criteria, no download); CI on Java 21; Robolectric on the target SDK 36; two Compose tests follow Android 16's U+202F before AM/PM; `assemble check` green; JDK 17 refused (proved). Waiting for the GitHub merge |
 | 2026-12-03 | F4-T2 | Started | JDK 21 (owner approved); F4 reopened on `feature/f4-jdk-21` |
 | 2026-12-03 | F8 | Merged | Pull request #8 |
@@ -95,7 +98,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| — | F4 (JDK 21) waiting for the owner's GitHub merge | 2026-12-03 | Owner |
+| F9-T1 | F9 | 2026-12-03 | AI |
 
 ## Blocked
 
@@ -108,7 +111,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | F9 | P1 | Next in `Roadmap.md` M3; gets its tracker when planned |
+| — | F10 | P1 | Clip playback, after F9 (`Roadmap.md` M3) |
 
 ## Completed (last 10)
 
