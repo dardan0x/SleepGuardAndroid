@@ -4,23 +4,23 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Backlog (drafted) |
+| **Status** | Done |
 | **Priority** | P0 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
-| **Started** | — |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Started** | 2026-12-03 |
+| **Completed** | 2026-12-03 |
+| **Feature Doc** | [f4-build-foundation.md](../features/f4-build-foundation.md) |
 
 ## Summary
 
-A Gradle build that every later task stands on: pinned toolchain, one version catalog, convention plugins per kind of module that also enforce which module may depend on which, formatting, static analysis, Lint, and CI. Empty modules build; a forbidden dependency fails the build with the rule in the message.
+A Gradle build that every later task stands on: pinned toolchain, one version catalog, convention plugins per kind of module that also enforce which module may depend on which, formatting, static analysis, Lint, and CI. A forbidden dependency fails the build with the rule in the message.
 
 ## Tasks
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F4-T1 | Build foundation | Build | Backlog (drafted) | F3-T1 | build-logic, root | — | — |
+| F4-T1 | Build foundation | Build | Done | F3-T1 | build-logic, root | 2026-12-03 | 2026-12-03 |
 
 ## Task Details
 
@@ -29,24 +29,31 @@ A Gradle build that every later task stands on: pinned toolchain, one version ca
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/modularization.md`, `coding-standards.md`, ADR on toolchain and versions |
-| Status | Backlog (drafted) |
-| Started | — |
-| Completed | — |
+| Status | Done |
+| Started | 2026-12-03 |
+| Completed | 2026-12-03 |
 
 **Acceptance Criteria:**
-- [ ] Gradle wrapper pinned with its SHA-256; JDK 17 minimum; `gradle/libs.versions.toml` holds every version, each verified on a stated date
-- [ ] Convention plugins: JVM library, Android library, Compose, feature, application; Kotlin warnings are errors; explicit API mode in libraries, **proved in an Android library too** (the draft enables it only `if (this is KotlinProjectExtension)`, unverified under AGP's built-in Kotlin)
-- [ ] Module boundaries enforced while Gradle configures (`ModuleRules.kt`); proved by adding a forbidden dependency and seeing the build fail, then removing it
-- [ ] Source rules (`checkSourceRules`) wired into `check`; proved by a deliberate violation
-- [ ] A file-length rule (200 lines for production Kotlin files) in `checkSourceRules`: detekt has no per-file length rule (`docs/architecture/coding-standards.md`)
-- [ ] Spotless (ktlint), detekt, Android Lint run in `./gradlew check`, all green
-- [ ] CI workflow: `assemble` every brand variant, `check`
-- [ ] Configuration cache on and reused
+- [x] Gradle wrapper pinned with its SHA-256; JDK 17 minimum; `gradle/libs.versions.toml` holds every version, each verified on a stated date
+- [x] Convention plugins: JVM library, Android library, Compose, feature, application; Kotlin warnings are errors; explicit API mode in libraries, **proved in an Android library too** (the draft enables it only `if (this is KotlinProjectExtension)`, unverified under AGP's built-in Kotlin)
+- [x] Module boundaries enforced while Gradle configures (`ModuleRules.kt`); proved by adding a forbidden dependency and seeing the build fail, then removing it
+- [x] Source rules (`checkSourceRules`) wired into `check`; proved by a deliberate violation
+- [x] A file-length rule (200 lines for production Kotlin files) in `checkSourceRules`: detekt has no per-file length rule (`docs/architecture/coding-standards.md`)
+- [x] Spotless (ktlint), detekt, Android Lint run in `./gradlew check`, all green
+- [x] CI workflow: `check` on every push and pull request (`assemble` of every brand variant joins it when `:app` arrives in F7)
+- [x] Configuration cache on and reused
 
 **Prompt Used:**
-_(filled after task completion)_
+"continue": bring the build setup back from the draft, review it, run every check, prove each rule fails when broken, add the file-length rule and CI.
 
 **Notes:**
+- **Proofs (2026-12-03),** run on a copy of the build with six throwaway modules, never in the repository: a forbidden dependency fails while Gradle configures; a missing visibility modifier fails in an Android library, a feature and a JVM library; a deprecation warning fails Android and JVM compiles; `GlobalScope` in a feature and a 201-line file fail `checkSourceRules`; a detekt finding, a Lint warning (`DefaultLocale`) and bad formatting each fail `check`.
+- **compileSdk 37.2** (was 36.1): Compose BOM 2026.12.00 and androidx.core 1.19 require at least 37.1 in their AAR metadata. targetSdk stays 36. ADR 0011 updated.
+- **detekt config** rewritten for detekt 2.0 (`constructorThreshold` became `allowedConstructorParameters`, which allows up to N instead of flagging at N).
+- **Wrapper jar** regenerated with Gradle 9.9.3: the drafted jar did not match 9.9.3's published checksum.
+- **F3 fix:** `.gitignore`'s `build/` hid the `agp-9-upgrade` skill's `references/android/build/` pages; re-included.
+- **Left open:** Spotless 8.9.0 triggers Gradle's `Configuration.setVisible` deprecation inside its ktlint step (removed in Gradle 11). CI first runs on this push.
+- **Scope (2026-12-03):** no modules in this task. They come back with their code (F5 `:core`, F6 `:adapter:persistence`, F7 `:app` and features). The boundary, source-rule, file-length, explicit-API and Lint proofs use throwaway modules that are removed afterwards; the rule logic itself gets unit tests in `build-logic`.
 - **Drafted 2026-12-02, uncommitted, in `../SleepGuardAndroid-draft/` (moved out of the repo; copy back at the start of this task):** wrapper (Gradle 9.9.3, checksum), version catalog, `build-logic` with the five plugins, `ModuleRules.kt`, `SourceRules.kt`, detekt config, `settings.gradle.kts` with the eight planned modules, module build files. `./gradlew help` configures every module. Not yet run: `check`, detekt, Spotless, Lint, the forbidden-dependency proof, CI.
 
 ---

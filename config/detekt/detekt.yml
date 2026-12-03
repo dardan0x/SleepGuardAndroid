@@ -1,0 +1,31 @@
+# Builds on detekt 2.0's defaults (buildUponDefaultConfig). Only deviations are listed,
+# each with its reason. Formatting is ktlint's job (Spotless), not detekt's.
+complexity:
+  LongMethod:
+    # Composables declare layout inline; a screen body is long but flat.
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    # Stateless screens take their state plus one lambda per intent (presentation-layer.md).
+    ignoreAnnotated: ['Composable']
+    # A ViewModel or use case takes its ports through the constructor (default 6).
+    allowedConstructorParameters: 7
+  TooManyFunctions:
+    ignoreAnnotatedFunctions: ['Preview']
+
+naming:
+  FunctionNaming:
+    # Composables are PascalCase.
+    ignoreAnnotated: ['Composable']
+  MatchingDeclarationName:
+    # A file may hold a type and the small types it uses (a UiState and its rows).
+    active: false
+
+style:
+  MagicNumber:
+    # Compose layout values are allowed literals; domain constants must be named.
+    ignoreAnnotated: ['Composable', 'Preview']
+    # detekt's default exclusions, plus debug-only code.
+    excludes: ['**/test/**', '**/androidTest/**', '**/*.kts', '**/debug/**']
+  UnusedPrivateFunction:
+    # Previews are private and called only by the tooling.
+    ignoreAnnotated: ['Preview']
