@@ -47,6 +47,9 @@ internal fun Project.configureAndroidLibrary() {
         defaultConfig.minSdk = libs.version("androidMinSdk").toInt()
         compileOptions.sourceCompatibility = JavaVersion.VERSION_17
         compileOptions.targetCompatibility = JavaVersion.VERSION_17
+        // Robolectric runs the SDK named here (else compileSdk's). Its Android 16 and
+        // later jars need Java 21; the build is on JDK 17, so tests run Android 15.
+        testOptions.targetSdk = libs.version("robolectricSdk").toInt()
         testOptions.unitTests.isIncludeAndroidResources = true
         lint.configureLint()
     }

@@ -18,6 +18,9 @@ import kotlin.time.toJavaDuration
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
+/** Any score version: the contract stores it, the adapters' own tests read it back. */
+private const val VERSION = "2-test"
+
 /**
  * What every [NightRepository] promises. The fake and the Room adapter each
  * extend this class, so the fake can't drift from the real thing (testing-strategy.md).
@@ -39,7 +42,7 @@ public abstract class NightRepositoryContract {
     @Test
     public fun `a saved night reads back whole, events in time order, gaps and stages included`(): Unit = runTest {
         val repository = createRepository()
-        repository.save(early, early.summary())
+        repository.save(early, early.summary(), VERSION)
 
         val read = repository.night(early.id)
 
@@ -49,10 +52,10 @@ public abstract class NightRepositoryContract {
     @Test
     public fun `saving again replaces the night`(): Unit = runTest {
         val repository = createRepository()
-        repository.save(early, early.summary())
+        repository.save(early, early.summary(), VERSION)
         val shorter = early.copy(events = early.events.take(1))
 
-        repository.save(shorter, shorter.summary())
+        repository.save(shorter, shorter.summary(), VERSION)
 
         assertEquals(1, repository.night(early.id).events.size)
     }
@@ -62,9 +65,9 @@ public abstract class NightRepositoryContract {
         val repository = createRepository()
         repository.observeSummaries().test {
             assertEquals(emptyList(), awaitItem())
-            repository.save(early, early.summary())
+            repository.save(early, early.summary(), VERSION)
             assertEquals(listOf(early.id), awaitItem().map { it.id })
-            repository.save(late, late.summary())
+            repository.save(late, late.summary(), VERSION)
             assertEquals(listOf(late.id, early.id), awaitItem().map { it.id })
             repository.delete(listOf(late.id))
             assertEquals(listOf(early.id), awaitItem().map { it.id })
@@ -76,7 +79,7 @@ public abstract class NightRepositoryContract {
     public fun `the stored summary is the one saved`(): Unit = runTest {
         val repository = createRepository()
         val summary = early.summary().copy(score = 42)
-        repository.save(early, summary)
+        repository.save(early, summary, VERSION)
 
         repository.observeSummaries().test {
             assertEquals(listOf(summary), awaitItem())
@@ -96,7 +99,7 @@ public abstract class NightRepositoryContract {
     @Test
     public fun `deleting with a missing id deletes nothing`(): Unit = runTest {
         val repository = createRepository()
-        repository.save(early, early.summary())
+        repository.save(early, early.summary(), VERSION)
 
         assertFailsWith<NightNotFoundException> { repository.delete(listOf(early.id, NightId("missing"))) }
 
@@ -106,8 +109,8 @@ public abstract class NightRepositoryContract {
     @Test
     public fun `deleting removes every listed night`(): Unit = runTest {
         val repository = createRepository()
-        repository.save(early, early.summary())
-        repository.save(late, late.summary())
+        repository.save(early, early.summary(), VERSION)
+        repository.save(late, late.summary(), VERSION)
 
         repository.delete(listOf(early.id, late.id))
 

@@ -5,6 +5,8 @@ import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.core.domain.model.NightSummary
 import com.dardan.sleepguard.core.domain.port.NightNotFoundException
 import com.dardan.sleepguard.core.domain.port.NightRepository
+import com.dardan.sleepguard.core.domain.rules.SleepScore
+import com.dardan.sleepguard.core.domain.rules.SleepScoreConfig
 import com.dardan.sleepguard.core.domain.rules.summary
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,10 +22,15 @@ import kotlinx.coroutines.flow.update
  * one night throws it once.
  */
 public class FakeNightRepository(nights: List<Night> = emptyList()) : NightRepository {
-    private val stored = MutableStateFlow(nights.associate { it.id to Stored(it, it.summary()) })
+    private val stored = MutableStateFlow(
+        nights.associate { it.id to Stored(it, it.summary(), SleepScore.cacheVersion(SleepScoreConfig.Default)) }
+    )
 
     /** Thrown once by the next [night], [save] or [delete], then cleared. */
     public var failure: Exception? = null
+
+    /** The score version each stored night was saved with. */
+    public val scoreVersions: Map<NightId, String> get() = stored.value.mapValues { it.value.scoreVersion }
 
     /** The ids passed to each successful [delete], in order. */
     public val deletedIds: MutableList<List<NightId>> = mutableListOf()
@@ -37,9 +44,9 @@ public class FakeNightRepository(nights: List<Night> = emptyList()) : NightRepos
         return night.copy(events = night.events.sortedBy { it.start })
     }
 
-    override suspend fun save(night: Night, summary: NightSummary) {
+    override suspend fun save(night: Night, summary: NightSummary, scoreVersion: String) {
         throwScriptedFailure()
-        stored.update { it + (night.id to Stored(night, summary)) }
+        stored.update { it + (night.id to Stored(night, summary, scoreVersion)) }
     }
 
     override suspend fun delete(ids: List<NightId>) {
@@ -57,5 +64,5 @@ public class FakeNightRepository(nights: List<Night> = emptyList()) : NightRepos
         }
     }
 
-    private data class Stored(val night: Night, val summary: NightSummary)
+    private data class Stored(val night: Night, val summary: NightSummary, val scoreVersion: String)
 }

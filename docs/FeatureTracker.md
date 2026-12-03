@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F5 — Domain (Done) |
-| Task | F5-T1 (Done) |
-| Branch | `feature/f5-domain` (pushed, complete) |
+| Feature | F6 — Persistence adapter (Done) |
+| Task | F6-T1 (Done) |
+| Branch | `feature/f6-persistence` (pushed, complete) |
 | Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f5-domain` → `main` (check CI on GitHub). Then "continue": pull `main`, create and push `feature/f6-persistence`, copy `adapter/persistence` back from `../SleepGuardAndroid-draft/`, include it, start F6-T1 (read F5's notes in the F6 tracker first) |
+| Next action | Owner opens and merges the pull request `feature/f6-persistence` → `main` (check CI on GitHub). Then "continue": pull `main`, create and push `feature/f7-history-night-detail`, bring back `app/` and `feature/` build files from `../SleepGuardAndroid-draft/`, start F7-T1 (read F5's and F6's notes in the F7 tracker first) |
 
 ---
 
@@ -25,18 +25,18 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 8 |
-| Done | 6 |
+| Done | 7 |
 | In Progress | 0 |
-| Backlog | 2 |
+| Backlog | 1 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 8 |
-| Tasks Done | 6 |
+| Tasks Done | 7 |
 | Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 2 |
+| Tasks Backlog | 1 |
 | — | — |
-| **Progress** | **75%** |
+| **Progress** | **88%** |
 
 F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -50,7 +50,7 @@ F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f3-agent-rules.md) |
 | F4 | Build foundation | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f4-build-foundation.md) |
 | F5 | Domain | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f5-domain.md) |
-| F6 | Persistence adapter | P0 | Backlog (drafted) | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f6-persistence.md) |
+| F6 | Persistence adapter | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f6-persistence.md) |
 | F7 | History → Night detail | P0 | Backlog | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f7-history-night-detail.md) |
 
 ## Activity Log
@@ -59,6 +59,9 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-03 | F6-T1 | Completed | Room 3 adapter brought back and fixed; repository contract passes against Room; backup rules; CI checks the schema. Robolectric on SDK 35 (JDK 17). F6 done, waiting for the GitHub merge |
+| 2026-12-03 | F6 | Started | Feature branch `feature/f6-persistence` created and pushed |
+| 2026-12-03 | F5 | Merged | Pull request #5 |
 | 2026-12-03 | F5-T1 | Completed | Domain reviewed against SleepCore and completed; its tests ported unchanged (88 + 7). Golden score 81 and cache version match iOS. F5 done, waiting for the GitHub merge |
 | 2026-12-03 | F5 | Started | Feature branch `feature/f5-domain` created and pushed |
 | 2026-12-03 | F4 | Merged | Pull request #4 |
@@ -80,7 +83,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| — | F5 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
+| — | F6 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
 
 ## Blocked
 
@@ -93,12 +96,13 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F6-T1 | Persistence adapter | P0 | F5 done; starts once F5 is on `main` (draft in `../SleepGuardAndroid-draft/adapter/`) |
+| F7-T1 | History → Night detail | P0 | F6 done; starts once F6 is on `main` (build files in `../SleepGuardAndroid-draft/app/`, `feature/`) |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F6-T1 | Persistence adapter | 2026-12-03 | 1 sitting |
 | F5-T1 | Domain | 2026-12-03 | 1 sitting |
 | F4-T1 | Build foundation | 2026-12-03 | 1 sitting |
 | F3-T1 | AGENTS.md / CLAUDE.md and Claude Code tooling | 2026-12-03 | 2 sittings |

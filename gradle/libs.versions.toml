@@ -31,6 +31,7 @@ kotlinxSerialization = "1.13.0"
 # Testing
 junit4 = "4.13.2"
 robolectric = "4.18.1"
+robolectricSdk = "35"                # the SDK Robolectric runs: 36 and later need Java 21, the build is on JDK 17
 turbine = "1.2.1"
 
 # Quality
