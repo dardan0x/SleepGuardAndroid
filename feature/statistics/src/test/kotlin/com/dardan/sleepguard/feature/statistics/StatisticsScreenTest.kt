@@ -59,7 +59,8 @@ class StatisticsScreenTest {
         show(loaded(1, 3))
 
         compose.onNodeWithText("LAST NIGHT").assertIsDisplayed()
-        compose.onNodeWithText("Dec 2 · 11:10 PM – 6:45 AM").assertIsDisplayed()
+        // Android 16 writes a narrow no-break space (U+202F) before AM and PM.
+        compose.onNodeWithText("Dec 2 · 11:10\u202FPM – 6:45\u202FAM").assertIsDisplayed()
         compose.onNodeWithText("7:35:00").assertExists() // duration, in the stats grid
         compose.onNode(
             hasContentDescription("Sleep score") and
