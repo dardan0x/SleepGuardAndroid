@@ -1,8 +1,5 @@
 package com.dardan.sleepguard.adapter.audio
 
-import android.media.AudioManager
-import android.media.AudioRecord
-import android.media.AudioRecordingConfiguration
 import com.dardan.sleepguard.core.domain.detection.AudioLevels
 import com.dardan.sleepguard.core.domain.recording.AudioCaptureException
 import com.dardan.sleepguard.core.domain.recording.CaptureEvent
@@ -19,19 +16,17 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 
 /**
- * One night's microphone: reads [record] on [ioDispatcher] until [stop], and sends one
+ * One night's listening: reads [source] on [ioDispatcher] until [stop], and sends one
  * sample per buffer with its levels and the classifier's latest confidences. Every
  * buffer also goes to the open clip, and every half second YAMNet hears the last
  * 0.975 s on [cpuDispatcher] (skipped if the previous run hasn't finished).
  *
- * A call silences the capture rather than stopping it (Android's concurrent-capture
- * policy): the system reports it through [AudioManager.AudioRecordingCallback], and
- * the silenced span becomes [CaptureEvent.Interrupted] … [CaptureEvent.Resumed], with
- * no samples in between.
+ * A call silences the microphone rather than stopping it ([MicrophoneSource]): the
+ * silenced span becomes [CaptureEvent.Interrupted] … [CaptureEvent.Resumed], with no
+ * samples in between.
  */
 internal class Listening(
-    private val record: AudioRecord,
-    private val audioManager: AudioManager,
+    private val source: PcmSource,
     private val clips: ClipWriter,
     private val classifier: YamnetClassifier,
     private val events: SendChannel<CaptureEvent>,
@@ -49,34 +44,24 @@ internal class Listening(
     @Volatile
     private var silenced = false
 
-    private val callback = object : AudioManager.AudioRecordingCallback() {
-        override fun onRecordingConfigChanged(configs: List<AudioRecordingConfiguration>) {
-            configs.firstOrNull { it.clientAudioSessionId == record.audioSessionId }?.let {
-                silence(it.isClientSilenced)
-            }
-        }
-    }
-
-    /** Throws [AudioCaptureException] when the microphone doesn't start (another app holds it). */
+    /** Throws [AudioCaptureException] when the source doesn't start (another app holds the microphone). */
     fun start() {
-        record.startRecording()
-        if (record.recordingState != AudioRecord.RECORDSTATE_RECORDING) {
-            record.release()
+        try {
+            source.start(::silence)
+        } catch (failure: AudioCaptureException) {
             classifier.close()
-            throw AudioCaptureException(AudioCaptureException.Reason.NO_MICROPHONE)
+            throw failure
         }
-        audioManager.registerAudioRecordingCallback(callback, null)
         scope.launch { readLoop() }
     }
 
     /** Stops reading, waits for the loop and any inference, then frees the microphone and the model. */
     suspend fun stop() {
-        audioManager.unregisterAudioRecordingCallback(callback)
         val job = scope.coroutineContext.job
         scope.cancel()
-        record.stop()
+        source.stop()
         job.join()
-        record.release()
+        source.release()
         classifier.close()
         events.close()
     }
@@ -93,7 +78,7 @@ internal class Listening(
         val pcm = ShortArray(AudioFormat16k.BUFFER_FRAMES)
         val samples = FloatArray(AudioFormat16k.BUFFER_FRAMES)
         while (isActive) {
-            val read = record.read(pcm, 0, pcm.size)
+            val read = source.read(pcm, pcm.size)
             if (read < 0) {
                 // An error while recording: the microphone went away for good, and the rest
                 // of the night is an interruption. (After stop, the loop is no longer active.)

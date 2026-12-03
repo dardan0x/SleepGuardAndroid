@@ -11,6 +11,7 @@ import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.port.AudioCapture
 import com.dardan.sleepguard.core.domain.recording.AudioCaptureException
 import com.dardan.sleepguard.core.domain.recording.CaptureEvent
+import java.io.File
 import java.time.Clock
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
@@ -30,16 +31,18 @@ internal class AudioRecordCapture(
     private val makeClassifier: () -> YamnetClassifier,
     private val ioDispatcher: CoroutineDispatcher,
     private val cpuDispatcher: CoroutineDispatcher,
-    private val clock: Clock
+    private val clock: Clock,
+    /** Debug builds: a WAV file that, while it exists, stands in for the microphone. */
+    private val standIn: File? = null
 ) : AudioCapture {
     private var listening: Listening? = null
 
     override suspend fun start(): Flow<CaptureEvent> = withContext(ioDispatcher) {
         check(listening == null) { "AudioRecordCapture.start called twice" }
-        val record = openRecord()
+        val source = standIn?.takeIf(File::exists)?.let(::WavFileSource)
+            ?: MicrophoneSource(openRecord(), context.getSystemService(AudioManager::class.java))
         val events = Channel<CaptureEvent>(Channel.UNLIMITED)
-        val audioManager = context.getSystemService(AudioManager::class.java)
-        listening = Listening(record, audioManager, clips, makeClassifier(), events, ioDispatcher, cpuDispatcher, clock)
+        listening = Listening(source, clips, makeClassifier(), events, ioDispatcher, cpuDispatcher, clock)
             .also { it.start() }
         events.receiveAsFlow()
     }

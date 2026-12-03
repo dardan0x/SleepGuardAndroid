@@ -1,9 +1,11 @@
 package com.dardan.sleepguard
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -40,7 +42,11 @@ class MainActivity : ComponentActivity() {
     private var pendingLink by mutableStateOf<AppRoute?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        // The app is dark in every brand: light status and navigation bar icons, whatever the system theme.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         super.onCreate(savedInstanceState)
         val graph = (application as SleepGuardApplication).graph
         // On a fresh start the link builds the stacks; after recreation the saved ones win.

@@ -17,7 +17,12 @@ public class AudioAdapters(
     private val clipsDirectory: File,
     private val ioDispatcher: CoroutineDispatcher,
     private val cpuDispatcher: CoroutineDispatcher,
-    private val clock: Clock = Clock.systemUTC()
+    private val clock: Clock = Clock.systemUTC(),
+    /**
+     * Debug builds only: while this WAV file (16 kHz mono 16-bit) exists, nights hear it,
+     * looped in real time, instead of the microphone. `null` in release builds.
+     */
+    private val microphoneStandIn: File? = null
 ) {
     private val appContext = context.applicationContext
 
@@ -29,6 +34,7 @@ public class AudioAdapters(
         makeClassifier = { YamnetClassifier(YamnetClassifier.loadModel(appContext.assets)) },
         ioDispatcher = ioDispatcher,
         cpuDispatcher = cpuDispatcher,
-        clock = clock
+        clock = clock,
+        standIn = microphoneStandIn
     )
 }
