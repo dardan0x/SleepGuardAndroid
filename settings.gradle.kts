@@ -34,3 +34,5 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 // dependencies between them live in build-logic's ModuleRules.kt. Modules are
 // added with their code: :core in F5, :adapter:persistence in F6, :app and the
 // features in F7.
+include(":core:domain")
+include(":core:testing")

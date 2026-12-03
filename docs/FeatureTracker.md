@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F4 — Build foundation (Done) |
-| Task | F4-T1 (Done) |
-| Branch | `feature/f4-build-foundation` (pushed, complete) |
+| Feature | F5 — Domain (Done) |
+| Task | F5-T1 (Done) |
+| Branch | `feature/f5-domain` (pushed, complete) |
 | Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f4-build-foundation` → `main` (check CI on GitHub). Then "continue": pull `main`, create and push `feature/f5-domain`, copy `core/` back from `../SleepGuardAndroid-draft/`, include `:core:domain` and `:core:testing`, start F5-T1 |
+| Next action | Owner opens and merges the pull request `feature/f5-domain` → `main` (check CI on GitHub). Then "continue": pull `main`, create and push `feature/f6-persistence`, copy `adapter/persistence` back from `../SleepGuardAndroid-draft/`, include it, start F6-T1 (read F5's notes in the F6 tracker first) |
 
 ---
 
@@ -25,18 +25,18 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 8 |
-| Done | 5 |
+| Done | 6 |
 | In Progress | 0 |
-| Backlog | 3 |
+| Backlog | 2 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 8 |
-| Tasks Done | 5 |
+| Tasks Done | 6 |
 | Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 3 |
+| Tasks Backlog | 2 |
 | — | — |
-| **Progress** | **63%** |
+| **Progress** | **75%** |
 
 F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -49,7 +49,7 @@ F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F2 | Architecture docs and ADRs | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f2-architecture-docs.md) |
 | F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f3-agent-rules.md) |
 | F4 | Build foundation | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f4-build-foundation.md) |
-| F5 | Domain | P0 | Backlog (drafted) | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f5-domain.md) |
+| F5 | Domain | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f5-domain.md) |
 | F6 | Persistence adapter | P0 | Backlog (drafted) | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f6-persistence.md) |
 | F7 | History → Night detail | P0 | Backlog | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f7-history-night-detail.md) |
 
@@ -59,6 +59,9 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-03 | F5-T1 | Completed | Domain reviewed against SleepCore and completed; its tests ported unchanged (88 + 7). Golden score 81 and cache version match iOS. F5 done, waiting for the GitHub merge |
+| 2026-12-03 | F5 | Started | Feature branch `feature/f5-domain` created and pushed |
+| 2026-12-03 | F4 | Merged | Pull request #4 |
 | 2026-12-03 | F4-T1 | Completed | Build setup reviewed and committed; every rule proved by a deliberate violation; compileSdk 37.2; CI added. F4 done, waiting for the GitHub merge |
 | 2026-12-03 | F4 | Started | Feature branch `feature/f4-build-foundation` created and pushed |
 | 2026-12-03 | F3 | Merged | Pull request #3 |
@@ -77,7 +80,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| — | F4 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
+| — | F5 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
 
 ## Blocked
 
@@ -90,12 +93,13 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F5-T1 | Domain | P0 | F4 done; starts once F4 is on `main` (draft in `../SleepGuardAndroid-draft/core/`) |
+| F6-T1 | Persistence adapter | P0 | F5 done; starts once F5 is on `main` (draft in `../SleepGuardAndroid-draft/adapter/`) |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F5-T1 | Domain | 2026-12-03 | 1 sitting |
 | F4-T1 | Build foundation | 2026-12-03 | 1 sitting |
 | F3-T1 | AGENTS.md / CLAUDE.md and Claude Code tooling | 2026-12-03 | 2 sittings |
 | F2-T1 | Architecture docs and ADRs | 2026-12-02 | 1 sitting |
