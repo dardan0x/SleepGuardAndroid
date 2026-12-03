@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="designsystem_sleep_score">Sleep score</string>
+    <string name="designsystem_sleep_score_caption">SLEEP SCORE</string>
+    <!-- The number is a score, not a count of the words after it. -->
+    <string name="designsystem_score_out_of_100" tools:ignore="PluralsCandidate">%1$d out of 100</string>
+    <!-- "7h 12 mins": hours, then the minutes text. -->
+    <string name="designsystem_hours_minutes">%1$dh %2$s</string>
+    <plurals name="designsystem_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d mins</item>
+    </plurals>
+    <string name="designsystem_try_again">Try Again</string>
+</resources>

@@ -27,7 +27,7 @@ In `feature/<family>/src/main/kotlin/com/dardan/sleepguard/feature/<family>/`:
 | `<Screen>ViewModel.kt` | `ViewModel()` subclass. Constructor: ports, use cases, plain values; never a `Context`. One `StateFlow<<Screen>UiState>`. Intents as `public fun on…()`. No Compose, Android UI, `SharedFlow` or `Channel` imports |
 | `<Screen>Route.kt` | `@Composable public fun <Screen>Route(viewModel, on<Intent>: (…) -> Unit)`: `collectAsStateWithLifecycle()`, passes state and lambdas down |
 | `<Screen>Screen.kt` | `@Composable internal fun <Screen>Screen(state, …lambdas)`: stateless; previews for each state |
-| `<Screen>Items.kt` | Only for a list: a pure function from domain values to rows |
+| `<Screen>Item.kt` | Only for a list: the row type and a pure function from domain values to rows (ktlint names the file after its one class) |
 | `res/values/strings.xml` | Every string the screen shows |
 
 Keep each file to 200 lines at most (`checkSourceRules` fails past that). Put decisions in the ViewModel or the item builder, never in a composable.
@@ -40,7 +40,7 @@ In `src/test/kotlin/…`:
   - Uses `@get:Rule val main = MainDispatcherRule()` and fakes from `:core:testing`.
   - Covers each state, each intent, a scripted failure (`fake.failure = IOException()`), and that cancellation never shows an error.
 - **`<Screen>ScreenTest`**:
-  - Runs with `@RunWith(AndroidJUnit4::class)` and `createComposeRule()`.
+  - Runs with `@RunWith(RobolectricTestRunner::class)` and `androidx.compose.ui.test.junit4.v2.createComposeRule()` (the v1 rule is deprecated, and warnings are errors). A lazy list composes only what is on screen: scroll to a row (`performScrollToNode`) before asserting it.
   - Each state renders; clicks call the lambdas; semantics (labels, roles).
 - **`<Screen>ItemsTest`**, if there is a builder.
 

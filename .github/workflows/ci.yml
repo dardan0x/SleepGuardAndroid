@@ -31,9 +31,9 @@ jobs:
       # Boundaries (ModuleRules.kt) fail here, while Gradle configures.
       - run: ./gradlew help
 
-      # Formatting, detekt, source rules, tests and Lint; build-logic's own tests too.
-      # `assemble` of every brand variant joins when :app exists (F7).
-      - run: ./gradlew check
+      # Every brand variant, debug and release (R8); then formatting, detekt, source
+      # rules, tests and Lint, build-logic's own tests too.
+      - run: ./gradlew assemble check
 
       # Room exports its schema while compiling. A change must be committed, so it
       # gets reviewed (and, after the first release, a migration and its test).

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_title">Sessions</string>
+    <string name="history_empty_title">No recordings yet</string>
+    <string name="history_empty_message">Your sleep sessions will appear here after you start recording.</string>
+    <!-- "7h 12 mins • 5 events" -->
+    <string name="history_night_details">%1$s • %2$s</string>
+    <plurals name="history_events">
+        <item quantity="one">%d event</item>
+        <item quantity="other">%d events</item>
+    </plurals>
+    <string name="history_action_delete">Delete</string>
+    <string name="history_action_cancel">Cancel</string>
+    <string name="history_action_ok">OK</string>
+    <string name="history_delete_confirm_title">Delete This Night?</string>
+    <string name="history_delete_confirm_message">Its recording and events will be permanently deleted. This can\'t be undone.</string>
+    <string name="history_delete_failed_title">Couldn\'t Delete Night</string>
+    <string name="history_delete_failed_message">Something went wrong while deleting this night. It\'s still saved, so you can try again.</string>
+</resources>

@@ -1,0 +1,109 @@
+package com.dardan.sleepguard.feature.nightdetail
+
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
+import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
+import com.dardan.sleepguard.core.domain.model.NightEventId
+import com.dardan.sleepguard.core.domain.model.NightId
+import com.dardan.sleepguard.core.domain.model.NightSummary
+import com.dardan.sleepguard.core.domain.model.SnoreIntensity
+import com.dardan.sleepguard.core.domain.model.SoundCategory
+import com.dardan.sleepguard.core.domain.rules.EventFilter
+import com.dardan.sleepguard.core.domain.rules.EventListRow
+import java.time.Instant
+import java.time.ZoneOffset
+import kotlin.test.assertEquals
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class NightDetailScreenTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val start = Instant.parse("2026-12-02T23:00:00Z")
+    private val loaded = NightDetailUiState.Loaded(
+        summary = NightSummary(NightId("n"), start, start.plusSeconds(8 * 3600), 81, 42.minutes, 6),
+        duration = 8.hours,
+        disturbances = 1,
+        filters = EventFilter.entries,
+        filter = EventFilter.ALL,
+        rows = listOf(
+            EventListRow(
+                NightEventId("a"),
+                start.plusSeconds(1800),
+                150.seconds,
+                SoundCategory.SNORING,
+                SnoreIntensity.LOUD
+            )
+        )
+    )
+    private var backs = 0
+    private var retries = 0
+    private val filters = mutableListOf<EventFilter>()
+
+    private fun show(state: NightDetailUiState) = compose.setContent {
+        SleepGuardTheme(SleepGuardPalette) {
+            NightDetailScreen(state, { backs++ }, { retries++ }, { filters += it }, ZoneOffset.UTC)
+        }
+    }
+
+    @Test
+    fun `a loaded night shows its score, stats and events`() {
+        show(loaded)
+
+        compose.onNode(
+            SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "81 out of 100")
+        ).assertExists()
+        compose.onNodeWithText("8:00:00").assertIsDisplayed()
+        // A lazy list composes only what is on screen: scroll to the events first.
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("EVENTS · 1"))
+        compose.onNodeWithText("EVENTS · 1").assertIsDisplayed()
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasContentDescription("Snoring, 11:30 PM, 2:30"))
+        compose.onNodeWithContentDescription("Snoring, 11:30 PM, 2:30").assertIsDisplayed()
+    }
+
+    @Test
+    fun `choosing a filter asks for it`() {
+        show(loaded)
+
+        compose.onNodeWithText("Sleep Talking").performClick()
+
+        assertEquals(listOf(EventFilter.SLEEP_TALKING), filters)
+    }
+
+    @Test
+    fun `an error offers to try again`() {
+        show(NightDetailUiState.Error)
+
+        compose.onNodeWithText("Unable to load session").assertIsDisplayed()
+        compose.onNodeWithText("Try Again").performClick()
+
+        assertEquals(1, retries)
+    }
+
+    @Test
+    fun `a missing night says so, and back goes back`() {
+        show(NightDetailUiState.NotFound)
+
+        compose.onNodeWithText("Night not found").assertIsDisplayed()
+        compose.onNodeWithText("Back").performClick()
+
+        assertEquals(1, backs)
+    }
+}

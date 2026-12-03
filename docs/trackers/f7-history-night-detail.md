@@ -4,13 +4,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Backlog |
+| **Status** | Done |
 | **Priority** | P0 |
 | **Version** | V1.0 |
-| **Blocked By** | F6-T1 |
-| **Started** | — |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Blocked By** | — |
+| **Started** | 2026-12-03 |
+| **Completed** | 2026-12-03 |
+| **Feature Doc** | [f7-history-night-detail.md](../features/f7-history-night-detail.md) |
 
 ## Summary
 
@@ -20,7 +20,7 @@ The reference slice, as F3 was on iOS: the History list of nights, updating live
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F7-T1 | History → Night detail | Feature | Backlog | F6-T1 | :feature:history, :feature:nightdetail, :core:designsystem, :app | — | — |
+| F7-T1 | History → Night detail | Feature | Done | F6-T1 | :feature:history, :feature:nightdetail, :core:designsystem, :app | 2026-12-03 | 2026-12-03 |
 
 ## Task Details
 
@@ -29,28 +29,35 @@ The reference slice, as F3 was on iOS: the History list of nights, updating live
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/presentation-layer.md`, `navigation.md`, `dependency-injection.md`, `brands.md`, `feature-template.md` |
-| Status | Backlog |
-| Started | — |
-| Completed | — |
+| Status | Done |
+| Started | 2026-12-03 |
+| Completed | 2026-12-03 |
 
 **Acceptance Criteria:**
-- [ ] `:core:designsystem`: the theme from a brand's palette, the few components the slice needs, accessibility labels
-- [ ] `:feature:history`: ViewModel (loading, empty, loaded; delete with confirmation; failure as state), stateless screen, route composable; intents out as lambdas
-- [ ] `:feature:nightdetail`: ViewModel (loading, loaded, error, retry) over `LoadNightDetailUseCase`
-- [ ] `:app`: Application, the composition root (constructor injection, no container outside it), one Activity, Navigation 3 back stack owned by the app, a testable navigator, deep link `<scheme>://night/<id>` with History beneath
-- [ ] Brands as product flavors (`sleepguard`, `lite`): identity in the flavor entry, runtime differences in the brand folder
-- [ ] Tests: ViewModels with fakes (states, intents, cancellation), Compose UI tests on Robolectric (states, clicks, semantics), navigator and deep-link tests, a test that builds the composition root and every ViewModel factory
-- [ ] Debug builds seed sample nights; release builds don't
-- [ ] Every brand variant assembles; `./gradlew check` green
-- [ ] Run on a device or emulator and look at both brands (or record that it couldn't be done)
+- [x] `:core:designsystem`: the theme from a brand's palette, the few components the slice needs, accessibility labels
+- [x] `:feature:history`: ViewModel (loading, empty, loaded; delete with confirmation; failure as state), stateless screen, route composable; intents out as lambdas
+- [x] `:feature:nightdetail`: ViewModel (loading, loaded, error, retry) over `LoadNightDetailUseCase`
+- [x] `:app`: Application, the composition root (constructor injection, no container outside it), one Activity, Navigation 3 back stack owned by the app, a testable navigator, deep link `<scheme>://night/<id>` with History beneath
+- [x] Brands as product flavors (`sleepguard`, `lite`): identity in the flavor entry, runtime differences in the brand folder
+- [x] Tests: ViewModels with fakes (states, intents, cancellation), Compose UI tests on Robolectric (states, clicks, semantics), navigator and deep-link tests, a test that builds the composition root and every ViewModel factory
+- [x] Debug builds seed sample nights; release builds don't
+- [x] Every brand variant assembles; `./gradlew check` green
+- [x] Run on a device or emulator and look at both brands (or record that it couldn't be done): **couldn't be done**, no system image, emulator or device on this machine; recorded below
 
 **Prompt Used:**
-_(filled after task completion)_
+"continue": build the reference slice: port the event list, the design system, History and the night detail, the app with Navigation 3, deep links and two brands, with tests at every level.
 
 **Notes:**
 - **From F6:** `:app` builds one `PersistenceAdapters(context, Dispatchers.IO)` for the process. Check the merged app manifest carries the adapter's `dataExtractionRules` and `fullBackupContent`, and that Lint is clean on it.
 - **From F5:** port SleepCore's `EventFilter` and `EventListRow` (`NightEventList.swift`) with `NightEventListTests` into `:core:domain` before building the night detail's event list.
-_(decisions, issues, deviations)_
+- **Done in F7:**
+  - `EventFilter`/`EventListRow` ported with SleepCore's `NightEventListTests`.
+  - Deep links parse with `java.net.URI` in `AppRoute.parse`, not Navigation 3's `UriDeepLinkMatcher`: one pattern, tested on the JVM.
+  - The app's Robolectric SDK is pinned in `app/src/test/resources/robolectric.properties`; AGP refuses `testOptions.targetSdk` for an application.
+  - Compose tests use the `v2` rule (the original is deprecated; warnings are errors).
+  - Dates, times and months use the configuration's locale (Lint `NonObservableLocale`).
+- **Not run on a device:** no system image, emulator or device on this machine. Both brands are unseen; the release build's R8 output has not run. Owner asked whether to install an emulator image.
+- **Differences from iOS, for later features:** History shows a card per night under month headers (iOS groups by day and expands days with several nights); the detail has no timeline, gap and low-battery banners, "Show all" or playback; delete is a long press or the accessibility action, no swipe.
 
 ---
 

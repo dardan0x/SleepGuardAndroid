@@ -22,8 +22,8 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 |---|---------|--------|-------|-------|
 | F4 | Build foundation | Done | 1/1 | Gradle 9, AGP 9, version catalog, convention plugins that enforce module boundaries, formatting, detekt, Lint, CI |
 | F5 | Domain | Done | 1/1 | The night, its rules (ported from SleepCore with the iOS goldens), ports, use cases, fakes and port contracts |
-| F6 | Persistence adapter | Done | 0/1 | Room 3 behind `NightRepository`, the clip store, the contract test |
-| F7 | History → Night detail | Backlog | 0/1 | The reference slice: two feature modules, ViewModels, the composition root, Navigation 3, deep links, two brands, Compose UI tests |
+| F6 | Persistence adapter | Done | 1/1 | Room 3 behind `NightRepository`, the clip store, the contract test |
+| F7 | History → Night detail | Done | 1/1 | The reference slice: two feature modules, ViewModels, the composition root, Navigation 3, deep links, two brands, Compose UI tests |
 
 ## M3 — Product (planned after F7; trackers written when each is planned)
 
@@ -48,7 +48,7 @@ F0 → F1 (approval) → F2 → F3 → F4 → F5 → F6 → F7 → F8 … F15
 
 ## Drafted ahead of approval
 
-Before the owner switched this project to the task-by-task process (2026-12-02), foundation code was drafted to prove the toolchain: `build-logic/`, `:core:domain` (28 tests, the iOS golden score reproduced), `:core:testing`, and most of `:adapter:persistence` (which fails Room's KSP step: Room 3 renamed `@Relation`'s parameters). It is uncommitted and kept outside the repository, in a sibling folder `SleepGuardAndroid-draft/`; each part comes back in the task that reviews it. F4, F5 and F6 review it against the approved architecture, finish it, and commit it; anything the approval changes is changed there.
+Before the owner switched this project to the task-by-task process (2026-12-02), foundation code was drafted to prove the toolchain: `build-logic/`, `:core:domain` (28 tests, the iOS golden score reproduced), `:core:testing`, and most of `:adapter:persistence` (which fails Room's KSP step: Room 3 renamed `@Relation`'s parameters). It is uncommitted and kept outside the repository, in a sibling folder `SleepGuardAndroid-draft/`; each part comes back in the task that reviews it. F4, F5 and F6 review it against the approved architecture, finish it, and commit it; anything the approval changes is changed there. All of it has landed: the last part, the app and feature build files, in F7.
 
 ## Out of scope (until decided otherwise)
 

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nightdetail_back">Back</string>
+    <string name="nightdetail_not_found_title">Night not found</string>
+    <string name="nightdetail_not_found_message">This night is no longer saved.</string>
+    <string name="nightdetail_error_title">Unable to load session</string>
+    <string name="nightdetail_error_message">Something went wrong while opening this night.</string>
+    <string name="nightdetail_try_again">Try Again</string>
+    <string name="nightdetail_stat_duration">Duration</string>
+    <string name="nightdetail_stat_snoring">Snoring</string>
+    <string name="nightdetail_stat_snore_time">Snore Time</string>
+    <string name="nightdetail_stat_events">Events</string>
+    <string name="nightdetail_stat_disturbances">Disturbances</string>
+    <string name="nightdetail_filter_all">All</string>
+    <string name="nightdetail_filter_snoring">Snoring</string>
+    <string name="nightdetail_filter_sleep_talking">Sleep Talking</string>
+    <string name="nightdetail_filter_noise">Noise</string>
+    <string name="nightdetail_events_all">EVENTS · %1$d</string>
+    <string name="nightdetail_events_snoring">SNORING EVENTS · %1$d</string>
+    <string name="nightdetail_events_sleep_talking">SLEEP TALKING EVENTS · %1$d</string>
+    <string name="nightdetail_events_noise">DISTURBANCES · %1$d</string>
+    <string name="nightdetail_kind_snoring">Snoring</string>
+    <string name="nightdetail_kind_sleep_talking">Sleep talking</string>
+    <string name="nightdetail_kind_coughing">Coughing</string>
+    <string name="nightdetail_kind_noise">Noise</string>
+</resources>

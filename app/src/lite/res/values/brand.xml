@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SleepGuard Lite</string>
+    <color name="brand_background">#FF0B1A1A</color>
+    <color name="brand_accent">#FF2EC4B6</color>
+</resources>

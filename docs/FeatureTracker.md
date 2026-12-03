@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F6 — Persistence adapter (Done) |
-| Task | F6-T1 (Done) |
-| Branch | `feature/f6-persistence` (pushed, complete) |
+| Feature | F7 — History → Night detail (Done) |
+| Task | F7-T1 (Done) |
+| Branch | `feature/f7-history-night-detail` (pushed, complete) |
 | Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f6-persistence` → `main` (check CI on GitHub). Then "continue": pull `main`, create and push `feature/f7-history-night-detail`, bring back `app/` and `feature/` build files from `../SleepGuardAndroid-draft/`, start F7-T1 (read F5's and F6's notes in the F7 tracker first) |
+| Next action | Owner opens and merges the pull request `feature/f7-history-night-detail` → `main` (check CI on GitHub). Then "continue": pull `main`, plan F8 (Statistics) as a tracker, or the feature the owner picks from `Roadmap.md` M3. Open questions: install an emulator image; JDK 21 |
 
 ---
 
@@ -25,18 +25,18 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 8 |
-| Done | 7 |
+| Done | 8 |
 | In Progress | 0 |
-| Backlog | 1 |
+| Backlog | 0 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 8 |
-| Tasks Done | 7 |
+| Tasks Done | 8 |
 | Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 1 |
+| Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **88%** |
+| **Progress** | **100%** |
 
 F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -51,7 +51,7 @@ F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F4 | Build foundation | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f4-build-foundation.md) |
 | F5 | Domain | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f5-domain.md) |
 | F6 | Persistence adapter | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f6-persistence.md) |
-| F7 | History → Night detail | P0 | Backlog | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f7-history-night-detail.md) |
+| F7 | History → Night detail | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f7-history-night-detail.md) |
 
 ## Activity Log
 
@@ -59,6 +59,9 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-03 | F7-T1 | Completed | Event list ported; design system, History, night detail, app with Navigation 3, deep links and two brands; 4 APKs; `assemble check --rerun-tasks` green. Not run on a device (none available). F7 done, waiting for the GitHub merge |
+| 2026-12-03 | F7 | Started | Feature branch `feature/f7-history-night-detail` created and pushed |
+| 2026-12-03 | F6 | Merged | Pull request #6 |
 | 2026-12-03 | F6-T1 | Completed | Room 3 adapter brought back and fixed; repository contract passes against Room; backup rules; CI checks the schema. Robolectric on SDK 35 (JDK 17). F6 done, waiting for the GitHub merge |
 | 2026-12-03 | F6 | Started | Feature branch `feature/f6-persistence` created and pushed |
 | 2026-12-03 | F5 | Merged | Pull request #5 |
@@ -83,7 +86,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| — | F6 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
+| — | F7 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
 
 ## Blocked
 
@@ -96,12 +99,13 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F7-T1 | History → Night detail | P0 | F6 done; starts once F6 is on `main` (build files in `../SleepGuardAndroid-draft/app/`, `feature/`) |
+| — | F8 | P1 | Next in `Roadmap.md` M3; gets its tracker when planned |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F7-T1 | History → Night detail | 2026-12-03 | 1 sitting |
 | F6-T1 | Persistence adapter | 2026-12-03 | 1 sitting |
 | F5-T1 | Domain | 2026-12-03 | 1 sitting |
 | F4-T1 | Build foundation | 2026-12-03 | 1 sitting |
