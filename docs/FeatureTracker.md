@@ -2,7 +2,7 @@
 
 > Updated by the AI after every task. This is the source of truth for project state.
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ---
 
@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F9 — Recording and detection |
-| Task | F9-T1 — Recording and detection |
+| Task | F9-T2 — Emulator audio and system-bar icons |
 | Branch | `feature/f9-recording-detection` (pushed; task branch merged) |
 | Step | `awaiting-merge` |
-| Next action | The owner merges `feature/f9-recording-detection` → `main` on GitHub after CI; then plan F10 (clip playback) |
+| Next action | The owner merges `feature/f9-recording-detection` → `main` on GitHub after CI; snoring by sound still to check with a real recording; then plan F10 (clip playback) |
 
 ---
 
@@ -61,6 +61,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F9-T2 | Completed | Debug builds hear a WAV file in place of the microphone (`docs/emulator-audio.md`); sleep talking detected by sound on the emulator; snoring not yet (needs a real recording); light system-bar icons; `assemble check` green |
 | 2026-12-03 | F9-T1 | Completed | Detection ported with its tests and replays; `NightRecorder`, session, checkpoints and recovery; `:adapter:audio` (YAMNet on LiteRT); `:feature:recording`; foreground service; `assemble check` green. Emulator: both brands' flow, save, recovery; detection by sound not checked (emulator mic silent). F9 done, waiting for the GitHub merge |
 | 2026-12-03 | F9 | Started | Feature branch `feature/f9-recording-detection`; one task, F9-T1. Owner: YAMNet on LiteRT; no phone for now |
 | 2026-12-03 | F4 | Merged | Pull request #9 (JDK 21) |
@@ -117,6 +118,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F9-T2 | Emulator audio | 2026-12-04 | 1 sitting |
 | F9-T1 | Recording and detection | 2026-12-03 | 1 sitting |
 | F4-T2 | JDK 21 | 2026-12-03 | 1 sitting |
 | F8-T2 | Fixes from the first device run | 2026-12-03 | 1 sitting |

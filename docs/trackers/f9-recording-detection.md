@@ -21,6 +21,7 @@ A night, start to finish, as on iOS: Start (microphone and notification permissi
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
 | F9-T1 | Recording and detection | Feature | Done | F4-T2 | :core:domain, :adapter:audio, :adapter:persistence, :feature:recording, :app | 2026-12-03 | 2026-12-03 |
+| F9-T2 | Emulator audio: a WAV file as the microphone (debug), light system-bar icons | Fix | Done | F9-T1 | :adapter:audio, :app | 2026-12-03 | 2026-12-04 |
 
 ## Task Details
 

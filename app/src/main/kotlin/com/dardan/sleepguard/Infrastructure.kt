@@ -27,7 +27,8 @@ class Infrastructure(
                 context,
                 clipsDirectory = persistence.clipsDirectory,
                 ioDispatcher = Dispatchers.IO,
-                cpuDispatcher = Dispatchers.Default
+                cpuDispatcher = Dispatchers.Default,
+                microphoneStandIn = MicrophoneStandIn.file(context)
             )
             val battery = context.getSystemService(BatteryManager::class.java)
             return Infrastructure(

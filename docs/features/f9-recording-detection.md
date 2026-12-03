@@ -59,10 +59,10 @@ None in behaviour: both brands record the same way. Colours come from the brand'
 
 ## Not yet
 
-- Detection by real sound on a device: the emulator's microphone gave silence on this Mac. Calibration of YAMNet's thresholds and battery cost need a phone.
+- Snoring detected by sound: sleep talking was, on the emulator from a WAV file (`docs/emulator-audio.md`); snoring needs a real recording. Calibration of YAMNet's thresholds and battery cost need a phone.
 - The start delay isn't remembered (F11); no timeline, melody or low-battery banners on the summary (F10, F14); no Snore Interrupter (F14).
-- The bedside clock's status-bar icons are dark on the dark background.
 
 ## Tasks completed
 
 - F9-T1 — Recording and detection (2026-12-03)
+- F9-T2 — Emulator audio and system-bar icons (2026-12-04)
