@@ -9,7 +9,7 @@ The Statistics tab: a dashboard of the latest nights, and from it Trends, the Ca
 | `core/domain/…/rules/NightDay.kt` | `NightDay` (a day's nights added up) and `NightDayStats` (the last 7 recorded days), ported from SleepCore |
 | `core/domain/…/rules/NightDashboard.kt` | The dashboard: latest night, the day's score, recent nights, "last night", the week strip |
 | `core/domain/…/rules/NightPeriod.kt`, `ScoreTrend.kt`, `CalendarMonth.kt` | Trends' period, the week-over-week trend, a calendar month and its 6-week grid |
-| `core/designsystem/` | `BarChart`, `WeekStrip`, `Legend`, `PillPicker`, `MonthHeader`/`MonthGrid`, `ScoreRow`, `BackBar`, `NightStatsGrid` (moved from the night detail); `StatCard` gains a value colour; a small `ScoreGauge` drops its caption |
+| `core/designsystem/` | `CenteredStatTile` (the Calendar's counts), `BarChart`, `WeekStrip`, `Legend`, `PillPicker`, `MonthHeader`/`MonthGrid`, `ScoreRow`, `BackBar`, `NightStatsGrid` (moved from the night detail); `StatCard` gains a value colour; a small `ScoreGauge` drops its caption |
 | `feature/statistics/` | Four ViewModels (`Statistics`, `Trends`, `Calendar`, `LastSevenNights`), their states, `CalendarDay` (the grid's cells, tested), screens, routes, previews, strings |
 | `app/…/navigation/Tab.kt`, `AppTabBar.kt` | The tabs and the bottom bar |
 | `app/…/navigation/AppNavigator.kt`, `AppNavDisplay.kt`, `AppRoute.kt`, `Keys.kt` | A back stack per tab; the new keys; the `last7nights` link |
@@ -52,9 +52,11 @@ None: both brands have the same two tabs. Tabs move into `BrandConfiguration` wh
 
 ## Not yet
 
-- Not run on a device or emulator.
+- Run on the Android 16 emulator only (both brands); not on a phone, and release builds not run.
+
 - Start Recording on the empty dashboard (F9), the profile prompt (F11), the sleep-stages card (F13).
 
 ## Tasks completed
 
 - F8-T1 — Statistics (2026-12-03)
+- F8-T2 — Fixes from the first device run (2026-12-03)
