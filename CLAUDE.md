@@ -117,7 +117,7 @@ Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in
 
 ## Testing
 
-- **JUnit 4, `kotlin.test`, coroutines-test, Turbine, Robolectric.** Everything runs in `./gradlew check` without a device. Robolectric runs Android 15 (`robolectricSdk` in the catalog, set by the convention plugins): its Android 16 and later need Java 21, and the build is on JDK 17.
+- **JUnit 4, `kotlin.test`, coroutines-test, Turbine, Robolectric.** Everything runs in `./gradlew check` without a device. Robolectric runs Android 15 (`robolectricSdk` in the catalog, set by the convention plugins for libraries and by `app/src/test/resources/robolectric.properties` for the app, where AGP doesn't allow it): its Android 16 and later need Java 21, and the build is on JDK 17.
 - **Must have tests:** rules, use cases, ViewModels (with fakes), mappers, adapters (in-memory Room, temporary folders), item builders, `AppNavigator` and deep links, and `AppGraph` built for every brand with every ViewModel factory called.
 - **Screens** get Compose UI tests under Robolectric: each state renders, clicks call intents, semantics.
 - **Fakes, never mocks:** no MockK or Mockito in the build. Interfaces exist only at boundaries (ports); everything else is tested as the real class.

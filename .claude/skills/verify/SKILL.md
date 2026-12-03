@@ -10,7 +10,7 @@ Proves the working tree meets the bar a task must clear before its handover.
 ## Steps
 
 1. **Boundaries and configuration:** `./gradlew help`. A forbidden module dependency fails here, naming the rule (`ModuleRules.kt`).
-2. **Every brand variant:** `./gradlew assemble`. This builds `sleepguard` and `lite`, debug and release. Until `:app` exists (F7) there is no variant to build: say so.
+2. **Every brand variant:** `./gradlew assemble`. This builds `sleepguard` and `lite`, debug and release (R8 shrinks the release builds).
 3. **Every check:** `./gradlew check`. This runs formatting (Spotless/ktlint), detekt, `checkSourceRules`, the JVM and Robolectric tests, Lint, and `build-logic`'s own tests.
 4. **Formatting fix, only if step 3 failed on formatting:** run `./gradlew spotlessApply`, show the diff, and run step 3 again.
 
