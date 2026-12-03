@@ -14,8 +14,9 @@ complexity:
 
 naming:
   FunctionNaming:
-    # Composables are PascalCase.
-    ignoreAnnotated: ['Composable']
+    # Composables are PascalCase. A test's name is a sentence in backticks, also in
+    # :core:testing's port contracts, which ship in src/main for other modules' tests.
+    ignoreAnnotated: ['Composable', 'Test']
   MatchingDeclarationName:
     # A file may hold a type and the small types it uses (a UiState and its rows).
     active: false

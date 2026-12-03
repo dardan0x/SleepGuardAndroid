@@ -13,12 +13,12 @@ The iOS app keeps its night rules in the Swift module SleepCore. On this machine
 2. **Write** the Kotlin rule in `core/domain/src/main/kotlin/com/dardan/sleepguard/core/domain/rules/`.
    - Pure: no clock, no I/O.
    - The same constants, with names close enough to compare side by side.
-   - Swift types map to: `Date` → `java.time.Instant`, `TimeInterval` → `kotlin.time.Duration`, value structs → `data class`.
+   - Swift types map to: `Date` → `java.time.Instant`, `TimeInterval` → `kotlin.time.Duration`, `UUID` ids → value classes (`NightId`, `NightEventId`), value structs → `data class` (a plain class with `equals` when the Swift initializer normalizes its input, as `NightEpisode` sorts its events).
 3. **Port the tests** case for case, with the same inputs and the same expected numbers. Name the Swift test in the Kotlin test's KDoc:
    ```kotlin
    /** The cases are SleepCore's `SleepScoreFormulaTests` on iOS, unchanged. */
    ```
-   Fixtures come from `NightFixtures` in `:core:testing`; add any the Swift tests use.
+   Fixtures come from `Sample` in `:core:testing`, which has SleepCore's `Sample` start and defaults; add any the Swift tests use.
 4. **Run** `./gradlew :core:domain:test`.
 
 ## Rules

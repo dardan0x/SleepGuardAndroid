@@ -48,6 +48,7 @@ The reference slice, as F3 was on iOS: the History list of nights, updating live
 _(filled after task completion)_
 
 **Notes:**
+- **From F5:** port SleepCore's `EventFilter` and `EventListRow` (`NightEventList.swift`) with `NightEventListTests` into `:core:domain` before building the night detail's event list.
 _(decisions, issues, deviations)_
 
 ---
