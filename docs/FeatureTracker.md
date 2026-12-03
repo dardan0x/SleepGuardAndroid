@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F9 — Recording and detection |
-| Task | F9-T2 — Emulator audio and system-bar icons |
-| Branch | `feature/f9-recording-detection` (pushed; task branch merged) |
-| Step | `awaiting-merge` |
-| Next action | The owner merges `feature/f9-recording-detection` → `main` on GitHub after CI; snoring by sound still to check with a real recording; then plan F10 (clip playback) |
+| Feature | F10 — Clip playback |
+| Task | F10-T1 — Clip playback |
+| Branch | `feature/f10/t1-clip-playback` (local, off `feature/f10-clip-playback`) |
+| Step | `building` |
+| Next action | Domain first: port `ClipPlaylist`, `PlaybackGain`, `WaveformAccumulator` with their tests; ports and fakes; then the Media3 player and waveform reader, the player screen, the sheets in `:app` (tracker criteria, in order) |
 
 ---
 
@@ -24,9 +24,9 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 10 |
+| Features (tracked) | 11 |
 | Done | 10 |
-| In Progress | 0 |
+| In Progress | 1 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
@@ -38,7 +38,7 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | — | — |
 | **Progress** | **92%** |
 
-F10–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
+F11–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
 ## Features
 
@@ -54,6 +54,7 @@ F10–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F7 | History → Night detail | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f7-history-night-detail.md) |
 | F8 | Statistics | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f8-statistics.md) |
 | F9 | Recording and detection | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f9-recording-detection.md) |
+| F10 | Clip playback | P1 | In Progress | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f10-clip-playback.md) |
 
 ## Activity Log
 
@@ -61,6 +62,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F10 | Started | Feature branch `feature/f10-clip-playback`; one task, F10-T1 |
+| 2026-12-04 | F9 | Merged | Pull request #10 |
 | 2026-12-04 | F9-T2 | Completed | Debug builds hear a WAV file in place of the microphone (`docs/emulator-audio.md`); sleep talking detected by sound on the emulator; snoring not yet (needs a real recording); light system-bar icons; `assemble check` green |
 | 2026-12-03 | F9-T1 | Completed | Detection ported with its tests and replays; `NightRecorder`, session, checkpoints and recovery; `:adapter:audio` (YAMNet on LiteRT); `:feature:recording`; foreground service; `assemble check` green. Emulator: both brands' flow, save, recovery; detection by sound not checked (emulator mic silent). F9 done, waiting for the GitHub merge |
 | 2026-12-03 | F9 | Started | Feature branch `feature/f9-recording-detection`; one task, F9-T1. Owner: YAMNet on LiteRT; no phone for now |
@@ -100,6 +103,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
+| F10-T1 | F10 | 2026-12-04 | AI |
 
 ## Blocked
 
@@ -112,7 +116,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | F10 | P1 | Clip playback, after F9 (`Roadmap.md` M3) |
+| — | F11 | P1 | Settings and storage limits (`Roadmap.md` M3) |
 
 ## Completed (last 10)
 
