@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.dardan.sleepguard.core.designsystem.CenteredStatTile
 import com.dardan.sleepguard.core.designsystem.Legend
 import com.dardan.sleepguard.core.designsystem.MonthGrid
 import com.dardan.sleepguard.core.designsystem.MonthGridDay
@@ -13,7 +14,6 @@ import com.dardan.sleepguard.core.designsystem.MonthHeader
 import com.dardan.sleepguard.core.designsystem.ScoreRow
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
-import com.dardan.sleepguard.core.designsystem.StatCard
 import com.dardan.sleepguard.core.domain.model.NightId
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -71,19 +71,19 @@ internal fun CalendarScreen(state: CalendarUiState, actions: CalendarActions) {
 private fun MonthStats(state: CalendarUiState.Loaded) {
     val palette = SleepGuardTheme.palette
     Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        StatCard(
+        CenteredStatTile(
             stringResource(R.string.statistics_sessions),
             "${state.month.nights.size}",
             palette.accent,
             Modifier.weight(1f)
         )
-        StatCard(
+        CenteredStatTile(
             stringResource(R.string.statistics_avg_score),
             state.month.averageScore?.toString() ?: "—",
             palette.scoreGreen,
             Modifier.weight(1f)
         )
-        StatCard(
+        CenteredStatTile(
             stringResource(R.string.statistics_loud_nights),
             "${state.month.loudNightCount}",
             palette.snoreLoud,

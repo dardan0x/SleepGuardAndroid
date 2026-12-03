@@ -1,5 +1,6 @@
 package com.dardan.sleepguard
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -63,6 +65,17 @@ class MainActivityTest {
 
             compose.onNodeWithText("Back").performClick()
             title("Statistics").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `Android hands every link the app parses to this Activity`() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        for (path in listOf("night/some-id", "last7nights")) {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("${BuildConfig.DEEP_LINK_SCHEME}://$path"))
+                .setPackage(context.packageName)
+            val handlers = context.packageManager.queryIntentActivities(intent, 0)
+            assertEquals(MainActivity::class.java.name, handlers.singleOrNull()?.activityInfo?.name, path)
         }
     }
 }
