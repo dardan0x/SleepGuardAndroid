@@ -36,4 +36,8 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 // features in F7.
 include(":core:domain")
 include(":core:testing")
+include(":core:designsystem")
 include(":adapter:persistence")
+include(":feature:history")
+include(":feature:nightdetail")
+include(":app")
