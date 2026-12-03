@@ -7,7 +7,7 @@
 | **Status** | Backlog (drafted) |
 | **Priority** | P0 |
 | **Version** | V1.0 |
-| **Blocked By** | F5-T1 |
+| **Blocked By** | — |
 | **Started** | — |
 | **Completed** | — |
 | **Feature Doc** | — |
@@ -46,6 +46,7 @@ Nights are stored with Room 3 behind `NightRepository`, with their summary besid
 _(filled after task completion)_
 
 **Notes:**
+- **From F5:** the domain changed under the draft. The mappers must store `Night.sleepStages` (segments, not `StageStats`), `NightEventId`, and the event's confidence and spectral fields. Store `SleepScore.cacheVersion(config)` beside each summary, so a formula or config change can re-score stored nights. Run `NightRepositoryContract` against `RoomNightRepository`.
 - **Drafted 2026-12-02, uncommitted, in `../SleepGuardAndroid-draft/` (moved out of the repo; copy back at the start of this task):** entities, DAO (transactions for replace and all-or-none delete), database, mappers with codecs for bursts and gaps, `RoomNightRepository`, `FileClipStore`, `PersistenceAdapters`. **Does not compile from clean:** Room 3's `@Relation` takes `parentColumns`/`entityColumns` arrays; `NightWithEvents` uses Room 2's `parentColumn`/`entityColumn` (KSP error, found in F1-T1 with `--rerun-tasks`; an earlier success was cached). Not yet written: the tests, the backup rules. Not yet run: KSP schema export check.
 
 ---
