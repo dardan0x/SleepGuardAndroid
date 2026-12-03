@@ -16,6 +16,7 @@
     <!-- "Nov 9 · 11:10 PM – 6:45 AM": the date, then the start and end times. -->
     <string name="statistics_date_and_times">%1$s · %2$s – %3$s</string>
     <string name="statistics_empty_title">No sessions yet</string>
+    <string name="statistics_start_recording">Start Recording</string>
     <string name="statistics_empty_message">Start your first recording to see how you slept and detect snoring patterns.</string>
     <!-- Trends -->
     <string name="statistics_trends_title">Trends</string>

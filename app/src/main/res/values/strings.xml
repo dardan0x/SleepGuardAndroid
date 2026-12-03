@@ -2,4 +2,7 @@
 <resources>
     <string name="tab_statistics">Statistics</string>
     <string name="tab_history">Sessions</string>
+    <string name="recording_notification_channel">Recording</string>
+    <string name="recording_notification_title">Recording your night</string>
+    <string name="recording_notification_text">Tap to open the bedside clock.</string>
 </resources>

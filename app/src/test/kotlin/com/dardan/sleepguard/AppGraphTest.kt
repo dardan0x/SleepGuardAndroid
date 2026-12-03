@@ -1,9 +1,12 @@
 package com.dardan.sleepguard
 
 import com.dardan.sleepguard.core.domain.model.NightId
+import com.dardan.sleepguard.core.testing.FakeAudioCapture
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
 import com.dardan.sleepguard.core.testing.FakeNightRepository
+import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 import com.dardan.sleepguard.core.testing.MainDispatcherRule
+import com.dardan.sleepguard.core.testing.Sample
 import kotlin.test.assertNotNull
 import org.junit.Rule
 import org.junit.Test
@@ -16,7 +19,17 @@ class AppGraphTest {
     @get:Rule
     val main = MainDispatcherRule()
 
-    private val graph = AppGraph(Infrastructure(FakeNightRepository(), FakeClipFileStore()), Brand.configuration)
+    private val graph =
+        AppGraph(
+            Infrastructure(
+                FakeNightRepository(),
+                FakeClipFileStore(),
+                FakeRecordingCheckpointStore(),
+                newCapture = ::FakeAudioCapture,
+                isCharging = { true }
+            ),
+            Brand.configuration
+        )
 
     @Test
     fun `every ViewModel factory builds`() {
@@ -26,6 +39,11 @@ class AppGraphTest {
         assertNotNull(graph.trendsViewModel())
         assertNotNull(graph.calendarViewModel())
         assertNotNull(graph.lastSevenNightsViewModel())
+        assertNotNull(graph.prestartViewModel())
+        assertNotNull(graph.countdownViewModel())
+        assertNotNull(graph.bedsideClockViewModel())
+        assertNotNull(graph.sessionSummaryViewModel(Sample.night()))
         assertNotNull(graph.commitNight)
+        assertNotNull(graph.recoverInterruptedNight)
     }
 }

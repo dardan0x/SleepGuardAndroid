@@ -31,7 +31,11 @@ class StatisticsScreenTest {
     val compose = createComposeRule()
 
     private val asked = mutableListOf<String>()
-    private val actions = StatisticsActions({ asked += "trends" }, { asked += "calendar" }, { asked += "last7" })
+    private val actions =
+        StatisticsActions({ asked += "trends" }, { asked += "calendar" }, { asked += "last7" }, {
+            asked +=
+                "start"
+        })
 
     private fun show(state: StatisticsUiState) = compose.setContent {
         SleepGuardTheme(SleepGuardPalette) { StatisticsScreen(state, actions) }
@@ -52,6 +56,8 @@ class StatisticsScreenTest {
         show(StatisticsUiState.Empty)
 
         compose.onNodeWithText("No sessions yet").assertIsDisplayed()
+        compose.onNodeWithText("Start Recording").performClick()
+        assertEquals(listOf("start"), asked)
     }
 
     @Test

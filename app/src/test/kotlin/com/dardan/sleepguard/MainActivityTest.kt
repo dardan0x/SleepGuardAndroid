@@ -14,11 +14,13 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import com.dardan.sleepguard.core.testing.Sample
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 
 /** The real Activity, application and navigation, driven by this brand's deep links and the tab bar. */
@@ -69,9 +71,35 @@ class MainActivityTest {
     }
 
     @Test
+    fun `the start link opens the prestart over the dashboard, and Cancel goes back to it`() {
+        ActivityScenario.launch<MainActivity>(link("start")).use {
+            title("Ready to track your sleep?").assertIsDisplayed()
+            compose.onNodeWithText("Cancel").performClick()
+            title("Statistics").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `a night under way replaces the tabs, and a link waits until it is over`() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val recorder = ApplicationProvider.getApplicationContext<SleepGuardApplication>().graph.nightRecorder
+        recorder.recovered(Sample.night(hours = 7.5))
+        compose.onNodeWithText("You slept 7h 30 mins").assertIsDisplayed()
+
+        // A link arriving while the app runs, as Android delivers it to a singleTop Activity.
+        activity.newIntent(link("last7nights"))
+        compose.waitForIdle()
+        compose.onNodeWithText("You slept 7h 30 mins").assertIsDisplayed()
+
+        recorder.finish()
+        title("Last 7 Nights").assertIsDisplayed()
+        activity.pause().stop().destroy()
+    }
+
+    @Test
     fun `Android hands every link the app parses to this Activity`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        for (path in listOf("night/some-id", "last7nights")) {
+        for (path in listOf("night/some-id", "last7nights", "start")) {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("${BuildConfig.DEEP_LINK_SCHEME}://$path"))
                 .setPackage(context.packageName)
             val handlers = context.packageManager.queryIntentActivities(intent, 0)

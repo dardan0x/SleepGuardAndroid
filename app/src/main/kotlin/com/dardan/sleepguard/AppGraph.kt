@@ -1,11 +1,19 @@
 package com.dardan.sleepguard
 
+import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.model.NightId
+import com.dardan.sleepguard.core.domain.recording.NightRecorder
 import com.dardan.sleepguard.core.domain.usecase.CommitNightUseCase
 import com.dardan.sleepguard.core.domain.usecase.DeleteNightsUseCase
+import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
 import com.dardan.sleepguard.core.domain.usecase.LoadNightDetailUseCase
+import com.dardan.sleepguard.core.domain.usecase.RecoverInterruptedNightUseCase
 import com.dardan.sleepguard.feature.history.HistoryViewModel
 import com.dardan.sleepguard.feature.nightdetail.NightDetailViewModel
+import com.dardan.sleepguard.feature.recording.BedsideClockViewModel
+import com.dardan.sleepguard.feature.recording.CountdownViewModel
+import com.dardan.sleepguard.feature.recording.PrestartViewModel
+import com.dardan.sleepguard.feature.recording.SessionSummaryViewModel
 import com.dardan.sleepguard.feature.statistics.CalendarViewModel
 import com.dardan.sleepguard.feature.statistics.LastSevenNightsViewModel
 import com.dardan.sleepguard.feature.statistics.StatisticsViewModel
@@ -29,8 +37,25 @@ class AppGraph(
     val applicationScope: CoroutineScope by lazy { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
 
     // Process scope: built once, on first use.
-    val commitNight: CommitNightUseCase by lazy { CommitNightUseCase(infrastructure.nights) }
+    val commitNight: CommitNightUseCase by lazy {
+        CommitNightUseCase(infrastructure.nights, infrastructure.checkpoints)
+    }
     private val deleteNights by lazy { DeleteNightsUseCase(infrastructure.nights, infrastructure.clips) }
+    private val discardRecording by lazy { DiscardRecordingUseCase(infrastructure.checkpoints, infrastructure.clips) }
+    val recoverInterruptedNight: RecoverInterruptedNightUseCase by lazy {
+        RecoverInterruptedNightUseCase(infrastructure.checkpoints)
+    }
+
+    /** The night, for the whole process: the recording service runs it, the screens observe it. */
+    val nightRecorder: NightRecorder by lazy {
+        NightRecorder(
+            newCapture = infrastructure.newCapture,
+            checkpoints = infrastructure.checkpoints,
+            discardRecording = discardRecording,
+            dispatcher = Dispatchers.Default,
+            clock = clock
+        )
+    }
     private val loadNightDetail by lazy { LoadNightDetailUseCase(infrastructure.nights) }
 
     // Screen scope: one ViewModel per back-stack entry, kept for the entry's life.
@@ -46,4 +71,13 @@ class AppGraph(
 
     fun lastSevenNightsViewModel(): LastSevenNightsViewModel =
         LastSevenNightsViewModel(infrastructure.nights, clock.zone)
+
+    fun prestartViewModel(): PrestartViewModel = PrestartViewModel(infrastructure.isCharging)
+
+    fun countdownViewModel(): CountdownViewModel = CountdownViewModel(nightRecorder, clock)
+
+    fun bedsideClockViewModel(): BedsideClockViewModel = BedsideClockViewModel(nightRecorder, clock)
+
+    fun sessionSummaryViewModel(night: Night): SessionSummaryViewModel =
+        SessionSummaryViewModel(night, nightRecorder, commitNight, discardRecording)
 }

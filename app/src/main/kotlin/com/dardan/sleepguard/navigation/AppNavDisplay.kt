@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavEntry
@@ -13,9 +14,11 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.dardan.sleepguard.AppGraph
+import com.dardan.sleepguard.R
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.feature.history.HistoryRoute
 import com.dardan.sleepguard.feature.nightdetail.NightDetailRoute
+import com.dardan.sleepguard.feature.recording.PrestartRoute
 import com.dardan.sleepguard.feature.statistics.CalendarRoute
 import com.dardan.sleepguard.feature.statistics.LastSevenNightsRoute
 import com.dardan.sleepguard.feature.statistics.StatisticsRoute
@@ -31,6 +34,8 @@ fun AppNavDisplay(
     stacks: Map<Tab, List<NavKey>>,
     navigator: AppNavigator,
     graph: AppGraph,
+    onStartNight: (delayMinutes: Int) -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val provider = entryProvider<NavKey> {
@@ -39,7 +44,20 @@ fun AppNavDisplay(
                 viewModel { graph.statisticsViewModel() },
                 onShowTrends = { navigator.push(TrendsKey) },
                 onShowCalendar = { navigator.push(CalendarKey) },
-                onShowLastSevenNights = { navigator.push(LastSevenNightsKey) }
+                onShowLastSevenNights = { navigator.push(LastSevenNightsKey) },
+                onStartRecording = { navigator.push(PrestartKey) }
+            )
+        }
+        entry<PrestartKey> {
+            PrestartRoute(
+                viewModel { graph.prestartViewModel() },
+                appName = stringResource(R.string.app_name),
+                onStartNight = {
+                    navigator.back()
+                    onStartNight(it)
+                },
+                onCancel = navigator::back,
+                onOpenSettings = onOpenSettings
             )
         }
         entry<TrendsKey> { TrendsRoute(viewModel { graph.trendsViewModel() }, onBack = navigator::back) }
