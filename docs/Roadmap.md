@@ -20,7 +20,7 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 
 | # | Feature | Status | Tasks | Notes |
 |---|---------|--------|-------|-------|
-| F4 | Build foundation | In Progress | 1/2 | Gradle 9, AGP 9, version catalog, convention plugins that enforce module boundaries, formatting, detekt, Lint, CI; JDK 21 (F4-T2) |
+| F4 | Build foundation | Done | 2/2 | Gradle 9, AGP 9, version catalog, convention plugins that enforce module boundaries, formatting, detekt, Lint, CI; JDK 21 (F4-T2) |
 | F5 | Domain | Done | 1/1 | The night, its rules (ported from SleepCore with the iOS goldens), ports, use cases, fakes and port contracts |
 | F6 | Persistence adapter | Done | 1/1 | Room 3 behind `NightRepository`, the clip store, the contract test |
 | F7 | History → Night detail | Done | 1/1 | The reference slice: two feature modules, ViewModels, the composition root, Navigation 3, deep links, two brands, Compose UI tests |

@@ -74,8 +74,10 @@ class NightDetailScreenTest {
         // A lazy list composes only what is on screen: scroll to the events first.
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("EVENTS · 1"))
         compose.onNodeWithText("EVENTS · 1").assertIsDisplayed()
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasContentDescription("Snoring, 11:30 PM, 2:30"))
-        compose.onNodeWithContentDescription("Snoring, 11:30 PM, 2:30").assertIsDisplayed()
+        // Android 16 writes a narrow no-break space (U+202F) before AM and PM.
+        val snoring = "Snoring, 11:30\u202FPM, 2:30"
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasContentDescription(snoring))
+        compose.onNodeWithContentDescription(snoring).assertIsDisplayed()
     }
 
     @Test
