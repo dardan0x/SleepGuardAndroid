@@ -8,10 +8,12 @@ import com.dardan.sleepguard.core.domain.rules.SleepScoreConfig
 import com.dardan.sleepguard.core.domain.rules.summary
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
 import com.dardan.sleepguard.core.testing.FakeNightRepository
+import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 import com.dardan.sleepguard.core.testing.Sample
 import java.io.IOException
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertNull
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.first
@@ -75,26 +77,39 @@ class LoadNightDetailUseCaseTest {
 }
 
 class CommitNightUseCaseTest {
+    private val checkpoints = FakeRecordingCheckpointStore(Sample.night())
+
     @Test
-    fun `a night shorter than the save rule is refused and not stored`() = runTest {
+    fun `a night shorter than the save rule is refused, not stored, and keeps its checkpoint`() = runTest {
         val nights = FakeNightRepository()
-        val commit = CommitNightUseCase(nights, SaveRules(minimumDuration = 30.minutes))
+        val commit = CommitNightUseCase(nights, checkpoints, SaveRules(minimumDuration = 30.minutes))
 
         val result = commit(Sample.night(hours = 0.25))
 
         assertEquals(CommitNightUseCase.Result.TOO_SHORT, result)
         assertEquals(emptyList(), nights.observeSummaries().first())
+        assertEquals(0, checkpoints.clears)
     }
 
     @Test
-    fun `a saved night is stored with its computed summary and score version`() = runTest {
-        val nights = FakeNightRepository()
-        val recorded = Sample.night(events = listOf(Sample.event(0.seconds)))
+    fun `a saved night is stored with its computed summary and score version, then its checkpoint is cleared`() =
+        runTest {
+            val nights = FakeNightRepository()
+            val recorded = Sample.night(events = listOf(Sample.event(0.seconds)))
 
-        val result = CommitNightUseCase(nights)(recorded)
+            val result = CommitNightUseCase(nights, checkpoints)(recorded)
 
-        assertEquals(CommitNightUseCase.Result.SAVED, result)
-        assertEquals(listOf(recorded.summary()), nights.observeSummaries().first())
-        assertEquals(SleepScore.cacheVersion(SleepScoreConfig.Default), nights.scoreVersions[recorded.id])
+            assertEquals(CommitNightUseCase.Result.SAVED, result)
+            assertEquals(listOf(recorded.summary()), nights.observeSummaries().first())
+            assertEquals(SleepScore.cacheVersion(SleepScoreConfig.Default), nights.scoreVersions[recorded.id])
+            assertNull(checkpoints.night)
+        }
+
+    @Test
+    fun `a failed save keeps the checkpoint`() = runTest {
+        val nights = FakeNightRepository().apply { failure = IOException("disk") }
+
+        assertFailsWith<IOException> { CommitNightUseCase(nights, checkpoints)(Sample.night()) }
+        assertEquals(0, checkpoints.clears)
     }
 }

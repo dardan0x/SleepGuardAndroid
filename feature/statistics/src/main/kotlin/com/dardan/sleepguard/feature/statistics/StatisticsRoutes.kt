@@ -16,10 +16,11 @@ public fun StatisticsRoute(
     viewModel: StatisticsViewModel,
     onShowTrends: () -> Unit,
     onShowCalendar: () -> Unit,
-    onShowLastSevenNights: () -> Unit
+    onShowLastSevenNights: () -> Unit,
+    onStartRecording: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    StatisticsScreen(state, StatisticsActions(onShowTrends, onShowCalendar, onShowLastSevenNights))
+    StatisticsScreen(state, StatisticsActions(onShowTrends, onShowCalendar, onShowLastSevenNights, onStartRecording))
 }
 
 @Composable

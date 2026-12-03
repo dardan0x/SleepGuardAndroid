@@ -31,6 +31,8 @@ object SampleNights {
     fun seed(graph: AppGraph) {
         graph.applicationScope.launch {
             if (graph.infrastructure.nights.observeSummaries().first().isNotEmpty()) return@launch
+            // A night waiting to be recovered comes first: committing samples would clear its checkpoint.
+            if (graph.infrastructure.checkpoints.load() != null) return@launch
             nights(ZoneId.systemDefault()).forEach { graph.commitNight(it) }
         }
     }

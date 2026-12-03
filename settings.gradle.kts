@@ -33,12 +33,14 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 // Every module, by layer (docs/architecture/modularization.md). The allowed
 // dependencies between them live in build-logic's ModuleRules.kt. Modules are
 // added with their code: :core in F5, :adapter:persistence in F6, :app and the
-// first features in F7, each later feature with its own.
+// first features in F7, :adapter:audio in F9, each later feature with its own.
 include(":core:domain")
 include(":core:testing")
 include(":core:designsystem")
 include(":adapter:persistence")
+include(":adapter:audio")
 include(":feature:history")
 include(":feature:nightdetail")
 include(":feature:statistics")
+include(":feature:recording")
 include(":app")

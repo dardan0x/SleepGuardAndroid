@@ -26,6 +26,14 @@ class AppRouteTest {
     }
 
     @Test
+    fun `the start link opens the prestart over the dashboard, and never starts a night by itself`() {
+        val route = parse("sleepguard://start")
+
+        assertEquals(AppRoute.StartRecording, route)
+        assertEquals(listOf(StatisticsKey, PrestartKey), route.backStack())
+    }
+
+    @Test
     fun `the scheme is the brand's`() {
         assertEquals(AppRoute.Home, parse("sleepguardlite://night/abc"))
         assertEquals(AppRoute.Night(NightId("abc")), AppRoute.parse("sleepguardlite://night/abc", "sleepguardlite"))
@@ -41,6 +49,7 @@ class AppRouteTest {
             "sleepguard://night/..",
             "sleepguard://night/a%2Fb",
             "sleepguard://last7nights/extra",
+            "sleepguard://start/now",
             "https://night/abc",
             "not a link",
             ""

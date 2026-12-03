@@ -49,7 +49,7 @@ private fun Frame(content: @Composable () -> Unit) {
     }
 }
 
-private val noActions = StatisticsActions({}, {}, {})
+private val noActions = StatisticsActions({}, {}, {}, {})
 
 @Preview(heightDp = 900)
 @Composable
