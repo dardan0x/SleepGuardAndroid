@@ -24,7 +24,7 @@ Finished nights are stored with Room 3 behind `NightRepository`, each with its s
 - **Clip names:** a path, `.`, `..` or a blank name is skipped, never followed; a missing clip is not an error.
 - **Backup:** the database is backed up (the history survives a new phone); clips are not. A restored night without its clips shows without playback.
 - **Times** are stored in milliseconds.
-- **Tests run Android 15** under Robolectric: its Android 16 and later need Java 21, and the build is on JDK 17.
+- **Tests ran Android 15** under Robolectric: its Android 16 and later need Java 21, and the build was on JDK 17. Since F4-T2 (JDK 21) they run the target SDK.
 
 ## Tasks completed
 

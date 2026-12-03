@@ -16,7 +16,7 @@ Don't assume. Don't hide confusion. Surface trade-offs.
 
 ## Stack
 
-Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in Kotlin · JDK 17+ · Jetpack Compose (BOM 2026.12.00) · Material 3 · Lifecycle 2.11 · Navigation 3 · Room 3 (KSP) · Coroutines and Flow · JUnit 4, Robolectric, Turbine · Spotless + ktlint, detekt 2 (alpha, ADR 0010), Android Lint. compileSdk 37.2, targetSdk 36, minSdk 30. Versions live only in `gradle/libs.versions.toml`.
+Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in Kotlin · JDK 21 (required by `gradle/gradle-daemon-jvm.properties`; bytecode target 17) · Jetpack Compose (BOM 2026.12.00) · Material 3 · Lifecycle 2.11 · Navigation 3 · Room 3 (KSP) · Coroutines and Flow · JUnit 4, Robolectric, Turbine · Spotless + ktlint, detekt 2 (alpha, ADR 0010), Android Lint. compileSdk 37.2, targetSdk 36, minSdk 30. Versions live only in `gradle/libs.versions.toml`.
 
 ## Architecture in one page
 
@@ -117,7 +117,7 @@ Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in
 
 ## Testing
 
-- **JUnit 4, `kotlin.test`, coroutines-test, Turbine, Robolectric.** Everything runs in `./gradlew check` without a device. Robolectric runs Android 15 (`robolectricSdk` in the catalog, set by the convention plugins for libraries and by `app/src/test/resources/robolectric.properties` for the app, where AGP doesn't allow it): its Android 16 and later need Java 21, and the build is on JDK 17.
+- **JUnit 4, `kotlin.test`, coroutines-test, Turbine, Robolectric.** Everything runs in `./gradlew check` without a device. Robolectric runs the target SDK (`androidTargetSdk`: the app's own, and set as `testOptions.targetSdk` for libraries by the convention plugins).
 - **Must have tests:** rules, use cases, ViewModels (with fakes), mappers, adapters (in-memory Room, temporary folders), item builders, `AppNavigator` and deep links, and `AppGraph` built for every brand with every ViewModel factory called.
 - **Screens** get Compose UI tests under Robolectric: each state renders, clicks call intents, semantics.
 - **Fakes, never mocks:** no MockK or Mockito in the build. Interfaces exist only at boundaries (ports); everything else is tested as the real class.
@@ -217,6 +217,8 @@ feature done                 feature doc and roadmap; the owner merges the pull 
 ```
 
 The build exists from F4; until then, tasks are documents.
+
+Gradle runs on JDK 21 and refuses to start without one (`gradle/gradle-daemon-jvm.properties`; nothing is downloaded). It finds a JDK through `JAVA_HOME`, the usual install folders, or `org.gradle.java.installations.paths` in `~/.gradle/gradle.properties` (needed for Homebrew's `openjdk@21`, which stays out of `/Library/Java`).
 
 A task is done only when every brand variant assembles and `check` passes.
 

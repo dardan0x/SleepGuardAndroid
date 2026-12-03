@@ -5,7 +5,7 @@
 
 [versions]
 # Toolchain
-agp = "9.5.3"                       # needs Gradle >= 9.6, JDK >= 17; compiles Kotlin itself ("built-in Kotlin")
+agp = "9.5.3"                       # needs Gradle >= 9.6, JDK >= 17 (the build runs on 21); compiles Kotlin itself ("built-in Kotlin")
 kotlin = "2.5.0"                    # KGP on the build classpath: AGP's built-in Kotlin uses this version
 ksp = "2.3.14"                      # KSP2: no longer tied to the Kotlin version
 androidCompileSdk = "37"                # Compose BOM 2026.12.00 and androidx.core 1.19 need >= 37.1 (AAR metadata, 2026-12-03)
@@ -31,7 +31,6 @@ kotlinxSerialization = "1.13.0"
 # Testing
 junit4 = "4.13.2"
 robolectric = "4.18.1"
-robolectricSdk = "35"                # the SDK Robolectric runs: 36 and later need Java 21, the build is on JDK 17
 turbine = "1.2.1"
 
 # Quality

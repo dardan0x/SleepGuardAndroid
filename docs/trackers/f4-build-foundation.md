@@ -4,12 +4,12 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In Progress |
+| **Status** | Done |
 | **Priority** | P0 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
 | **Started** | 2026-12-03 |
-| **Completed** | — |
+| **Completed** | 2026-12-03 |
 | **Feature Doc** | [f4-build-foundation.md](../features/f4-build-foundation.md) |
 
 ## Summary
@@ -21,7 +21,7 @@ A Gradle build that every later task stands on: pinned toolchain, one version ca
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
 | F4-T1 | Build foundation | Build | Done | F3-T1 | build-logic, root | 2026-12-03 | 2026-12-03 |
-| F4-T2 | JDK 21 | Build | In Progress | F8-T2 | build-logic, root, CI | 2026-12-03 | — |
+| F4-T2 | JDK 21 | Build | Done | F8-T2 | build-logic, root, CI | 2026-12-03 | 2026-12-03 |
 
 ## Task Details
 
@@ -75,23 +75,27 @@ After completing a task in this feature:
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/coding-standards.md` (toolchain table), `testing-strategy.md`, ADR on toolchain and versions |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-03 |
-| Completed | — |
+| Completed | 2026-12-03 |
 
 **Description:** The build ran on JDK 17, so Robolectric ran Android 15 (its Android 16 needs Java 21) while the app targets Android 16. The owner approved moving to JDK 21 (2026-12-03). Gradle itself also deprecates daemons below Java 21 from 9.6, and Gradle 10 will require it.
 
 **Acceptance Criteria:**
-- [ ] Gradle runs on JDK 21, required by the build (daemon JVM criteria in `gradle/gradle-daemon-jvm.properties`), so a JDK 17 fails at once with a clear message
-- [ ] CI sets up Java 21
-- [ ] Robolectric runs the target SDK (36) in libraries and the app; every test passes there
-- [ ] Bytecode target stays 17 (nothing gains from 21; Android desugars), stated where the toolchain is described
-- [ ] Rules and docs that say "JDK 17" updated (`AGENTS.md`/`CLAUDE.md`, catalog comments, `robolectric.properties`)
-- [ ] `./gradlew assemble check` passes on JDK 21; running with JDK 17 is refused (proved)
-- [ ] The app still runs on the emulator, both brands
+- [x] Gradle runs on JDK 21, required by the build (daemon JVM criteria in `gradle/gradle-daemon-jvm.properties`), so a JDK 17 fails at once with a clear message
+- [x] CI sets up Java 21
+- [x] Robolectric runs the target SDK (36) in libraries and the app; every test passes there (Android 16 runtime fetched for the first time; two Compose tests now expect the narrow no-break space Android 16 writes before AM and PM)
+- [x] Bytecode target stays 17 (nothing gains from 21; Android desugars), stated where the toolchain is described
+- [x] Rules and docs that say "JDK 17" updated (`AGENTS.md`/`CLAUDE.md`, catalog comments); `robolectricSdk` and the app's `robolectric.properties` removed: the target SDK is the one setting
+- [x] `./gradlew assemble check` passes on JDK 21; running with JDK 17 is refused (proved)
+- [x] The app still runs on the emulator, both brands
 
 **Prompt Used:**
 Owner's answer to F8's open question "Move the build to JDK 21?": "yes".
 
 **Notes:**
+- **Done:** `gradle/gradle-daemon-jvm.properties` (`toolchainVersion=21`, no download URLs: `updateDaemonJvm` generates URLs only with a toolchain resolver plugin, which the build doesn't need); CI `java-version: 21`; libraries' `testOptions.targetSdk` = `androidTargetSdk`.
+- **Proved:** with only JDK 17 detectable, `./gradlew help` fails before configuring; with JDK 21 detectable, `assemble check --rerun-tasks` ran all 749 tasks (only the two Compose tests failed, fixed), then `assemble check` green.
+- **Local setup (this machine, outside the repo):** `~/.gradle/gradle.properties` names Homebrew's `openjdk@21` (`org.gradle.java.installations.paths`); `AGENTS.md` "Build and report" says how.
+- **ADR 0010** amended (local docs): JDK 21, bytecode 17, no auto-download, with the alternatives.
 - Numbered F4-T2, not a new feature: it changes F4's toolchain decision, and a new number would shift F9–F15, which commits and session fragments already name.
