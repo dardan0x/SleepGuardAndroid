@@ -1,8 +1,11 @@
 package com.dardan.sleepguard
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -17,21 +20,33 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
+import com.dardan.sleepguard.core.domain.recording.NightRecorder
 import com.dardan.sleepguard.navigation.AppNavDisplay
 import com.dardan.sleepguard.navigation.AppNavigator
 import com.dardan.sleepguard.navigation.AppRoute
 import com.dardan.sleepguard.navigation.AppTabBar
+import com.dardan.sleepguard.navigation.RecordingFlow
 import com.dardan.sleepguard.navigation.Tab
+import com.dardan.sleepguard.recording.RecordingService
 
-/** The one Activity. Opens on the start tab, or where a deep link points. */
+/**
+ * The one Activity. Opens on the start tab, or where a deep link points. While a night
+ * is under way its screens replace the tabs, and links wait until it is over.
+ */
 class MainActivity : ComponentActivity() {
     /** A link that arrived while running, opened once by the composition (UI events are state). */
     private var pendingLink by mutableStateOf<AppRoute?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        // The app is dark in every brand: light status and navigation bar icons, whatever the system theme.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         super.onCreate(savedInstanceState)
         val graph = (application as SleepGuardApplication).graph
         // On a fresh start the link builds the stacks; after recreation the saved ones win.
@@ -44,20 +59,30 @@ class MainActivity : ComponentActivity() {
                 }
                 val selected = rememberSaveable { mutableStateOf(start.tab) }
                 val navigator = remember { AppNavigator(stacks, selected) }
-                LaunchedEffect(pendingLink) {
-                    pendingLink?.let(navigator::open)
-                    pendingLink = null
+                val night by graph.nightRecorder.state.collectAsStateWithLifecycle()
+                val idle = night == NightRecorder.State.Idle
+                LaunchedEffect(pendingLink, idle) {
+                    if (idle) {
+                        pendingLink?.let(navigator::open)
+                        pendingLink = null
+                    }
                 }
-                Scaffold(
-                    containerColor = SleepGuardTheme.palette.bgPrimary,
-                    bottomBar = { AppTabBar(navigator.tab, navigator::select) }
-                ) { padding ->
-                    AppNavDisplay(
-                        stacks = stacks,
-                        navigator = navigator,
-                        graph = graph,
-                        modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
-                    )
+                if (!idle) {
+                    RecordingFlow(night, graph)
+                } else {
+                    Scaffold(
+                        containerColor = SleepGuardTheme.palette.bgPrimary,
+                        bottomBar = { AppTabBar(navigator.tab, navigator::select) }
+                    ) { padding ->
+                        AppNavDisplay(
+                            stacks = stacks,
+                            navigator = navigator,
+                            graph = graph,
+                            onStartNight = { startNight(graph, it) },
+                            onOpenSettings = ::openAppSettings,
+                            modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
+                        )
+                    }
                 }
             }
         }
@@ -66,6 +91,17 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         linkIn(intent)?.let { pendingLink = it }
+    }
+
+    /** Start, while the app is visible: the night, and the service that keeps it alive. */
+    private fun startNight(graph: AppGraph, delayMinutes: Int) {
+        if (graph.nightRecorder.state.value != NightRecorder.State.Idle) return
+        graph.nightRecorder.begin(delayMinutes)
+        RecordingService.start(this)
+    }
+
+    private fun openAppSettings() {
+        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
     }
 
     private fun linkIn(intent: Intent): AppRoute? =

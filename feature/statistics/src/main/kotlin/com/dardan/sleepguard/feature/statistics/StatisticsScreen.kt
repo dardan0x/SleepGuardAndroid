@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.dardan.sleepguard.core.designsystem.MessageAction
 import com.dardan.sleepguard.core.designsystem.MessageState
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
@@ -27,12 +28,13 @@ import com.dardan.sleepguard.core.designsystem.Spacing
 internal class StatisticsActions(
     val onShowTrends: () -> Unit,
     val onShowCalendar: () -> Unit,
-    val onShowLastSevenNights: () -> Unit
+    val onShowLastSevenNights: () -> Unit,
+    val onStartRecording: () -> Unit
 )
 
 /**
  * The Statistics tab: its title with Calendar, then the dashboard, or its
- * loading and empty states. Starting a recording from the empty state comes with F9.
+ * loading and empty states. The empty state starts the first recording.
  */
 @Composable
 internal fun StatisticsScreen(state: StatisticsUiState, actions: StatisticsActions) {
@@ -57,7 +59,8 @@ internal fun StatisticsScreen(state: StatisticsUiState, actions: StatisticsActio
 
             StatisticsUiState.Empty -> MessageState(
                 title = stringResource(R.string.statistics_empty_title),
-                message = stringResource(R.string.statistics_empty_message)
+                message = stringResource(R.string.statistics_empty_message),
+                action = MessageAction(stringResource(R.string.statistics_start_recording), actions.onStartRecording)
             )
 
             is StatisticsUiState.Loaded -> Column(

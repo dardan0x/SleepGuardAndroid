@@ -25,3 +25,6 @@ data object HistoryKey : NavKey
 
 @Serializable
 data class NightDetailKey(val nightId: String) : NavKey
+
+@Serializable
+data object PrestartKey : NavKey

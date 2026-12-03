@@ -47,9 +47,11 @@ dependencies {
     implementation(projects.core.domain)
     implementation(projects.core.designsystem)
     implementation(projects.adapter.persistence)
+    implementation(projects.adapter.audio)
     implementation(projects.feature.history)
     implementation(projects.feature.nightdetail)
     implementation(projects.feature.statistics)
+    implementation(projects.feature.recording)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

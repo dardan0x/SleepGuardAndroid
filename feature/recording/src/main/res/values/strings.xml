@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Prestart -->
+    <string name="recording_prestart_title">Ready to track your sleep?</string>
+    <string name="recording_prestart_body">We\'ll listen for snoring through the night. Audio stays on your device.</string>
+    <string name="recording_prestart_tip_phone">Keep your phone on the nightstand or locked.</string>
+    <string name="recording_prestart_tip_plugged_in">Keep it plugged in.</string>
+    <string name="recording_prestart_delay_label">Start recording after</string>
+    <string name="recording_prestart_delay_off">Off</string>
+    <string name="recording_prestart_delay_minutes">%1$dm</string>
+    <string name="recording_prestart_delay_hours">%1$dh</string>
+    <string name="recording_action_start">Start Recording</string>
+    <string name="recording_action_cancel">Cancel</string>
+    <!-- %1$s: the app's name. -->
+    <string name="recording_microphone_alert_title">Microphone Access Required</string>
+    <string name="recording_microphone_alert_message">%1$s needs microphone access to detect sounds while you sleep. Please allow it in Settings.</string>
+    <string name="recording_microphone_alert_open_settings">Open Settings</string>
+    <string name="recording_charging_alert_title">Phone Not Charging</string>
+    <string name="recording_charging_alert_message">For the best nightstand experience and to avoid battery drain, keep your phone plugged in during sleep tracking.</string>
+    <string name="recording_charging_alert_start_anyway">Start Anyway</string>
+
+    <!-- Countdown -->
+    <string name="recording_countdown_label">Recording starts in</string>
+    <string name="recording_action_start_now">Start Now</string>
+
+    <!-- Bedside clock -->
+    <string name="recording_events_count">%1$d EVENTS</string>
+    <!-- %1$s: how long it has recorded, "1 h 12 min". -->
+    <string name="recording_status">Recording · %1$s</string>
+    <string name="recording_elapsed_hours">%1$d h %2$d min</string>
+    <string name="recording_elapsed_minutes">%1$d min</string>
+    <string name="recording_snore_none">Quiet</string>
+    <string name="recording_snore_quiet">Quiet snoring detected · just now</string>
+    <string name="recording_snore_light">Light snoring detected · just now</string>
+    <string name="recording_snore_loud">Loud snoring detected · just now</string>
+    <string name="recording_snore_epic">Epic snoring detected · just now</string>
+    <string name="recording_action_stop">Stop Recording</string>
+    <string name="recording_level">Sound level</string>
+    <string name="recording_too_short_title">Session Too Short</string>
+    <plurals name="recording_too_short_stop_message">
+        <item quantity="one">Recordings under %1$d minute can\'t be saved. Are you sure you want to stop?</item>
+        <item quantity="other">Recordings under %1$d minutes can\'t be saved. Are you sure you want to stop?</item>
+    </plurals>
+    <string name="recording_action_keep_recording">Keep Recording</string>
+    <string name="recording_action_stop_anyway">Stop Anyway</string>
+    <string name="recording_start_failed_title">Couldn\'t Start Recording</string>
+    <string name="recording_start_failed_message">The microphone isn\'t available right now. Close any app that\'s recording or on a call, then try again.</string>
+    <string name="recording_action_ok">OK</string>
+
+    <!-- Summary -->
+    <string name="recording_summary_title">SESSION COMPLETE</string>
+    <string name="recording_summary_you_slept">You slept %1$s</string>
+    <string name="recording_summary_snoring">Snoring</string>
+    <string name="recording_summary_events">Events</string>
+    <string name="recording_summary_interruptions">Recording paused for %1$s (a call or another app). Your score leaves that time out.</string>
+    <string name="recording_action_save">Save Session</string>
+    <string name="recording_action_discard">Discard</string>
+    <plurals name="recording_too_short_save_message">
+        <item quantity="one">To generate meaningful sleep analysis, recordings must be at least %1$d minute long.</item>
+        <item quantity="other">To generate meaningful sleep analysis, recordings must be at least %1$d minutes long.</item>
+    </plurals>
+    <string name="recording_save_failed_title">Couldn\'t Save</string>
+    <string name="recording_save_failed_message">The night couldn\'t be saved. Try again.</string>
+</resources>

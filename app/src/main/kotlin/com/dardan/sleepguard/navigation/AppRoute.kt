@@ -35,13 +35,22 @@ sealed interface AppRoute {
         override fun backStack(): List<NavKey> = listOf(StatisticsKey, LastSevenNightsKey)
     }
 
+    /** The prestart, over the dashboard. A link never starts a night by itself (security-and-privacy.md). */
+    data object StartRecording : AppRoute {
+        override val tab = Tab.STATISTICS
+
+        override fun backStack(): List<NavKey> = listOf(StatisticsKey, PrestartKey)
+    }
+
     companion object {
         private const val NIGHT = "night"
+        private const val START = "start"
         private const val LAST_SEVEN_NIGHTS = "last7nights"
         private val ID = Regex("[A-Za-z0-9-]{1,64}")
 
         /**
-         * `<scheme>://night/<id>` → [Night]; `<scheme>://last7nights` → [LastSevenNights].
+         * `<scheme>://night/<id>` → [Night]; `<scheme>://last7nights` → [LastSevenNights];
+         * `<scheme>://start` → [StartRecording].
          * Anything else (another scheme, an unknown path, a malformed id) opens [Home].
          */
         fun parse(link: String, scheme: String): AppRoute {
@@ -50,6 +59,7 @@ sealed interface AppRoute {
             return when {
                 id != null && ID.matches(id) -> Night(NightId(id))
                 segments == listOf(LAST_SEVEN_NIGHTS) -> LastSevenNights
+                segments == listOf(START) -> StartRecording
                 else -> Home
             }
         }

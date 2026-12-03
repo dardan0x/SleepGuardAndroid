@@ -30,7 +30,7 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
 | F8 | Statistics | Done | Dashboard, trends, calendar, last 7 nights; the tab bar ([tracker](trackers/f8-statistics.md)) |
-| F9 | Recording and detection | Planned | Microphone foreground service, capture, classifier (YAMNet on LiteRT), the detection state machine ported from SleepCore, checkpoints and recovery. The hard part |
+| F9 | Recording and detection | Done | Microphone foreground service, capture, classifier (YAMNet on LiteRT, owner's decision 2026-12-03), the detection state machine ported from SleepCore, checkpoints and recovery. The hard part ([tracker](trackers/f9-recording-detection.md)) |
 | F10 | Clip playback | Planned | Media3 player, events in sequence |
 | F11 | Settings and storage limits | Planned | DataStore preferences, storage sweep |
 | F12 | Onboarding and permissions | Planned | Microphone, notifications, battery guidance |

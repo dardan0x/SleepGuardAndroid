@@ -2,7 +2,7 @@
 
 > Updated by the AI after every task. This is the source of truth for project state.
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ---
 
@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F4 — Build foundation (Done; JDK 21) |
-| Task | F4-T2 (Done) |
-| Branch | `feature/f4-jdk-21` (pushed, complete) |
-| Step | `awaiting-github-merge` |
-| Next action | Owner merges the pull request `feature/f4-jdk-21` → `main` (check that CI passes on Java 21). Then "continue": pull `main`, plan F9 (Recording and detection) as a tracker |
+| Feature | F9 — Recording and detection |
+| Task | F9-T2 — Emulator audio and system-bar icons |
+| Branch | `feature/f9-recording-detection` (pushed; task branch merged) |
+| Step | `awaiting-merge` |
+| Next action | The owner merges `feature/f9-recording-detection` → `main` on GitHub after CI; snoring by sound still to check with a real recording; then plan F10 (clip playback) |
 
 ---
 
@@ -24,21 +24,21 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 9 |
-| Done | 9 |
+| Features (tracked) | 10 |
+| Done | 10 |
 | In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 11 |
+| Total Tasks | 12 |
 | Tasks Done | 11 |
-| Tasks In Progress | 0 |
+| Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **100%** |
+| **Progress** | **92%** |
 
-F9–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
+F10–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
 ## Features
 
@@ -53,6 +53,7 @@ F9–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F6 | Persistence adapter | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f6-persistence.md) |
 | F7 | History → Night detail | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f7-history-night-detail.md) |
 | F8 | Statistics | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f8-statistics.md) |
+| F9 | Recording and detection | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f9-recording-detection.md) |
 
 ## Activity Log
 
@@ -60,6 +61,10 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F9-T2 | Completed | Debug builds hear a WAV file in place of the microphone (`docs/emulator-audio.md`); sleep talking detected by sound on the emulator; snoring not yet (needs a real recording); light system-bar icons; `assemble check` green |
+| 2026-12-03 | F9-T1 | Completed | Detection ported with its tests and replays; `NightRecorder`, session, checkpoints and recovery; `:adapter:audio` (YAMNet on LiteRT); `:feature:recording`; foreground service; `assemble check` green. Emulator: both brands' flow, save, recovery; detection by sound not checked (emulator mic silent). F9 done, waiting for the GitHub merge |
+| 2026-12-03 | F9 | Started | Feature branch `feature/f9-recording-detection`; one task, F9-T1. Owner: YAMNet on LiteRT; no phone for now |
+| 2026-12-03 | F4 | Merged | Pull request #9 (JDK 21) |
 | 2026-12-03 | F4-T2 | Completed | Gradle requires JDK 21 (daemon JVM criteria, no download); CI on Java 21; Robolectric on the target SDK 36; two Compose tests follow Android 16's U+202F before AM/PM; `assemble check` green; JDK 17 refused (proved). Waiting for the GitHub merge |
 | 2026-12-03 | F4-T2 | Started | JDK 21 (owner approved); F4 reopened on `feature/f4-jdk-21` |
 | 2026-12-03 | F8 | Merged | Pull request #8 |
@@ -95,7 +100,6 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| — | F4 (JDK 21) waiting for the owner's GitHub merge | 2026-12-03 | Owner |
 
 ## Blocked
 
@@ -108,12 +112,14 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | F9 | P1 | Next in `Roadmap.md` M3; gets its tracker when planned |
+| — | F10 | P1 | Clip playback, after F9 (`Roadmap.md` M3) |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F9-T2 | Emulator audio | 2026-12-04 | 1 sitting |
+| F9-T1 | Recording and detection | 2026-12-03 | 1 sitting |
 | F4-T2 | JDK 21 | 2026-12-03 | 1 sitting |
 | F8-T2 | Fixes from the first device run | 2026-12-03 | 1 sitting |
 | F8-T1 | Statistics | 2026-12-03 | 1 sitting |

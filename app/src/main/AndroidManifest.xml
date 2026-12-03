@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- The night's microphone (asked for on the prestart) and the service that keeps it. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!-- Backup rules come from :adapter:persistence, which owns the files they name. -->
     <application
         android:name=".SleepGuardApplication"
@@ -25,7 +31,14 @@
                 <data android:scheme="${deepLinkScheme}" />
                 <data android:host="night" />
                 <data android:host="last7nights" />
+                <data android:host="start" />
             </intent-filter>
         </activity>
+
+        <!-- The night: started from Start while the app is visible, never by another app. -->
+        <service
+            android:name=".recording.RecordingService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
     </application>
 </manifest>
