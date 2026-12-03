@@ -1,0 +1,36 @@
+pluginManagement {
+    includeBuild("build-logic")
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+    }
+}
+
+rootProject.name = "SleepGuardAndroid"
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
+
+// Every module, by layer (docs/architecture/modularization.md). The allowed
+// dependencies between them live in build-logic's ModuleRules.kt. Modules are
+// added with their code: :core in F5, :adapter:persistence in F6, :app and the
+// features in F7.

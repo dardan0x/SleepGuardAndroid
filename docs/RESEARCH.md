@@ -22,7 +22,7 @@ The evidence behind `ARCHITECTURE_PLAN.md`. Every fact here was checked against 
 | JDK | 17 (minimum), 21 works | Local: Homebrew 17.0.19, Android Studio JBR 21.0.10 | Bytecode target 17 |
 | Kotlin (KGP) | 2.5.0 | Maven Central | On the build classpath, so AGP's built-in Kotlin uses it |
 | KSP | 2.3.14 | Maven Central | KSP2 is versioned independently of Kotlin; Google's AGP 9 skill requires ≥ 2.3.6 |
-| compileSdk / targetSdk | 36 (minor 1) / 36 | Installed SDK: `android-36.1`, build-tools 36.1.0 and 37.0.0 | API 37 (Android 17) is preview; AGP 9.5 can compile against it, not adopted |
+| compileSdk / targetSdk | 37 (minor 2) / 36 | Google's SDK repository lists `android-37.2` as stable (2026-12-03); AGP installed it on first build | Raised from 36.1 in F4: Compose BOM 2026.12.00 and androidx.core 1.19 declare a minimum compileSdk of 37.1 in their AAR metadata, so 36.1 fails `checkDebugAarMetadata`. targetSdk (the behaviour changes) stays 36 |
 | minSdk | 30 (proposed) | — | Decision in the plan (§ 14) |
 | Compose BOM | 2026.12.00 | Google Maven | UI 1.13.1, Material 3 1.5.0 |
 | Activity | 1.13.0 | Google Maven | |

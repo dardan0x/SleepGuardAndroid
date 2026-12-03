@@ -16,7 +16,7 @@ Don't assume. Don't hide confusion. Surface trade-offs.
 
 ## Stack
 
-Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in Kotlin · JDK 17+ · Jetpack Compose (BOM 2026.12.00) · Material 3 · Lifecycle 2.11 · Navigation 3 · Room 3 (KSP) · Coroutines and Flow · JUnit 4, Robolectric, Turbine · Spotless + ktlint, detekt 2 (alpha, ADR 0010), Android Lint. compileSdk 36.1, targetSdk 36, minSdk 30. Versions live only in `gradle/libs.versions.toml`.
+Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in Kotlin · JDK 17+ · Jetpack Compose (BOM 2026.12.00) · Material 3 · Lifecycle 2.11 · Navigation 3 · Room 3 (KSP) · Coroutines and Flow · JUnit 4, Robolectric, Turbine · Spotless + ktlint, detekt 2 (alpha, ADR 0010), Android Lint. compileSdk 37.2, targetSdk 36, minSdk 30. Versions live only in `gradle/libs.versions.toml`.
 
 ## Architecture in one page
 
@@ -71,7 +71,7 @@ Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in
 - **Strings** are resources in the feature (or the design system); no literal in a composable; text naming the app takes the brand's name. A ViewModel never builds user-facing text.
 - **Theme** comes from the brand's palette through `SleepGuardTheme`; never hard-code a colour, radius or size a token covers. Screen structure and spacing follow SleepGuard's design file.
 - **Accessibility:** icon-only buttons have a `contentDescription`; a custom drawing is one semantics node with a label and a value; decorative visuals are hidden; touch targets ≥ 48 dp.
-- **Limits:** a ViewModel, screen or class file stays under 200 lines. Split lists into an item builder.
+- **Limits:** a production Kotlin file has at most 200 lines (`checkSourceRules`). Split lists into an item builder.
 
 ## Navigation (`:app`)
 
