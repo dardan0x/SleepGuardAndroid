@@ -4,11 +4,11 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Backlog (drafted) |
+| **Status** | In Progress |
 | **Priority** | P0 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
-| **Started** | — |
+| **Started** | 2026-12-03 |
 | **Completed** | — |
 | **Feature Doc** | — |
 
@@ -20,7 +20,7 @@ Nights are stored with Room 3 behind `NightRepository`, with their summary besid
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F6-T1 | Persistence adapter | Adapter | Backlog (drafted) | F5-T1 | :adapter:persistence | — | — |
+| F6-T1 | Persistence adapter | Adapter | In Progress | F5-T1 | :adapter:persistence | 2026-12-03 | — |
 
 ## Task Details
 
@@ -29,8 +29,8 @@ Nights are stored with Room 3 behind `NightRepository`, with their summary besid
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/data-layer.md`, `security-and-privacy.md` |
-| Status | Backlog (drafted) |
-| Started | — |
+| Status | In Progress |
+| Started | 2026-12-03 |
 | Completed | — |
 
 **Acceptance Criteria:**

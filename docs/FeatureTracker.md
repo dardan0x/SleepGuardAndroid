@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F5 — Domain (Done) |
-| Task | F5-T1 (Done) |
-| Branch | `feature/f5-domain` (pushed, complete) |
-| Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f5-domain` → `main` (check CI on GitHub). Then "continue": pull `main`, create and push `feature/f6-persistence`, copy `adapter/persistence` back from `../SleepGuardAndroid-draft/`, include it, start F6-T1 (read F5's notes in the F6 tracker first) |
+| Feature | F6 — Persistence adapter |
+| Task | F6-T1 |
+| Branch | `feature/f6-persistence` (pushed); task branch `feature/f6/t1-persistence-adapter` (local) |
+| Step | `building` |
+| Next action | Copy `adapter/persistence` back from `../SleepGuardAndroid-draft/`, include it in `settings.gradle.kts`, fix Room 3's `@Relation`, adapt it to F5's domain (notes in the F6 tracker), write its tests and backup rules, get it through `check` |
 
 ---
 
@@ -26,15 +26,15 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 |--------|-------|
 | Features (tracked) | 8 |
 | Done | 6 |
-| In Progress | 0 |
-| Backlog | 2 |
+| In Progress | 1 |
+| Backlog | 1 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 8 |
 | Tasks Done | 6 |
-| Tasks In Progress | 0 |
+| Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 2 |
+| Tasks Backlog | 1 |
 | — | — |
 | **Progress** | **75%** |
 
@@ -50,7 +50,7 @@ F8–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f3-agent-rules.md) |
 | F4 | Build foundation | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f4-build-foundation.md) |
 | F5 | Domain | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f5-domain.md) |
-| F6 | Persistence adapter | P0 | Backlog (drafted) | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f6-persistence.md) |
+| F6 | Persistence adapter | P0 | In Progress | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f6-persistence.md) |
 | F7 | History → Night detail | P0 | Backlog | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f7-history-night-detail.md) |
 
 ## Activity Log
@@ -59,6 +59,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-03 | F6 | Started | Feature branch `feature/f6-persistence` created and pushed |
+| 2026-12-03 | F5 | Merged | Pull request #5 |
 | 2026-12-03 | F5-T1 | Completed | Domain reviewed against SleepCore and completed; its tests ported unchanged (88 + 7). Golden score 81 and cache version match iOS. F5 done, waiting for the GitHub merge |
 | 2026-12-03 | F5 | Started | Feature branch `feature/f5-domain` created and pushed |
 | 2026-12-03 | F4 | Merged | Pull request #4 |
@@ -80,7 +82,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| — | F5 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
+| F6-T1 | Persistence adapter | 2026-12-03 | AI |
 
 ## Blocked
 
@@ -93,7 +95,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F6-T1 | Persistence adapter | P0 | F5 done; starts once F5 is on `main` (draft in `../SleepGuardAndroid-draft/adapter/`) |
+| F7-T1 | History → Night detail | P0 | After F6 |
 
 ## Completed (last 10)
 
