@@ -4,12 +4,12 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | Done |
+| **Status** | In Progress |
 | **Priority** | P0 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
 | **Started** | 2026-12-03 |
-| **Completed** | 2026-12-03 |
+| **Completed** | — |
 | **Feature Doc** | [f4-build-foundation.md](../features/f4-build-foundation.md) |
 
 ## Summary
@@ -21,6 +21,7 @@ A Gradle build that every later task stands on: pinned toolchain, one version ca
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
 | F4-T1 | Build foundation | Build | Done | F3-T1 | build-logic, root | 2026-12-03 | 2026-12-03 |
+| F4-T2 | JDK 21 | Build | In Progress | F8-T2 | build-logic, root, CI | 2026-12-03 | — |
 
 ## Task Details
 
@@ -68,3 +69,29 @@ After completing a task in this feature:
 5. Add any notes about decisions or deviations
 6. If ALL tasks are Done → set feature Status to **Done**, fill Completed date
 7. Also update the index file (docs/FeatureTracker.md)
+
+### F4-T2 — JDK 21
+
+| Field | Value |
+|-------|-------|
+| Arch Ref | `docs/architecture/coding-standards.md` (toolchain table), `testing-strategy.md`, ADR on toolchain and versions |
+| Status | In Progress |
+| Started | 2026-12-03 |
+| Completed | — |
+
+**Description:** The build ran on JDK 17, so Robolectric ran Android 15 (its Android 16 needs Java 21) while the app targets Android 16. The owner approved moving to JDK 21 (2026-12-03). Gradle itself also deprecates daemons below Java 21 from 9.6, and Gradle 10 will require it.
+
+**Acceptance Criteria:**
+- [ ] Gradle runs on JDK 21, required by the build (daemon JVM criteria in `gradle/gradle-daemon-jvm.properties`), so a JDK 17 fails at once with a clear message
+- [ ] CI sets up Java 21
+- [ ] Robolectric runs the target SDK (36) in libraries and the app; every test passes there
+- [ ] Bytecode target stays 17 (nothing gains from 21; Android desugars), stated where the toolchain is described
+- [ ] Rules and docs that say "JDK 17" updated (`AGENTS.md`/`CLAUDE.md`, catalog comments, `robolectric.properties`)
+- [ ] `./gradlew assemble check` passes on JDK 21; running with JDK 17 is refused (proved)
+- [ ] The app still runs on the emulator, both brands
+
+**Prompt Used:**
+Owner's answer to F8's open question "Move the build to JDK 21?": "yes".
+
+**Notes:**
+- Numbered F4-T2, not a new feature: it changes F4's toolchain decision, and a new number would shift F9–F15, which commits and session fragments already name.

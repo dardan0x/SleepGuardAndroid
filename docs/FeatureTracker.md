@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F8 — Statistics (Done) |
-| Task | F8-T2 (Done) |
-| Branch | `feature/f8-statistics` (pushed, complete) |
-| Step | `awaiting-github-merge` |
-| Next action | Owner merges the pull request `feature/f8-statistics` → `main` (check CI on GitHub). Then "continue": pull `main`, plan JDK 21 (approved: toolchain, CI, Robolectric on Android 16), then F9 (Recording and detection) |
+| Feature | F4 — Build foundation (reopened for JDK 21) |
+| Task | F4-T2 — JDK 21 |
+| Branch | `feature/f4/t2-jdk-21` (local, off `feature/f4-jdk-21`) |
+| Step | `in-progress` |
+| Next action | Daemon JVM criteria 21, CI Java 21, Robolectric on SDK 36, docs; verify `assemble check` on 21 and refusal on 17; emulator run; then the handover |
 
 ---
 
@@ -25,18 +25,18 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 9 |
-| Done | 9 |
-| In Progress | 0 |
+| Done | 8 |
+| In Progress | 1 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 10 |
+| Total Tasks | 11 |
 | Tasks Done | 10 |
-| Tasks In Progress | 0 |
+| Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **100%** |
+| **Progress** | **91%** |
 
 F9–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -48,7 +48,7 @@ F9–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F1 | Research and architecture proposal | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f1-architecture-proposal.md) |
 | F2 | Architecture docs and ADRs | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f2-architecture-docs.md) |
 | F3 | AGENTS.md / CLAUDE.md and Claude Code tooling | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f3-agent-rules.md) |
-| F4 | Build foundation | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f4-build-foundation.md) |
+| F4 | Build foundation | P0 | In Progress | 1/2 | █████░░░░░ 50% | [tracker](trackers/f4-build-foundation.md) |
 | F5 | Domain | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f5-domain.md) |
 | F6 | Persistence adapter | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f6-persistence.md) |
 | F7 | History → Night detail | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f7-history-night-detail.md) |
@@ -60,6 +60,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-03 | F4-T2 | Started | JDK 21 (owner approved); F4 reopened on `feature/f4-jdk-21` |
+| 2026-12-03 | F8 | Merged | Pull request #8 |
 | 2026-12-03 | F8-T2 | Completed | Manifest accepts `last7nights` (with a test resolving every parsed link through the package manager); Calendar counts in a centred tile; both brands walked on the Android 16 emulator; `assemble check` green. F8 done, waiting for the GitHub merge |
 | 2026-12-03 | F8-T2 | Started | First device run (Android 16 emulator, both brands): `last7nights` links never reached the app (manifest), Calendar counts wrapped. Owner approved the emulator, JDK 21, and tabs staying fixed until brands differ |
 | 2026-12-03 | F8-T1 | Completed | Statistics rules ported (28 tests); charts in the design system; dashboard, Trends, Calendar, Last 7 Nights; tabs with a back stack each, `last7nights` link; `assemble check` green. Not run on a device. F8 done, waiting for the GitHub merge |
@@ -92,7 +94,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| — | F8 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
+| F4-T2 | F4 | 2026-12-03 | AI |
 
 ## Blocked
 
@@ -105,7 +107,6 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | JDK 21 | P1 | Approved by the owner; planned after F8 merges (build, CI, Robolectric on Android 16) |
 | — | F9 | P1 | Next in `Roadmap.md` M3; gets its tracker when planned |
 
 ## Completed (last 10)
