@@ -11,4 +11,12 @@
         <item quantity="other">%d mins</item>
     </plurals>
     <string name="designsystem_try_again">Try Again</string>
+    <string name="designsystem_back">Back</string>
+    <string name="designsystem_today">Today</string>
+    <string name="designsystem_previous_month">Previous month</string>
+    <string name="designsystem_next_month">Next month</string>
+    <string name="designsystem_stat_duration">Duration</string>
+    <string name="designsystem_stat_snoring">Snoring</string>
+    <string name="designsystem_stat_snore_time">Snore Time</string>
+    <string name="designsystem_stat_events">Events</string>
 </resources>

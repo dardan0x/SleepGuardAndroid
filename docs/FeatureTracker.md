@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F8 — Statistics |
-| Task | F8-T1 |
-| Branch | `feature/f8-statistics` (pushed); task branch `feature/f8/t1-statistics` (local) |
-| Step | `building` |
-| Next action | Build F8-T1 in the tracker's order: domain rules and tests, design-system charts, `:feature:statistics`, tabs and links in `:app`; then verify (`assemble check --rerun-tasks`) and give the handover |
+| Feature | F8 — Statistics (Done) |
+| Task | F8-T1 (Done) |
+| Branch | `feature/f8-statistics` (pushed, complete) |
+| Step | `awaiting-github-merge` |
+| Next action | Owner opens and merges the pull request `feature/f8-statistics` → `main` (check CI on GitHub). Then "continue": pull `main`, plan F9 (Recording and detection) as a tracker, or the feature the owner picks from `Roadmap.md` M3. Open questions: install an emulator image; JDK 21; tabs into `BrandConfiguration` when brands differ |
 
 ---
 
@@ -25,18 +25,18 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 9 |
-| Done | 8 |
-| In Progress | 1 |
+| Done | 9 |
+| In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 9 |
-| Tasks Done | 8 |
-| Tasks In Progress | 1 |
+| Tasks Done | 9 |
+| Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **89%** |
+| **Progress** | **100%** |
 
 F9–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -52,7 +52,7 @@ F9–F15 are planned in `Roadmap.md`; they get trackers and enter the counts whe
 | F5 | Domain | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f5-domain.md) |
 | F6 | Persistence adapter | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f6-persistence.md) |
 | F7 | History → Night detail | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f7-history-night-detail.md) |
-| F8 | Statistics | P1 | In Progress | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f8-statistics.md) |
+| F8 | Statistics | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f8-statistics.md) |
 
 ## Activity Log
 
@@ -60,6 +60,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-03 | F8-T1 | Completed | Statistics rules ported (28 tests); charts in the design system; dashboard, Trends, Calendar, Last 7 Nights; tabs with a back stack each, `last7nights` link; `assemble check` green. Not run on a device. F8 done, waiting for the GitHub merge |
 | 2026-12-03 | F8 | Started | Feature branch `feature/f8-statistics` created and pushed; one task, F8-T1 |
 | 2026-12-03 | F7 | Merged | Pull request #7 |
 | 2026-12-03 | F7-T1 | Completed | Event list ported; design system, History, night detail, app with Navigation 3, deep links and two brands; 4 APKs; `assemble check --rerun-tasks` green. Not run on a device (none available). F7 done, waiting for the GitHub merge |
@@ -89,7 +90,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F8-T1 | Statistics | 2026-12-03 | AI |
+| — | F8 waiting for the owner's GitHub merge | 2026-12-03 | Owner |
 
 ## Blocked
 
@@ -102,12 +103,13 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | F9 | P1 | Next in `Roadmap.md` M3 after F8; gets its tracker when planned |
+| — | F9 | P1 | Next in `Roadmap.md` M3; gets its tracker when planned |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F8-T1 | Statistics | 2026-12-03 | 1 sitting |
 | F7-T1 | History → Night detail | 2026-12-03 | 1 sitting |
 | F6-T1 | Persistence adapter | 2026-12-03 | 1 sitting |
 | F5-T1 | Domain | 2026-12-03 | 1 sitting |

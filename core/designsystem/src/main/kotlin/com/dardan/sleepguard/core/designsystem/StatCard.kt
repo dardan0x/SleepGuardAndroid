@@ -21,7 +21,13 @@ import androidx.compose.ui.unit.sp
 
 /** A titled value on a card, marked by a dot of [accent]. Read as one element: "Duration, 8:00:00". */
 @Composable
-public fun StatCard(title: String, value: String, accent: Color, modifier: Modifier = Modifier) {
+public fun StatCard(
+    title: String,
+    value: String,
+    accent: Color,
+    modifier: Modifier = Modifier,
+    valueColor: Color = SleepGuardTheme.palette.textPrimary
+) {
     val palette = SleepGuardTheme.palette
     Column(
         modifier = modifier
@@ -37,7 +43,7 @@ public fun StatCard(title: String, value: String, accent: Color, modifier: Modif
         }
         Text(
             value,
-            color = palette.textPrimary,
+            color = valueColor,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.fillMaxWidth()

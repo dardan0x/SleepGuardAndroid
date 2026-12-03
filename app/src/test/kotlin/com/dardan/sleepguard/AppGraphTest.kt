@@ -22,6 +22,10 @@ class AppGraphTest {
     fun `every ViewModel factory builds`() {
         assertNotNull(graph.historyViewModel())
         assertNotNull(graph.nightDetailViewModel(NightId("n")))
+        assertNotNull(graph.statisticsViewModel())
+        assertNotNull(graph.trendsViewModel())
+        assertNotNull(graph.calendarViewModel())
+        assertNotNull(graph.lastSevenNightsViewModel())
         assertNotNull(graph.commitNight)
     }
 }

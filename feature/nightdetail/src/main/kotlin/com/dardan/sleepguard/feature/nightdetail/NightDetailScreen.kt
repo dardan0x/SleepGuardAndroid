@@ -4,14 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -22,6 +20,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.dardan.sleepguard.core.designsystem.BackBar
 import com.dardan.sleepguard.core.designsystem.MessageAction
 import com.dardan.sleepguard.core.designsystem.MessageState
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
@@ -43,18 +42,10 @@ internal fun NightDetailScreen(
     val locale = LocalConfiguration.current.locales[0]
     val dateFormat = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale) }
     Column(Modifier.fillMaxSize()) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = Spacing.s)) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.nightdetail_back)) }
-            if (state is NightDetailUiState.Loaded) {
-                Text(
-                    dateFormat.format(state.summary.start.atZone(zone)),
-                    color = SleepGuardTheme.palette.textPrimary,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.semantics { heading() }
-                )
-            }
-        }
+        BackBar(
+            title = (state as? NightDetailUiState.Loaded)?.let { dateFormat.format(it.summary.start.atZone(zone)) },
+            onBack = onBack
+        )
         when (state) {
             NightDetailUiState.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
