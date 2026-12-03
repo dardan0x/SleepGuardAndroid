@@ -1,43 +1,84 @@
 package com.dardan.sleepguard.navigation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.dardan.sleepguard.AppGraph
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.feature.history.HistoryRoute
 import com.dardan.sleepguard.feature.nightdetail.NightDetailRoute
+import com.dardan.sleepguard.feature.statistics.CalendarRoute
+import com.dardan.sleepguard.feature.statistics.LastSevenNightsRoute
+import com.dardan.sleepguard.feature.statistics.StatisticsRoute
+import com.dardan.sleepguard.feature.statistics.TrendsRoute
 
 /**
- * Shows the top of the back stack. Each entry gets its own saved state and
- * ViewModel store, builds its ViewModel from [graph], and maps the feature's
- * intents to [navigator].
+ * Shows the selected tab's stack. Every tab's entries stay decorated while
+ * another tab shows, so each keeps its saved state and ViewModels. Each entry
+ * builds its ViewModel from [graph] and maps the feature's intents to [navigator].
  */
 @Composable
-fun AppNavDisplay(backStack: List<NavKey>, navigator: AppNavigator, graph: AppGraph, modifier: Modifier = Modifier) {
-    NavDisplay(
-        backStack = backStack,
-        modifier = modifier,
-        onBack = navigator::back,
-        entryDecorators = listOf(
-            rememberSaveableStateHolderNavEntryDecorator(),
-            rememberViewModelStoreNavEntryDecorator()
-        ),
-        entryProvider = entryProvider {
-            entry<HistoryKey> {
-                HistoryRoute(viewModel { graph.historyViewModel() }, onOpenNight = navigator::openNight)
-            }
-            entry<NightDetailKey> { key ->
-                NightDetailRoute(
-                    viewModel { graph.nightDetailViewModel(NightId(key.nightId)) },
-                    onBack = navigator::back
-                )
-            }
+fun AppNavDisplay(
+    stacks: Map<Tab, List<NavKey>>,
+    navigator: AppNavigator,
+    graph: AppGraph,
+    modifier: Modifier = Modifier
+) {
+    val provider = entryProvider<NavKey> {
+        entry<StatisticsKey> {
+            StatisticsRoute(
+                viewModel { graph.statisticsViewModel() },
+                onShowTrends = { navigator.push(TrendsKey) },
+                onShowCalendar = { navigator.push(CalendarKey) },
+                onShowLastSevenNights = { navigator.push(LastSevenNightsKey) }
+            )
         }
-    )
+        entry<TrendsKey> { TrendsRoute(viewModel { graph.trendsViewModel() }, onBack = navigator::back) }
+        entry<CalendarKey> {
+            CalendarRoute(
+                viewModel {
+                    graph.calendarViewModel()
+                },
+                onOpenNight = navigator::openNight,
+                onBack = navigator::back
+            )
+        }
+        entry<LastSevenNightsKey> {
+            LastSevenNightsRoute(
+                viewModel { graph.lastSevenNightsViewModel() },
+                onOpenNight = navigator::openNight,
+                onBack = navigator::back
+            )
+        }
+        entry<HistoryKey> {
+            HistoryRoute(viewModel { graph.historyViewModel() }, onOpenNight = navigator::openNight)
+        }
+        entry<NightDetailKey> { key ->
+            NightDetailRoute(
+                viewModel { graph.nightDetailViewModel(NightId(key.nightId)) },
+                onBack = navigator::back
+            )
+        }
+    }
+    val entries = Tab.entries.associateWith { tab -> key(tab) { rememberTabEntries(stacks.getValue(tab), provider) } }
+    // NavDisplay handles Back above a root; at another tab's root, Back goes to the start tab.
+    BackHandler(enabled = navigator.handlesRootBack, onBack = navigator::back)
+    NavDisplay(entries = entries.getValue(navigator.tab), modifier = modifier, onBack = navigator::back)
 }
+
+@Composable
+private fun rememberTabEntries(stack: List<NavKey>, provider: (NavKey) -> NavEntry<NavKey>): List<NavEntry<NavKey>> =
+    rememberDecoratedNavEntries(
+        stack,
+        listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
+        provider
+    )

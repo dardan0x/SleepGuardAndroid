@@ -49,6 +49,7 @@ dependencies {
     implementation(projects.adapter.persistence)
     implementation(projects.feature.history)
     implementation(projects.feature.nightdetail)
+    implementation(projects.feature.statistics)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

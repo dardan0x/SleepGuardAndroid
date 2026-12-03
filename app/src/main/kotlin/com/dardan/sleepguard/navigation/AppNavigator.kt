@@ -1,26 +1,55 @@
 package com.dardan.sleepguard.navigation
 
+import androidx.compose.runtime.MutableState
 import androidx.navigation3.runtime.NavKey
 import com.dardan.sleepguard.core.domain.model.NightId
 
 /**
- * Every navigation decision, over the back stack's list. A plain class: tests
- * drive it on a `mutableListOf()`.
+ * Every navigation decision, over one back stack per tab and the selected tab.
+ * A plain class: tests drive it on `mutableListOf()`s and a `mutableStateOf`.
  */
-class AppNavigator(private val backStack: MutableList<NavKey>) {
-    fun openNight(id: NightId) {
-        backStack += NightDetailKey(id.value)
+class AppNavigator(private val stacks: Map<Tab, MutableList<NavKey>>, private val selected: MutableState<Tab>) {
+    val tab: Tab get() = selected.value
+
+    /** The selected tab's stack: what the screen shows. */
+    val current: List<NavKey> get() = stack(tab)
+
+    /** Back at the root of a tab other than the start one goes to the start tab (the system won't). */
+    val handlesRootBack: Boolean get() = current.size == 1 && tab != Tab.START
+
+    /** Another tab: shows it as it was left. The selected tab again: back to its root. */
+    fun select(tab: Tab) {
+        if (tab == this.tab) {
+            stack(tab).apply { subList(1, size).clear() }
+        } else {
+            selected.value = tab
+        }
     }
 
-    /** Pops the top destination; the first one stays (the system then leaves the app). */
+    /** Opens [key] on the selected tab. */
+    fun push(key: NavKey) {
+        stack(tab) += key
+    }
+
+    fun openNight(id: NightId) = push(NightDetailKey(id.value))
+
+    /** Pops the top destination; at a tab's root, goes to the start tab; at the start tab's root, nothing. */
     fun back() {
-        if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
+        val stack = stack(tab)
+        when {
+            stack.size > 1 -> stack.removeAt(stack.lastIndex)
+            tab != Tab.START -> selected.value = Tab.START
+        }
     }
 
-    /** Replaces the back stack with the one [route] builds (a deep link). */
+    /** A link: replaces its tab's stack with the route's and selects that tab; other tabs stay. */
     fun open(route: AppRoute) {
-        val keys = route.backStack()
-        backStack.clear()
-        backStack.addAll(keys)
+        stack(route.tab).apply {
+            clear()
+            addAll(route.backStack())
+        }
+        selected.value = route.tab
     }
+
+    private fun stack(tab: Tab): MutableList<NavKey> = stacks.getValue(tab)
 }

@@ -1,38 +1,74 @@
 package com.dardan.sleepguard.navigation
 
+import androidx.compose.runtime.mutableStateOf
 import androidx.navigation3.runtime.NavKey
 import com.dardan.sleepguard.core.domain.model.NightId
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import org.junit.Test
 
 class AppNavigatorTest {
-    private val backStack = mutableListOf<NavKey>(HistoryKey)
-    private val navigator = AppNavigator(backStack)
+    private val statistics = mutableListOf<NavKey>(StatisticsKey)
+    private val history = mutableListOf<NavKey>(HistoryKey)
+    private val selected = mutableStateOf(Tab.STATISTICS)
+    private val navigator = AppNavigator(mapOf(Tab.STATISTICS to statistics, Tab.HISTORY to history), selected)
 
     @Test
-    fun `opening a night pushes its detail`() {
-        navigator.openNight(NightId("n"))
+    fun `screens open on the selected tab`() {
+        navigator.push(LastSevenNightsKey)
+        navigator.openNight(NightId("a"))
+        navigator.select(Tab.HISTORY)
+        navigator.openNight(NightId("b"))
 
-        assertEquals(listOf(HistoryKey, NightDetailKey("n")), backStack)
+        assertEquals(listOf(StatisticsKey, LastSevenNightsKey, NightDetailKey("a")), statistics)
+        assertEquals(listOf(HistoryKey, NightDetailKey("b")), history)
+        assertEquals(history, navigator.current)
     }
 
     @Test
-    fun `back pops, and the first destination stays`() {
-        navigator.openNight(NightId("n"))
+    fun `switching tabs keeps each tab's stack, and selecting the tab again returns to its root`() {
+        navigator.push(TrendsKey)
+        navigator.select(Tab.HISTORY)
+        navigator.select(Tab.STATISTICS)
+        assertEquals(listOf(StatisticsKey, TrendsKey), navigator.current)
 
-        navigator.back()
-        assertEquals(listOf<NavKey>(HistoryKey), backStack)
-
-        navigator.back()
-        assertEquals(listOf<NavKey>(HistoryKey), backStack)
+        navigator.select(Tab.STATISTICS)
+        assertEquals(listOf<NavKey>(StatisticsKey), navigator.current)
     }
 
     @Test
-    fun `a link replaces the back stack with its own`() {
+    fun `back pops, then goes from another tab's root to the start tab, and stays at the start tab's root`() {
+        navigator.select(Tab.HISTORY)
+        navigator.openNight(NightId("n"))
+        assertFalse(navigator.handlesRootBack) // NavDisplay pops above a root
+
+        navigator.back()
+        assertEquals(listOf<NavKey>(HistoryKey), history)
+        assertTrue(navigator.handlesRootBack)
+
+        navigator.back()
+        assertEquals(Tab.STATISTICS, navigator.tab)
+        assertFalse(navigator.handlesRootBack) // the system leaves the app
+
+        navigator.back()
+        assertEquals(Tab.STATISTICS, navigator.tab)
+        assertEquals(listOf<NavKey>(StatisticsKey), statistics)
+    }
+
+    @Test
+    fun `a link replaces its tab's stack, selects it, and leaves the other tab alone`() {
+        navigator.push(CalendarKey)
+        navigator.select(Tab.HISTORY)
         navigator.openNight(NightId("a"))
 
-        navigator.open(AppRoute.Night(NightId("b")))
+        navigator.open(AppRoute.LastSevenNights)
+        assertEquals(Tab.STATISTICS, navigator.tab)
+        assertEquals(listOf(StatisticsKey, LastSevenNightsKey), statistics)
+        assertEquals(listOf(HistoryKey, NightDetailKey("a")), history)
 
-        assertEquals(listOf(HistoryKey, NightDetailKey("b")), backStack)
+        navigator.open(AppRoute.Night(NightId("b")))
+        assertEquals(Tab.HISTORY, navigator.tab)
+        assertEquals(listOf(HistoryKey, NightDetailKey("b")), history)
     }
 }
