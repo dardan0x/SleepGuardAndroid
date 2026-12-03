@@ -30,7 +30,7 @@ In `feature/<family>/src/main/kotlin/com/dardan/sleepguard/feature/<family>/`:
 | `<Screen>Items.kt` | Only for a list: a pure function from domain values to rows |
 | `res/values/strings.xml` | Every string the screen shows |
 
-Keep each file under 200 lines. Put decisions in the ViewModel or the item builder, never in a composable.
+Keep each file to 200 lines at most (`checkSourceRules` fails past that). Put decisions in the ViewModel or the item builder, never in a composable.
 
 ## 3. Tests
 

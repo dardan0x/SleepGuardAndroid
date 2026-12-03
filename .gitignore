@@ -12,3 +12,6 @@ docs/SESSION_SUMMARY.md
 docs/ARCHITECTURE_PLAN.md
 docs/architecture/
 docs/CODING_WORKFLOW.md
+
+# A vendored skill keeps reference pages in a folder named build/.
+!.claude/skills/agp-9-upgrade/references/android/build/

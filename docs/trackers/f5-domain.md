@@ -7,7 +7,7 @@
 | **Status** | Backlog (drafted) |
 | **Priority** | P0 |
 | **Version** | V1.0 |
-| **Blocked By** | F4-T1 |
+| **Blocked By** | — |
 | **Started** | — |
 | **Completed** | — |
 | **Feature Doc** | — |
@@ -45,6 +45,7 @@ The night and everything computed from it, in pure Kotlin on the JVM: entities, 
 _(filled after task completion)_
 
 **Notes:**
+- **From F4:** add `:core:domain` and `:core:testing` to `settings.gradle.kts`. The drafted code has not yet met F4's checks (Spotless, detekt 2.0, explicit API, warnings as errors, the 200-line limit, source rules).
 - **Drafted 2026-12-02, uncommitted, in `../SleepGuardAndroid-draft/` (moved out of the repo; copy back at the start of this task):** everything above exists; `./gradlew :core:domain:test :core:testing:test` ran 28 tests, all passing, the golden night included. To review against the approved plan before committing.
 
 ---

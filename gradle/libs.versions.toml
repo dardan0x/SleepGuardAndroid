@@ -1,0 +1,97 @@
+# The single source of versions. Stable releases only, except where a comment says
+# why not (docs/architecture/decision-records/0010-toolchain-and-static-analysis.md).
+# Verified against Google Maven, Maven Central and the Gradle Plugin Portal on 2026-12-02;
+# compileSdk raised to 37.2 on 2026-12-03 (the AAR metadata of the Compose and androidx.core releases).
+
+[versions]
+# Toolchain
+agp = "9.5.3"                       # needs Gradle >= 9.6, JDK >= 17; compiles Kotlin itself ("built-in Kotlin")
+kotlin = "2.5.0"                    # KGP on the build classpath: AGP's built-in Kotlin uses this version
+ksp = "2.3.14"                      # KSP2: no longer tied to the Kotlin version
+androidCompileSdk = "37"                # Compose BOM 2026.12.00 and androidx.core 1.19 need >= 37.1 (AAR metadata, 2026-12-03)
+androidCompileSdkMinor = "2"
+androidMinSdk = "30"
+androidTargetSdk = "36"
+
+# AndroidX
+androidxActivity = "1.13.0"
+androidxCore = "1.19.1"
+androidxComposeBom = "2026.12.00"
+androidxLifecycle = "2.11.1"
+androidxNavigation3 = "1.2.2"
+androidxRoom3 = "3.0.3"
+androidxSqlite = "2.7.1"
+androidxTestCore = "1.7.0"
+androidxTestExtJunit = "1.3.0"
+
+# Kotlin libraries
+kotlinxCoroutines = "1.11.0"
+kotlinxSerialization = "1.13.0"
+
+# Testing
+junit4 = "4.13.2"
+robolectric = "4.18.1"
+turbine = "1.2.1"
+
+# Quality
+detekt = "2.0.0-alpha.7"            # alpha on purpose: 1.23.x is built for Kotlin 2.0 (ADR 0010)
+ktlint = "1.8.0"
+spotless = "8.9.0"
+
+[libraries]
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivity" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "androidxComposeBom" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+androidx-compose-ui = { module = "androidx.compose.ui:ui" }
+androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidxLifecycle" }
+androidx-lifecycle-viewmodel = { module = "androidx.lifecycle:lifecycle-viewmodel", version.ref = "androidxLifecycle" }
+androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidxLifecycle" }
+androidx-lifecycle-viewmodel-navigation3 = { module = "androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "androidxLifecycle" }
+androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "androidxNavigation3" }
+androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "androidxNavigation3" }
+androidx-room3-runtime = { module = "androidx.room3:room3-runtime", version.ref = "androidxRoom3" }
+androidx-room3-compiler = { module = "androidx.room3:room3-compiler", version.ref = "androidxRoom3" }
+androidx-sqlite-framework = { module = "androidx.sqlite:sqlite-framework", version.ref = "androidxSqlite" }
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
+androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidxTestExtJunit" }
+
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinxCoroutines" }
+kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinxSerialization" }
+kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
+
+junit4 = { module = "junit:junit", version.ref = "junit4" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
+
+# Build logic (convention plugins compile against these)
+android-gradlePlugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+compose-gradlePlugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
+ksp-gradlePlugin = { module = "com.google.devtools.ksp:symbol-processing-gradle-plugin", version.ref = "ksp" }
+detekt-gradlePlugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+spotless-gradlePlugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room3 = { id = "androidx.room3", version.ref = "androidxRoom3" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
+
+# Convention plugins (build-logic). One per module kind; each also enforces that kind's
+# dependency rules (docs/architecture/modularization.md).
+sleepguard-jvm-library = { id = "sleepguard.jvm.library" }
+sleepguard-android-library = { id = "sleepguard.android.library" }
+sleepguard-android-compose = { id = "sleepguard.android.compose" }
+sleepguard-android-feature = { id = "sleepguard.android.feature" }
+sleepguard-android-application = { id = "sleepguard.android.application" }
