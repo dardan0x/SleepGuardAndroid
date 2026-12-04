@@ -46,7 +46,7 @@ public class RecordingSession(
     checkpoints: RecordingCheckpointStore? = null,
     id: NightId = NightId.random()
 ) {
-    /** Detection settings for the night (F11 makes them editable; until then, Medium with sleep talking). */
+    /** Detection settings for the night ([NightRecorder] takes them from the stored preferences). */
     public data class Settings(
         val sensitivity: DetectionSensitivity = DetectionSensitivity.MEDIUM,
         val detectSleepTalking: Boolean = true

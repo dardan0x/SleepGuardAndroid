@@ -4,6 +4,7 @@ import com.dardan.sleepguard.core.domain.recording.NightRecorder
 import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
 import com.dardan.sleepguard.core.testing.FakeAudioCapture
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
+import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 import com.dardan.sleepguard.core.testing.Sample
 import java.time.Clock
@@ -31,13 +32,15 @@ internal class RecorderHarness(private val scope: TestScope) {
     val capture = FakeAudioCapture()
     val checkpoints = FakeRecordingCheckpointStore()
     val clips = FakeClipFileStore()
+    val preferences = FakePreferencesStore()
     val discard = DiscardRecordingUseCase(checkpoints, clips)
     val recorder = NightRecorder(
         newCapture = { capture },
         checkpoints = checkpoints,
         discardRecording = discard,
         dispatcher = StandardTestDispatcher(scope.testScheduler),
-        clock = clock
+        clock = clock,
+        preferences = preferences
     )
 
     /** What the app does on Start: the night, then the service running it. */

@@ -16,6 +16,7 @@ import com.dardan.sleepguard.feature.recording.BedsideClockViewModel
 import com.dardan.sleepguard.feature.recording.CountdownViewModel
 import com.dardan.sleepguard.feature.recording.PrestartViewModel
 import com.dardan.sleepguard.feature.recording.SessionSummaryViewModel
+import com.dardan.sleepguard.feature.settings.SettingsViewModel
 import com.dardan.sleepguard.feature.statistics.CalendarViewModel
 import com.dardan.sleepguard.feature.statistics.LastSevenNightsViewModel
 import com.dardan.sleepguard.feature.statistics.StatisticsViewModel
@@ -55,7 +56,8 @@ class AppGraph(
             checkpoints = infrastructure.checkpoints,
             discardRecording = discardRecording,
             dispatcher = Dispatchers.Default,
-            clock = clock
+            clock = clock,
+            preferences = infrastructure.preferences
         )
     }
     private val loadNightDetail by lazy { LoadNightDetailUseCase(infrastructure.nights) }
@@ -77,6 +79,9 @@ class AppGraph(
 
     fun lastSevenNightsViewModel(): LastSevenNightsViewModel =
         LastSevenNightsViewModel(infrastructure.nights, clock.zone)
+
+    fun settingsViewModel(): SettingsViewModel =
+        SettingsViewModel(infrastructure.preferences, infrastructure.nights, deleteNights)
 
     fun prestartViewModel(): PrestartViewModel = PrestartViewModel(infrastructure.isCharging)
 

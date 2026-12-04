@@ -12,7 +12,11 @@ class AppNavigatorTest {
     private val statistics = mutableListOf<NavKey>(StatisticsKey)
     private val history = mutableListOf<NavKey>(HistoryKey)
     private val selected = mutableStateOf(Tab.STATISTICS)
-    private val navigator = AppNavigator(mapOf(Tab.STATISTICS to statistics, Tab.HISTORY to history), selected)
+    private val settings = mutableListOf<NavKey>(SettingsKey)
+    private val navigator = AppNavigator(
+        mapOf(Tab.STATISTICS to statistics, Tab.HISTORY to history, Tab.SETTINGS to settings),
+        selected
+    )
 
     @Test
     fun `screens open on the selected tab`() {
@@ -70,5 +74,17 @@ class AppNavigatorTest {
         navigator.open(AppRoute.Night(NightId("b")))
         assertEquals(Tab.HISTORY, navigator.tab)
         assertEquals(listOf(HistoryKey, NightDetailKey("b")), history)
+    }
+
+    @Test
+    fun `Back from the Settings tab's root goes to the start tab`() {
+        navigator.select(Tab.SETTINGS)
+        assertEquals(settings, navigator.current)
+        assertTrue(navigator.handlesRootBack)
+
+        navigator.back()
+
+        assertEquals(Tab.START, navigator.tab)
+        assertEquals(listOf<NavKey>(SettingsKey), settings)
     }
 }

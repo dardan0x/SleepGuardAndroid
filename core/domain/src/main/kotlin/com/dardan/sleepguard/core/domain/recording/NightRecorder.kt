@@ -2,6 +2,7 @@ package com.dardan.sleepguard.core.domain.recording
 
 import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.port.AudioCapture
+import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
 import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
 import java.time.Clock
@@ -25,7 +26,8 @@ import kotlinx.coroutines.withTimeoutOrNull
  * saved or discarded. One per process; screens observe [state] and send intents, and the
  * recording service calls [run], which owns the [RecordingSession] in the service's scope.
  * (The iOS app's `LiveRecordingModel` and the recording flow's steps, in one place, because
- * on Android the night outlives every screen.)
+ * on Android the night outlives every screen.) The night detects with the settings stored when
+ * it starts recording.
  */
 public class NightRecorder(
     private val newCapture: () -> AudioCapture,
@@ -33,7 +35,7 @@ public class NightRecorder(
     private val discardRecording: DiscardRecordingUseCase,
     private val dispatcher: CoroutineDispatcher,
     private val clock: Clock,
-    private val settings: RecordingSession.Settings = RecordingSession.Settings()
+    private val preferences: PreferencesStore
 ) {
     public sealed interface State {
         public data object Idle : State
@@ -137,6 +139,8 @@ public class NightRecorder(
     private suspend fun record(scope: CoroutineScope) {
         val start = awaitStart() ?: return current.update { State.Idle }
         current.value = State.Recording(start, Phase.STARTING)
+        val stored = preferences.observe().first()
+        val settings = RecordingSession.Settings(stored.sensitivity, stored.detectSleepTalking)
         val session = RecordingSession(newCapture(), scope, dispatcher, start, settings, checkpoints)
         try {
             session.start()

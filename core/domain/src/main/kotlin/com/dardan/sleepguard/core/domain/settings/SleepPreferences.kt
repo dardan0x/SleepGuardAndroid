@@ -1,0 +1,36 @@
+package com.dardan.sleepguard.core.domain.settings
+
+import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
+
+/**
+ * The user's settings that the app has a feature for, with their defaults in one place
+ * (SleepCore's `SleepPreferences`; its other fields arrive with their features: Health
+ * sync in F13, the Snore Interrupter in F14, the briefing and profile in F15).
+ */
+public data class SleepPreferences(
+    val sensitivity: DetectionSensitivity = DetectionSensitivity.MEDIUM,
+    val detectSleepTalking: Boolean = false,
+    val limitStorage: Boolean = true,
+    val storageLimitMegabytes: Int = StorageLimits.DEFAULT_MEGABYTES,
+    val limitDays: Boolean = true,
+    val maxDays: Int = StorageLimits.DEFAULT_DAYS
+) {
+    init {
+        require(storageLimitMegabytes > 0) { "A storage limit is positive" }
+        require(maxDays > 0) { "A day limit is positive" }
+    }
+
+    /** The day limit as the storage plan takes it: `null` when off. */
+    val maxDaysLimit: Int? get() = maxDays.takeIf { limitDays }
+
+    /** The size limit as the storage plan takes it: `null` when off. */
+    val maxMegabytesLimit: Int? get() = storageLimitMegabytes.takeIf { limitStorage }
+}
+
+/** The storage settings' choices and defaults, the same in every app (SleepCore's `StorageLimits`). */
+public object StorageLimits {
+    public val megabyteOptions: List<Int> = listOf(100, 250, 500, 1000, 2000)
+    public val dayOptions: List<Int> = listOf(7, 14, 30, 60, 90)
+    public const val DEFAULT_MEGABYTES: Int = 500
+    public const val DEFAULT_DAYS: Int = 30
+}

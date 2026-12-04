@@ -7,11 +7,12 @@ import com.dardan.sleepguard.R
 
 /**
  * The bottom bar's tabs, in order; each keeps its own back stack, starting at
- * [root]. Both brands have the same tabs until one lacks a feature (F11, F15).
+ * [root]. Both brands have the same tabs until one lacks a feature (F15).
  */
 enum class Tab(val root: NavKey, @StringRes val label: Int, @DrawableRes val icon: Int) {
     STATISTICS(StatisticsKey, R.string.tab_statistics, R.drawable.ic_tab_statistics),
-    HISTORY(HistoryKey, R.string.tab_history, R.drawable.ic_tab_history);
+    HISTORY(HistoryKey, R.string.tab_history, R.drawable.ic_tab_history),
+    SETTINGS(SettingsKey, R.string.tab_settings, R.drawable.ic_tab_settings);
 
     companion object {
         /** Where the app opens, and where Back from another tab's root goes. */
