@@ -28,3 +28,7 @@ data class NightDetailKey(val nightId: String) : NavKey
 
 @Serializable
 data object PrestartKey : NavKey
+
+/** The player sheet, over the night detail: the row's event it starts on. */
+@Serializable
+data class PlayerKey(val nightId: String, val eventId: String) : NavKey

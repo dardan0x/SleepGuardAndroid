@@ -56,10 +56,11 @@ class NightDetailScreenTest {
     private var backs = 0
     private var retries = 0
     private val filters = mutableListOf<EventFilter>()
+    private val played = mutableListOf<NightEventId>()
 
     private fun show(state: NightDetailUiState) = compose.setContent {
         SleepGuardTheme(SleepGuardPalette) {
-            NightDetailScreen(state, { backs++ }, { retries++ }, { filters += it }, ZoneOffset.UTC)
+            NightDetailScreen(state, { backs++ }, { retries++ }, { filters += it }, { played += it }, ZoneOffset.UTC)
         }
     }
 
@@ -78,6 +79,16 @@ class NightDetailScreenTest {
         val snoring = "Snoring, 11:30\u202FPM, 2:30"
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasContentDescription(snoring))
         compose.onNodeWithContentDescription(snoring).assertIsDisplayed()
+    }
+
+    @Test
+    fun `tapping an event plays it`() {
+        show(loaded)
+        val snoring = "Snoring, 11:30\u202FPM, 2:30"
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasContentDescription(snoring))
+        compose.onNodeWithContentDescription(snoring).performClick()
+
+        assertEquals(listOf(NightEventId("a")), played)
     }
 
     @Test

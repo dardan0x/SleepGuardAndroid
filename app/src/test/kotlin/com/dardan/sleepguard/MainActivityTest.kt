@@ -6,17 +6,23 @@ import android.net.Uri
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import com.dardan.sleepguard.core.testing.Sample
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -76,6 +82,25 @@ class MainActivityTest {
             title("Ready to track your sleep?").assertIsDisplayed()
             compose.onNodeWithText("Cancel").performClick()
             title("Statistics").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `tapping an event opens the player sheet over the night, and Close goes back to it`() {
+        val graph = ApplicationProvider.getApplicationContext<SleepGuardApplication>().graph
+        val night = Sample.night(events = listOf(Sample.event(at = 600.seconds)))
+        runBlocking { graph.commitNight(night) }
+        ActivityScenario.launch<MainActivity>(link("night/${night.id.value}")).use {
+            val row = hasContentDescription("Snoring,", substring = true)
+            compose.onNode(hasScrollToIndexAction()).performScrollToNode(row)
+            compose.onNode(row).performClick()
+            compose.onNodeWithText("Snoring Player").assertIsDisplayed()
+            compose.onNodeWithText("Audio Unavailable").assertIsDisplayed()
+
+            compose.onNodeWithContentDescription("Close").performClick()
+            compose.waitForIdle()
+            compose.onNodeWithText("Snoring Player").assertDoesNotExist()
+            compose.onNode(row).assertIsDisplayed()
         }
     }
 
