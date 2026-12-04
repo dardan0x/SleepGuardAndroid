@@ -44,15 +44,19 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
             it[PreferencesCodec.SENSITIVITY] = "loudest"
             it[PreferencesCodec.STORAGE_LIMIT_MB] = 0
             it[PreferencesCodec.MAX_DAYS] = -1
+            it[PreferencesCodec.RECORDING_DELAY] = 20
         }
         assertEquals(SleepPreferences(), createStore().observe().first())
     }
 
     @Test
     fun `values are stored as iOS stores them`() = runTest {
-        createStore().update { it.copy(sensitivity = DetectionSensitivity.HIGH, storageLimitMegabytes = 250) }
+        createStore().update {
+            it.copy(sensitivity = DetectionSensitivity.HIGH, storageLimitMegabytes = 250, recordingDelayMinutes = 30)
+        }
         val stored = dataStore.data.first()
         assertEquals("high", stored[PreferencesCodec.SENSITIVITY])
         assertEquals(250, stored[PreferencesCodec.STORAGE_LIMIT_MB])
+        assertEquals(30, stored[PreferencesCodec.RECORDING_DELAY])
     }
 }

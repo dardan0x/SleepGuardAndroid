@@ -45,4 +45,4 @@ private fun ConfirmDeleteAllPreview() = PreviewFrame(loaded.copy(alert = Setting
 
 @Preview
 @Composable
-private fun ConfirmLowerLimitPreview() = PreviewFrame(loaded.copy(alert = SettingsAlert.ConfirmLowerStorageLimit(100)))
+private fun ConfirmLowerLimitPreview() = PreviewFrame(loaded.copy(alert = SettingsAlert.ConfirmStorageLimit(100)))

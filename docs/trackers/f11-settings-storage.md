@@ -22,6 +22,7 @@ A Settings tab, as on iOS, for the settings that already have a feature: detecti
 |----|------|------|--------|------------|--------|---------|-----------|
 | F11-T1 | Preferences and the Settings tab | Feature | Done | F10-T1 | :core:domain, :core:testing, :adapter:persistence, :feature:settings, :app | 2026-12-04 | 2026-12-04 |
 | F11-T2 | Storage sweep | Feature | Done | F11-T1 | :core:domain, :core:testing, :adapter:persistence, :feature:settings, :app | 2026-12-04 | 2026-12-04 |
+| F11-T3 | Follow-ups: limit-on confirmation, stable Activity test, remembered delay | Feature | Done | F11-T2 | :core:domain, :adapter:persistence, :feature:settings, :feature:recording, :app | 2026-12-04 | 2026-12-04 |
 
 ## Task Details
 
@@ -80,4 +81,29 @@ A Settings tab, as on iOS, for the settings that already have a feature: detecti
 - **Built (2026-12-04):** `StoragePlan`, `NightFiles`/`RawRecording`/`StorageSweep` in `core/domain/storage`, with SleepCore's `StoragePlanTests` (6) and `StorageSweepTests` (2) unchanged. `ClipFileStore.files()` (names and sizes); `NightRepository.nightFiles()` (one `LEFT JOIN` read) and `clearClips(ids)` (one `UPDATE`); `ClipFileStoreContract` (new: the store is now stateful) and two new `NightRepositoryContract` cases, passed by the fakes and the adapters. Room schema unchanged (queries only). `SweepStorageUseCase`: lists the folder, does nothing unless the recorder is idle, then clears the chosen nights' clip names and removes their files and the leftovers. `StorageSweeper.run()`, started by `SleepGuardApplication` on the app scope: sweeps at start and whenever the limits, the saved nights or the recorder's idleness change, one sweep at a time, deferred while a night is under way.
 - **Deviations from iOS:** iOS sweeps at launch, after a save and after a confirmed lower size limit; Android also sweeps whenever a limit changes in any way, and when a night ends. So lowering the **day** limit asks too (iOS's text fits it; on iOS it waits for the next launch). Turning a limit on doesn't ask, as on iOS, but takes effect at once. `SettingsViewModel`'s two confirm intents became one, `onAlertConfirmed()` (acts on the alert that is due), to stay within detekt's function count. `RawRecording`'s names are ported although Android records no raw audio, so both platforms sweep the same files.
 - **Manual check (emulator, API 36, SleepGuard, 2026-12-04):** 12 sample nights given one 20 MB clip each (240 MB) and a stray file. Launch: the stray file went, every clip stayed (limit 250 MB). Max Size → 100 MB: "Delete Old Audio?" shown, nothing removed before confirming; Delete: the 7 oldest nights' clips removed (files and names), the 5 newest (100 MB) kept, all 12 nights and their events kept. **Not checked on a device:** the sweep after a recorded night is saved, and deferral while recording (both unit-tested); Lite (same code, assembled and tested).
+
+### F11-T3 — Follow-ups
+
+| Field | Value |
+|-------|-------|
+| Arch Ref | `docs/architecture/presentation-layer.md`, `testing-strategy.md` |
+| Status | Done |
+| Started | 2026-12-04 |
+| Completed | 2026-12-04 |
+
+**Acceptance Criteria:**
+- [x] Settings: turning a storage limit on asks first (it deletes at once), with its own message; turning one off doesn't ask
+- [x] `MainActivityTest` no longer depends on threads the test doesn't wait for
+- [x] The last recording delay chosen is stored (iOS's `recordingDelayMinutes`) and offered first on the next night
+- [x] Every brand variant assembles; `./gradlew check` green
+- [x] Emulator: turning the day limit on asks; the delay survives the app being killed
+
+**Prompt Used:**
+Owner, on F11's open questions: "1. Ask for storage before deleting, 2. Do whatever is needed 3. Yes 4. ok" (4: drop the old stash, done). Approved with "go on".
+
+**Notes:**
+- **Limit on:** the alerts became `ConfirmStorageLimit(megabytes, turningOn)` and `ConfirmDayLimit(days, turningOn)`; confirming stores the limit on with that value. The turning-on message is new text (iOS doesn't ask): "Turning on the limit will permanently delete old session audio files beyond it. Session summaries are kept."
+- **MainActivityTest:** it ran the real app (Room and files on background threads Compose's idling doesn't track), so the night-not-found screen could be checked before the read finished. It now runs on `TestApplication`, the real app with every port a fake (`fakeInfrastructure()`, shared with `AppGraphTest`), via `@Config(application = …)`. `SleepGuardApplication` became `open` with a `protected open fun infrastructure()` for this. Three runs of both brands' app tests: 6/6 each.
+- **Recording delay:** `SleepPreferences.recordingDelayMinutes` (default 0, must be an option); the codec reads an unknown value as off (`RecordingDelay.valid`, as `PreferencesDefaults`). `PrestartViewModel` takes the store: it offers the stored delay unless one was already picked, and stores each choice; a failed write leaves tonight's choice in place, not remembered.
+- **Manual check (emulator, API 36, SleepGuard, 2026-12-04):** Settings, "Delete Old Audio" switched on: "Delete Old Audio?" with the turning-on message; Delete: Max Age shown. Prestart: 30m chosen, Cancel, app force-stopped, prestart reopened: 30m selected.
 

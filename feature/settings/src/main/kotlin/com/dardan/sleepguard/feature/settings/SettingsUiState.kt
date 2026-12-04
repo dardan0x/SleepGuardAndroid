@@ -25,10 +25,13 @@ public sealed interface SettingsAlert {
 
     public data object DeleteAllFailed : SettingsAlert
 
-    /** A lower limit deletes old audio at once, so it asks first, as on iOS. */
-    public data class ConfirmLowerStorageLimit(val megabytes: Int) : SettingsAlert
+    /**
+     * A stricter limit deletes old audio at once, so it asks first: a lower value (as on iOS),
+     * or [turningOn] the limit with this value.
+     */
+    public data class ConfirmStorageLimit(val megabytes: Int, val turningOn: Boolean = false) : SettingsAlert
 
-    public data class ConfirmLowerDayLimit(val days: Int) : SettingsAlert
+    public data class ConfirmDayLimit(val days: Int, val turningOn: Boolean = false) : SettingsAlert
 
     /** A setting couldn't be stored; the previous value stays. */
     public data object SaveFailed : SettingsAlert

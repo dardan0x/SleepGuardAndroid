@@ -18,8 +18,8 @@ import kotlinx.coroutines.launch
 
 /**
  * The user's settings, live from the store: each change is written at once and shows when
- * the store has it. Deleting all recordings, or lowering a storage limit (the sweep then
- * deletes old audio), asks first; a failure is an alert.
+ * the store has it. Deleting all recordings, or making a storage limit stricter (turning it
+ * on or lowering it: the sweep then deletes old audio), asks first; a failure is an alert.
  */
 public class SettingsViewModel(
     // A plain read and write: the port itself (domain-layer.md).
@@ -47,21 +47,35 @@ public class SettingsViewModel(
 
     public fun onSleepTalkingChanged(on: Boolean): Unit = save { it.copy(detectSleepTalking = on) }
 
-    public fun onLimitStorageChanged(on: Boolean): Unit = save { it.copy(limitStorage = on) }
+    public fun onLimitStorageChanged(on: Boolean) {
+        val stored = uiState.value.stored
+        if (on && stored != null) {
+            alert.value = SettingsAlert.ConfirmStorageLimit(stored.storageLimitMegabytes, turningOn = true)
+        } else {
+            save { it.copy(limitStorage = on) }
+        }
+    }
 
     public fun onStorageLimitSelected(megabytes: Int) {
         if (megabytes < (uiState.value.stored?.storageLimitMegabytes ?: megabytes)) {
-            alert.value = SettingsAlert.ConfirmLowerStorageLimit(megabytes)
+            alert.value = SettingsAlert.ConfirmStorageLimit(megabytes)
         } else {
             save { it.copy(storageLimitMegabytes = megabytes) }
         }
     }
 
-    public fun onLimitDaysChanged(on: Boolean): Unit = save { it.copy(limitDays = on) }
+    public fun onLimitDaysChanged(on: Boolean) {
+        val stored = uiState.value.stored
+        if (on && stored != null) {
+            alert.value = SettingsAlert.ConfirmDayLimit(stored.maxDays, turningOn = true)
+        } else {
+            save { it.copy(limitDays = on) }
+        }
+    }
 
     public fun onMaxDaysSelected(days: Int) {
         if (days < (uiState.value.stored?.maxDays ?: days)) {
-            alert.value = SettingsAlert.ConfirmLowerDayLimit(days)
+            alert.value = SettingsAlert.ConfirmDayLimit(days)
         } else {
             save { it.copy(maxDays = days) }
         }
@@ -76,7 +90,7 @@ public class SettingsViewModel(
         alert.value = SettingsAlert.ConfirmDeleteAll
     }
 
-    /** The alert that is due was confirmed: everything is deleted, or the lower limit is stored. */
+    /** The alert that is due was confirmed: everything is deleted, or the stricter limit is stored. */
     public fun onAlertConfirmed() {
         val asked = alert.value
         alert.value = null
@@ -86,9 +100,11 @@ public class SettingsViewModel(
                     .onFailure { alert.value = SettingsAlert.DeleteAllFailed }
             }
 
-            is SettingsAlert.ConfirmLowerStorageLimit -> save { it.copy(storageLimitMegabytes = asked.megabytes) }
+            is SettingsAlert.ConfirmStorageLimit -> save {
+                it.copy(limitStorage = true, storageLimitMegabytes = asked.megabytes)
+            }
 
-            is SettingsAlert.ConfirmLowerDayLimit -> save { it.copy(maxDays = asked.days) }
+            is SettingsAlert.ConfirmDayLimit -> save { it.copy(limitDays = true, maxDays = asked.days) }
 
             SettingsAlert.DeleteAllFailed, SettingsAlert.SaveFailed, null -> Unit
         }

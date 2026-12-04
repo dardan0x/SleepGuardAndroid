@@ -15,6 +15,7 @@ A Settings tab in both brands, as on iOS, for the settings that already have a f
 | `core/testing/` | `FakePreferencesStore`, `PreferencesStoreContract`, `ClipFileStoreContract`; the clip and night fakes gain the new functions |
 | `adapter/persistence/…/datastore/` | `DataStorePreferencesStore` and `PreferencesCodec` (DataStore 1.3.0) |
 | `adapter/persistence/…/files/FileClipStore.kt`, `room/` | Folder listing; `nightFiles()` and `clearClips()` queries |
+| `feature/recording/…/PrestartViewModel.kt` | Offers the last delay chosen and stores each choice |
 | `feature/settings/` | `SettingsViewModel`, `SettingsUiState`, `SettingsRoute`, `SettingsScreen`, rows, alerts, strings |
 | `app/…` | `Tab.SETTINGS`, `SettingsKey`, the entry; `AppGraph` wiring; `SleepGuardApplication` starts the sweeper |
 | `config/detekt/detekt.yml` | `AppGraph.kt` exempt from `TooManyFunctions` (ADR 0014) |
@@ -28,7 +29,7 @@ A Settings tab in both brands, as on iOS, for the settings that already have a f
 
 ## State
 
-- `SettingsViewModel`: `Loading`, `Loaded(preferences)`; `microphoneAllowed` (checked on each resume); alerts as state: confirm Delete All, confirm a lower size or day limit, delete failed, save failed. `onAlertConfirmed()` acts on the alert that is due.
+- `SettingsViewModel`: `Loading`, `Loaded(preferences)`; `microphoneAllowed` (checked on each resume); alerts as state: confirm Delete All, confirm a stricter size or day limit (lowered, or turned on), delete failed, save failed. `onAlertConfirmed()` acts on the alert that is due.
 - Each change is written at once; the screen shows what the store holds.
 
 ## Ports and use cases
@@ -51,8 +52,8 @@ None in behaviour; both brands have the tab. Colours come from the brand's palet
 ## Differences from iOS
 
 - Sleep talking defaults to off (SleepCore's default; Android had it on before F11).
-- The sweep also runs on any limit change and when a night ends; lowering the day limit asks too. Turning a limit on doesn't ask (as on iOS) but applies at once.
-- Not here yet: the recording delay isn't remembered; Health, briefing, profile, Snore Interrupter, notifications, appearance (later features).
+- The sweep also runs on any limit change and when a night ends; lowering the day limit, or turning either limit on, asks too (iOS asks only for a lower size limit).
+- Not here yet: Health, briefing, profile, Snore Interrupter, notifications, appearance (later features).
 
 ## Not yet
 
@@ -63,3 +64,4 @@ None in behaviour; both brands have the tab. Colours come from the brand's palet
 
 - F11-T1 — Preferences and the Settings tab (2026-12-04)
 - F11-T2 — Storage sweep (2026-12-04)
+- F11-T3 — Follow-ups: limit-on confirmation, stable Activity test, remembered delay (2026-12-04)

@@ -6,12 +6,13 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
+import com.dardan.sleepguard.core.domain.recording.RecordingDelay
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 
 /**
  * [SleepPreferences] in DataStore: the keys and stored values are SleepSettings'
  * `PreferencesDefaults` (iOS), and so is what reads as a default: a missing key, an unknown
- * sensitivity, a limit that isn't positive.
+ * sensitivity, a limit that isn't positive, a delay that isn't one of the options.
  */
 internal object PreferencesCodec {
     val SENSITIVITY = stringPreferencesKey("detectionSensitivity")
@@ -20,6 +21,7 @@ internal object PreferencesCodec {
     val STORAGE_LIMIT_MB = intPreferencesKey("storageLimitMB")
     val LIMIT_DAYS = booleanPreferencesKey("limitDaysEnabled")
     val MAX_DAYS = intPreferencesKey("maxDays")
+    val RECORDING_DELAY = intPreferencesKey("recordingDelayMinutes")
 
     private val fallback = SleepPreferences()
 
@@ -30,7 +32,8 @@ internal object PreferencesCodec {
         limitStorage = stored[LIMIT_STORAGE] ?: fallback.limitStorage,
         storageLimitMegabytes = stored[STORAGE_LIMIT_MB]?.takeIf { it > 0 } ?: fallback.storageLimitMegabytes,
         limitDays = stored[LIMIT_DAYS] ?: fallback.limitDays,
-        maxDays = stored[MAX_DAYS]?.takeIf { it > 0 } ?: fallback.maxDays
+        maxDays = stored[MAX_DAYS]?.takeIf { it > 0 } ?: fallback.maxDays,
+        recordingDelayMinutes = RecordingDelay.valid(stored[RECORDING_DELAY] ?: fallback.recordingDelayMinutes)
     )
 
     fun write(preferences: SleepPreferences, into: MutablePreferences) {
@@ -40,6 +43,7 @@ internal object PreferencesCodec {
         into[STORAGE_LIMIT_MB] = preferences.storageLimitMegabytes
         into[LIMIT_DAYS] = preferences.limitDays
         into[MAX_DAYS] = preferences.maxDays
+        into[RECORDING_DELAY] = preferences.recordingDelayMinutes
     }
 
     /** SleepCore's raw values. */

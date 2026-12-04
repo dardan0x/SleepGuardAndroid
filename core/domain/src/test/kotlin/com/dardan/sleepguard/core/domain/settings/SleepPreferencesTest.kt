@@ -18,6 +18,7 @@ class SleepPreferencesTest {
         assertEquals(500, preferences.storageLimitMegabytes)
         assertEquals(true, preferences.limitDays)
         assertEquals(30, preferences.maxDays)
+        assertEquals(0, preferences.recordingDelayMinutes)
     }
 
     @Test
@@ -43,5 +44,6 @@ class SleepPreferencesTest {
     fun `a limit of zero is a programmer error`() {
         assertFailsWith<IllegalArgumentException> { SleepPreferences(storageLimitMegabytes = 0) }
         assertFailsWith<IllegalArgumentException> { SleepPreferences(maxDays = 0) }
+        assertFailsWith<IllegalArgumentException> { SleepPreferences(recordingDelayMinutes = 20) }
     }
 }

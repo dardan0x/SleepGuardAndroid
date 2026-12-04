@@ -98,7 +98,8 @@ class AppGraph(
     fun settingsViewModel(): SettingsViewModel =
         SettingsViewModel(infrastructure.preferences, infrastructure.nights, deleteNights)
 
-    fun prestartViewModel(): PrestartViewModel = PrestartViewModel(infrastructure.isCharging)
+    fun prestartViewModel(): PrestartViewModel =
+        PrestartViewModel(infrastructure.isCharging, infrastructure.preferences)
 
     fun countdownViewModel(): CountdownViewModel = CountdownViewModel(nightRecorder, clock)
 

@@ -1,26 +1,50 @@
 package com.dardan.sleepguard.feature.recording
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.dardan.sleepguard.core.domain.common.suspendRunCatching
+import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.recording.RecordingDelay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 /**
  * Before a night: the start delay, then Start, which asks for the microphone (and the
  * notification) and checks the charger first, as the iOS prestart does. The app
- * starts the night when [PrestartUiState.startWithDelay] is set.
+ * starts the night when [PrestartUiState.startWithDelay] is set. The delay offered first is
+ * the last one chosen, as on iOS.
  */
 public class PrestartViewModel(
     /** Plugged in or full: a night on battery may not last. */
-    private val isCharging: () -> Boolean
+    private val isCharging: () -> Boolean,
+    // A plain read and write: the port itself.
+    private val preferences: PreferencesStore
 ) : ViewModel() {
     private val state = MutableStateFlow(PrestartUiState())
     public val uiState: StateFlow<PrestartUiState> = state.asStateFlow()
 
+    /** A choice made before the stored delay was read wins. */
+    private var chosen = false
+
+    init {
+        viewModelScope.launch {
+            val stored = preferences.observe().first().recordingDelayMinutes
+            if (!chosen) state.update { it.copy(delayMinutes = stored) }
+        }
+    }
+
     public fun onDelaySelected(minutes: Int) {
-        state.update { it.copy(delayMinutes = RecordingDelay.valid(minutes)) }
+        chosen = true
+        val delay = RecordingDelay.valid(minutes)
+        state.update { it.copy(delayMinutes = delay) }
+        viewModelScope.launch {
+            // If it can't be stored, it isn't remembered: tonight's night still starts with it.
+            suspendRunCatching { preferences.update { it.copy(recordingDelayMinutes = delay) } }
+        }
     }
 
     /** Start: the permissions first. */

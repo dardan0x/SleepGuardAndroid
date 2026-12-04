@@ -28,19 +28,9 @@ internal fun SettingsAlertDialog(alert: SettingsAlert, actions: SettingsActions)
             }
         )
 
-        is SettingsAlert.ConfirmLowerStorageLimit, is SettingsAlert.ConfirmLowerDayLimit -> AlertDialog(
-            onDismissRequest = actions.onAlertDismissed,
-            title = { Text(stringResource(R.string.settings_lower_limit_title)) },
-            text = { Text(stringResource(R.string.settings_lower_limit_message)) },
-            confirmButton = {
-                TextButton(onClick = actions.onAlertConfirmed) {
-                    Text(stringResource(R.string.settings_action_delete), color = SleepGuardTheme.palette.destructive)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = actions.onAlertDismissed) { Text(stringResource(R.string.settings_action_cancel)) }
-            }
-        )
+        is SettingsAlert.ConfirmStorageLimit -> ConfirmStricterLimit(alert.turningOn, actions)
+
+        is SettingsAlert.ConfirmDayLimit -> ConfirmStricterLimit(alert.turningOn, actions)
 
         SettingsAlert.DeleteAllFailed -> Failure(
             stringResource(R.string.settings_delete_all_failed_title),
@@ -54,6 +44,30 @@ internal fun SettingsAlertDialog(alert: SettingsAlert, actions: SettingsActions)
             actions.onAlertDismissed
         )
     }
+}
+
+/** Turning a limit on, or lowering it, deletes old audio: Delete or Cancel. */
+@Composable
+private fun ConfirmStricterLimit(turningOn: Boolean, actions: SettingsActions) {
+    AlertDialog(
+        onDismissRequest = actions.onAlertDismissed,
+        title = { Text(stringResource(R.string.settings_lower_limit_title)) },
+        text = {
+            Text(
+                stringResource(
+                    if (turningOn) R.string.settings_limit_on_message else R.string.settings_lower_limit_message
+                )
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = actions.onAlertConfirmed) {
+                Text(stringResource(R.string.settings_action_delete), color = SleepGuardTheme.palette.destructive)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = actions.onAlertDismissed) { Text(stringResource(R.string.settings_action_cancel)) }
+        }
+    )
 }
 
 @Composable

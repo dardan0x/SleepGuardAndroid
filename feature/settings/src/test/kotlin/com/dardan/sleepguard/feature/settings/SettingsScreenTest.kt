@@ -116,10 +116,17 @@ class SettingsScreenTest {
 
     @Test
     fun `a lower limit asks before deleting old audio`() {
-        show(loaded().copy(alert = SettingsAlert.ConfirmLowerDayLimit(7)))
+        show(loaded().copy(alert = SettingsAlert.ConfirmDayLimit(7)))
         compose.onNodeWithText("Delete Old Audio?").assertIsDisplayed()
         compose.onNodeWithText("Delete").performClick()
         compose.onNodeWithText("Cancel").performClick()
         assertEquals(listOf("confirmed", "dismissed"), calls)
+    }
+
+    @Test
+    fun `turning a limit on says so`() {
+        show(loaded().copy(alert = SettingsAlert.ConfirmStorageLimit(500, turningOn = true)))
+        compose.onNodeWithText("Delete Old Audio?").assertIsDisplayed()
+        compose.onNodeWithText("Turning on the limit", substring = true).assertIsDisplayed()
     }
 }

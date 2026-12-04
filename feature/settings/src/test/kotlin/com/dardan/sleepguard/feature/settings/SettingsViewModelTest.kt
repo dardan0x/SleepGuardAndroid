@@ -131,7 +131,7 @@ class SettingsViewModelTest {
     fun `a lower storage limit asks first, and is stored once confirmed`() = runTest {
         observe()
         viewModel.onStorageLimitSelected(100)
-        assertEquals(SettingsAlert.ConfirmLowerStorageLimit(100), viewModel.uiState.value.alert)
+        assertEquals(SettingsAlert.ConfirmStorageLimit(100), viewModel.uiState.value.alert)
         assertEquals(500, preferences.current.value.storageLimitMegabytes)
 
         viewModel.onAlertConfirmed()
@@ -144,11 +144,36 @@ class SettingsViewModelTest {
     fun `a lower day limit asks first, and cancelling keeps the old one`() = runTest {
         observe()
         viewModel.onMaxDaysSelected(7)
-        assertEquals(SettingsAlert.ConfirmLowerDayLimit(7), viewModel.uiState.value.alert)
+        assertEquals(SettingsAlert.ConfirmDayLimit(7), viewModel.uiState.value.alert)
 
         viewModel.onAlertDismissed()
 
         assertNull(viewModel.uiState.value.alert)
         assertEquals(30, preferences.current.value.maxDays)
+    }
+
+    @Test
+    fun `turning a limit on asks first, and is stored once confirmed`() = runTest {
+        preferences.current.value = SleepPreferences(limitStorage = false, limitDays = false)
+        observe()
+        viewModel.onLimitStorageChanged(true)
+        assertEquals(SettingsAlert.ConfirmStorageLimit(500, turningOn = true), viewModel.uiState.value.alert)
+        assertEquals(false, preferences.current.value.limitStorage)
+
+        viewModel.onAlertConfirmed()
+        assertEquals(true, preferences.current.value.limitStorage)
+
+        viewModel.onLimitDaysChanged(true)
+        assertEquals(SettingsAlert.ConfirmDayLimit(30, turningOn = true), viewModel.uiState.value.alert)
+        viewModel.onAlertDismissed()
+        assertEquals(false, preferences.current.value.limitDays)
+    }
+
+    @Test
+    fun `turning a limit off doesn't ask`() = runTest {
+        observe()
+        viewModel.onLimitDaysChanged(false)
+        assertNull(viewModel.uiState.value.alert)
+        assertEquals(false, preferences.current.value.limitDays)
     }
 }
