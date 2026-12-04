@@ -2,8 +2,10 @@ package com.dardan.sleepguard
 
 import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
+import com.dardan.sleepguard.core.domain.onboarding.OnboardingPage
 import com.dardan.sleepguard.core.testing.MainDispatcherRule
 import com.dardan.sleepguard.core.testing.Sample
+import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import org.junit.Rule
 import org.junit.Test
@@ -36,5 +38,12 @@ class AppGraphTest {
         assertNotNull(graph.commitNight)
         assertNotNull(graph.recoverInterruptedNight)
         assertNotNull(graph.storageSweeper)
+    }
+
+    @Test
+    fun `the Health page and switches exist exactly when the brand has Health Connect`() {
+        val hasHealth = Brand.configuration.health != null
+        assertEquals(hasHealth, OnboardingPage.HEALTH in graph.onboardingViewModel().uiState.value.pages)
+        assertEquals(hasHealth, graph.settingsViewModel().uiState.value.hasHealth)
     }
 }

@@ -15,7 +15,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.SleepGuard">
 
-        <!-- The only exported component: the launcher, and the brand's deep links. -->
+        <!-- The launcher, and the brand's deep links. The only other exported component is Health Connect's privacy screen, in brands that have it (ADR 0015). -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

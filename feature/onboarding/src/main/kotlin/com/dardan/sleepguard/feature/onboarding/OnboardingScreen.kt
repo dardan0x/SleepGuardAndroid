@@ -90,10 +90,9 @@ private fun Page(page: OnboardingPage, state: OnboardingUiState, appName: String
             onNext = actions.onNext
         )
 
-        OnboardingPage.START -> StartPage(actions.onFinish)
+        OnboardingPage.HEALTH -> HealthPage(state.permission(page), actions.onRequestPermission, actions.onNext)
 
-        // Not shown until Health Connect (F13).
-        OnboardingPage.HEALTH -> Unit
+        OnboardingPage.START -> StartPage(actions.onFinish)
     }
 }
 

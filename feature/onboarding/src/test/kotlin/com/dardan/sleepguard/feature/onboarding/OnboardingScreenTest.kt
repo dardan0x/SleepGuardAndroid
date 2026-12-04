@@ -36,7 +36,7 @@ class OnboardingScreenTest {
     )
 
     private fun show(page: OnboardingPage, permission: OnboardingPermission = OnboardingPermission.NOT_ASKED) {
-        val pages = OnboardingPages(hasHealth = false, hasNotifications = true, hasBattery = true)
+        val pages = OnboardingPages(hasHealth = true, hasNotifications = true, hasBattery = true)
         val state = OnboardingUiState(
             pages.pages,
             page,
@@ -66,6 +66,22 @@ class OnboardingScreenTest {
         compose.onNodeWithText("Back").performClick()
         compose.onNodeWithText("I trust you").performClick()
         assertEquals(listOf("back", "next"), calls)
+    }
+
+    @Test
+    fun `the Health page asks Health Connect, or skips`() {
+        show(OnboardingPage.HEALTH)
+        compose.onNodeWithText("All health data stays on your device").assertIsDisplayed()
+        compose.onNodeWithText("Connect to Health Connect").performClick()
+        compose.onNodeWithText("Skip for now").performClick()
+        assertEquals(listOf("request", "next"), calls)
+    }
+
+    @Test
+    fun `a granted Health page says it's connected, and its button moves on through the ViewModel`() {
+        show(OnboardingPage.HEALTH, OnboardingPermission.GRANTED)
+        compose.onNodeWithText("Health Connect connected").performClick()
+        assertEquals(listOf("request"), calls)
     }
 
     @Test

@@ -11,8 +11,9 @@ import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 
 /**
  * [SleepPreferences] in DataStore: the keys and stored values are SleepSettings'
- * `PreferencesDefaults` (iOS), and so is what reads as a default: a missing key, an unknown
- * sensitivity, a limit that isn't positive, a delay that isn't one of the options.
+ * `PreferencesDefaults` (iOS; `enhancedSleepTracking` is SleepGuard's `UserPreferences`),
+ * and so is what reads as a default: a missing key, an unknown sensitivity, a limit that
+ * isn't positive, a delay that isn't one of the options.
  */
 internal object PreferencesCodec {
     val SENSITIVITY = stringPreferencesKey("detectionSensitivity")
@@ -23,6 +24,8 @@ internal object PreferencesCodec {
     val MAX_DAYS = intPreferencesKey("maxDays")
     val RECORDING_DELAY = intPreferencesKey("recordingDelayMinutes")
     val HAS_COMPLETED_ONBOARDING = booleanPreferencesKey("hasCompletedOnboarding")
+    val SYNC_TO_HEALTH = booleanPreferencesKey("syncToHealthKit")
+    val ENHANCED_SLEEP_TRACKING = booleanPreferencesKey("enhancedSleepTracking")
 
     private val fallback = SleepPreferences()
 
@@ -35,7 +38,9 @@ internal object PreferencesCodec {
         limitDays = stored[LIMIT_DAYS] ?: fallback.limitDays,
         maxDays = stored[MAX_DAYS]?.takeIf { it > 0 } ?: fallback.maxDays,
         recordingDelayMinutes = RecordingDelay.valid(stored[RECORDING_DELAY] ?: fallback.recordingDelayMinutes),
-        hasCompletedOnboarding = stored[HAS_COMPLETED_ONBOARDING] ?: fallback.hasCompletedOnboarding
+        hasCompletedOnboarding = stored[HAS_COMPLETED_ONBOARDING] ?: fallback.hasCompletedOnboarding,
+        syncToHealth = stored[SYNC_TO_HEALTH] ?: fallback.syncToHealth,
+        enhancedSleepTracking = stored[ENHANCED_SLEEP_TRACKING] ?: fallback.enhancedSleepTracking
     )
 
     fun write(preferences: SleepPreferences, into: MutablePreferences) {
@@ -47,6 +52,8 @@ internal object PreferencesCodec {
         into[MAX_DAYS] = preferences.maxDays
         into[RECORDING_DELAY] = preferences.recordingDelayMinutes
         into[HAS_COMPLETED_ONBOARDING] = preferences.hasCompletedOnboarding
+        into[SYNC_TO_HEALTH] = preferences.syncToHealth
+        into[ENHANCED_SLEEP_TRACKING] = preferences.enhancedSleepTracking
     }
 
     /** SleepCore's raw values. */

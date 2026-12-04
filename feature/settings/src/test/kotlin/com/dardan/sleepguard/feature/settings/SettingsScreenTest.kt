@@ -31,6 +31,7 @@ class SettingsScreenTest {
         onStorageLimitSelected = { calls += "storage $it" },
         onLimitDaysChanged = { calls += "limit days $it" },
         onMaxDaysSelected = { calls += "days $it" },
+        onHealthSettingChanged = { setting, on -> calls += "health $setting $on" },
         onOpenSystemSettings = { calls += "system settings" },
         onOpenBatterySettings = { calls += "battery settings" },
         onDeleteAllRequested = { calls += "delete all?" },
@@ -141,5 +142,20 @@ class SettingsScreenTest {
         show(loaded().copy(alert = SettingsAlert.ConfirmStorageLimit(500, turningOn = true)))
         compose.onNodeWithText("Delete Old Audio?").assertIsDisplayed()
         compose.onNodeWithText("Turning on the limit", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `with Health Connect, its two switches show the stored values and call their intent`() {
+        show(loaded(SleepPreferences(syncToHealth = true)).copy(hasHealth = true))
+        compose.onNodeWithText("Sync to Health Connect").performScrollTo().assertIsOn().performClick()
+        compose.onNodeWithText("Enhanced Sleep Tracking").performScrollTo().assertIsOff().performClick()
+        assertEquals(listOf("health SYNC false", "health ENHANCED_TRACKING true"), calls)
+    }
+
+    @Test
+    fun `without Health Connect, no Health switch shows`() {
+        show(loaded())
+        compose.onNodeWithText("Sync to Health Connect").assertDoesNotExist()
+        compose.onNodeWithText("Enhanced Sleep Tracking").assertDoesNotExist()
     }
 }

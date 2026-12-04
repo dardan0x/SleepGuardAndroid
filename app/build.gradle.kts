@@ -48,6 +48,8 @@ dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.adapter.persistence)
     implementation(projects.adapter.audio)
+    // A capability: only the brands that have Health Connect link it (brands.md).
+    "sleepguardImplementation"(projects.adapter.health)
     implementation(projects.feature.history)
     implementation(projects.feature.nightdetail)
     implementation(projects.feature.statistics)

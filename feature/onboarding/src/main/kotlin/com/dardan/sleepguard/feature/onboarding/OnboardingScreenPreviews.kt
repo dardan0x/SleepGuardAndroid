@@ -16,7 +16,7 @@ private fun stateOn(
     page: OnboardingPage,
     permission: OnboardingPermission = OnboardingPermission.NOT_ASKED
 ): OnboardingUiState {
-    val pages = OnboardingPages(hasHealth = false, hasNotifications = true, hasBattery = true)
+    val pages = OnboardingPages(hasHealth = true, hasNotifications = true, hasBattery = true)
     return OnboardingUiState(
         pages.pages,
         page,
@@ -44,6 +44,10 @@ private fun FeaturesPreview() = PreviewFrame(stateOn(OnboardingPage.FEATURES))
 @Preview(heightDp = 800)
 @Composable
 private fun PrivacyPreview() = PreviewFrame(stateOn(OnboardingPage.PRIVACY))
+
+@Preview(heightDp = 800)
+@Composable
+private fun HealthPreview() = PreviewFrame(stateOn(OnboardingPage.HEALTH))
 
 @Preview(heightDp = 800)
 @Composable

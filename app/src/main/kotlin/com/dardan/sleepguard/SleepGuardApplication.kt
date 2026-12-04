@@ -12,7 +12,7 @@ open class SleepGuardApplication : Application() {
      * The ports: the adapters. Open only so the Activity's Robolectric tests run the real app on
      * in-memory fakes, whose reads finish on the main thread the tests wait for.
      */
-    protected open fun infrastructure(): Infrastructure = Infrastructure.production(this)
+    protected open fun infrastructure(): Infrastructure = Infrastructure.production(this, Brand.configuration)
 
     override fun onCreate() {
         super.onCreate()

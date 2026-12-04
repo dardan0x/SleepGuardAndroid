@@ -29,6 +29,9 @@ androidxTestExtJunit = "1.3.0"
 media3 = "1.11.1"                   # clip playback (F10)
 litert = "2.4.1"                    # YAMNet's runtime; native libraries 16 KB-aligned, minSdk 24 (checked 2026-12-03)
 
+# Health
+healthConnect = "1.1.0"             # Health Connect client (F13); 1.2 is alpha only (checked 2026-12-04)
+
 # Kotlin libraries
 kotlinxCoroutines = "1.11.0"
 kotlinxSerialization = "1.13.0"
@@ -67,6 +70,7 @@ androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTes
 androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidxTestExtJunit" }
 
 media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3" }
+androidx-health-connect-client = { module = "androidx.health.connect:connect-client", version.ref = "healthConnect" }
 litert = { module = "com.google.ai.edge.litert:litert", version.ref = "litert" }
 
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }

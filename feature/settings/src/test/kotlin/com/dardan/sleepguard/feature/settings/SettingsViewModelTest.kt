@@ -5,13 +5,16 @@ import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.domain.usecase.DeleteNightsUseCase
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
+import com.dardan.sleepguard.core.testing.FakeHealthStore
 import com.dardan.sleepguard.core.testing.FakeNightRepository
 import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.MainDispatcherRule
 import com.dardan.sleepguard.core.testing.Sample
 import java.io.IOException
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.toJavaDuration
@@ -38,12 +41,13 @@ class SettingsViewModelTest {
     private val clips = FakeClipFileStore()
 
     // Lazy: built inside the test, after the rule has replaced Dispatchers.Main.
-    private val viewModel by lazy { SettingsViewModel(preferences, nights, DeleteNightsUseCase(nights, clips)) }
+    private val viewModel by lazy {
+        SettingsViewModel(preferences, nights, DeleteNightsUseCase(nights, clips), health = null)
+    }
 
     /** Collects the state for the test's length, as the screen would. */
-    private fun TestScope.observe() = backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
-        viewModel.uiState.collect {}
-    }
+    private fun TestScope.observe(observed: SettingsViewModel = viewModel) =
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { observed.uiState.collect {} }
 
     private val shown: SleepPreferences
         get() = (viewModel.uiState.value.content as SettingsUiState.Content.Loaded).preferences
@@ -175,5 +179,65 @@ class SettingsViewModelTest {
         viewModel.onLimitDaysChanged(false)
         assertNull(viewModel.uiState.value.alert)
         assertEquals(false, preferences.current.value.limitDays)
+    }
+
+    private val health = FakeHealthStore()
+    private val withHealth by lazy {
+        SettingsViewModel(preferences, nights, DeleteNightsUseCase(nights, clips), health)
+    }
+
+    @Test
+    fun `the Health switches show only in an app with Health Connect`() = runTest {
+        observe()
+        observe(withHealth)
+        assertFalse(viewModel.uiState.value.hasHealth)
+        assertTrue(withHealth.uiState.value.hasHealth)
+    }
+
+    @Test
+    fun `turning a Health switch on asks Health Connect, and stays off when refused`() = runTest {
+        observe(withHealth)
+        withHealth.onHealthSettingChanged(HealthSetting.SYNC, on = true)
+        assertEquals(HealthSetting.SYNC, withHealth.uiState.value.askingHealth)
+
+        withHealth.onHealthAccessResult(granted = false)
+        assertNull(withHealth.uiState.value.askingHealth)
+        assertFalse(preferences.current.value.syncToHealth)
+    }
+
+    @Test
+    fun `granted, the switch that asked turns on, and only that one`() = runTest {
+        observe(withHealth)
+        withHealth.onHealthSettingChanged(HealthSetting.ENHANCED_TRACKING, on = true)
+        withHealth.onHealthAccessResult(granted = true)
+        assertTrue(preferences.current.value.enhancedSleepTracking)
+        assertFalse(preferences.current.value.syncToHealth)
+    }
+
+    @Test
+    fun `with access already given, a switch turns on without asking`() = runTest {
+        observe(withHealth)
+        health.writable = true
+        withHealth.onHealthSettingChanged(HealthSetting.SYNC, on = true)
+        assertNull(withHealth.uiState.value.askingHealth)
+        assertTrue(preferences.current.value.syncToHealth)
+    }
+
+    @Test
+    fun `turning a switch off never asks`() = runTest {
+        observe(withHealth)
+        preferences.current.value = SleepPreferences(syncToHealth = true)
+        withHealth.onHealthSettingChanged(HealthSetting.SYNC, on = false)
+        assertNull(withHealth.uiState.value.askingHealth)
+        assertFalse(preferences.current.value.syncToHealth)
+    }
+
+    @Test
+    fun `on a phone without Health Connect, turning a switch on says so`() = runTest {
+        observe(withHealth)
+        health.available = false
+        withHealth.onHealthSettingChanged(HealthSetting.SYNC, on = true)
+        assertEquals(SettingsAlert.HealthUnavailable, withHealth.uiState.value.alert)
+        assertFalse(preferences.current.value.syncToHealth)
     }
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A night's notes in Health Connect: the snoring events and the share of the night spent snoring. -->
+    <plurals name="health_night_notes">
+        <item quantity="one">Snoring: %1$d event, %2$d%% of the night</item>
+        <item quantity="other">Snoring: %1$d events, %2$d%% of the night</item>
+    </plurals>
+</resources>
