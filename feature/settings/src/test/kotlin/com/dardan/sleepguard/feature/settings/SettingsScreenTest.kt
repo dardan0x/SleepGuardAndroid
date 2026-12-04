@@ -32,6 +32,7 @@ class SettingsScreenTest {
         onLimitDaysChanged = { calls += "limit days $it" },
         onMaxDaysSelected = { calls += "days $it" },
         onOpenSystemSettings = { calls += "system settings" },
+        onOpenBatterySettings = { calls += "battery settings" },
         onDeleteAllRequested = { calls += "delete all?" },
         onAlertConfirmed = { calls += "confirmed" },
         onAlertDismissed = { calls += "dismissed" }
@@ -41,8 +42,11 @@ class SettingsScreenTest {
         SleepGuardTheme(SleepGuardPalette) { SettingsScreen(state, "1.2.3", actions) }
     }
 
-    private fun loaded(preferences: SleepPreferences = SleepPreferences(), microphone: Boolean? = true) =
-        SettingsUiState(SettingsUiState.Content.Loaded(preferences), microphone)
+    private fun loaded(
+        preferences: SleepPreferences = SleepPreferences(),
+        microphone: Boolean = true,
+        battery: Boolean = true
+    ) = SettingsUiState(SettingsUiState.Content.Loaded(preferences), SettingsAccess(microphone, battery))
 
     @Test
     fun `loading shows only the title`() {
@@ -103,6 +107,15 @@ class SettingsScreenTest {
         show(loaded(microphone = true))
         compose.onNodeWithText("Allowed").performClick()
         assertEquals(emptyList(), calls)
+    }
+
+    @Test
+    fun `a restricted battery opens the battery settings, an unrestricted one says so`() {
+        show(loaded(battery = false))
+        compose.onNodeWithText("Background Battery Use").assertIsDisplayed()
+        compose.onNodeWithText("Optimized").performClick()
+        compose.onNodeWithText("Unrestricted").assertDoesNotExist()
+        assertEquals(listOf("battery settings"), calls)
     }
 
     @Test

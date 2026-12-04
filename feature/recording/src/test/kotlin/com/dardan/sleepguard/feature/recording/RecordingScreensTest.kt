@@ -37,6 +37,7 @@ class RecordingScreensTest {
                     onCancel = { calls += "cancel" },
                     onStartAnyway = { calls += "anyway" },
                     onOpenSettings = { calls += "settings" },
+                    onOpenBatterySettings = { calls += "battery" },
                     onAlertDismissed = { calls += "dismiss" }
                 )
             )
@@ -50,6 +51,19 @@ class RecordingScreensTest {
         compose.onNodeWithText("1h").performScrollTo().performClick()
         compose.onNodeWithText("Start Recording").performClick()
         assertEquals(listOf("delay 60", "start"), calls)
+    }
+
+    @Test
+    fun `a restricted battery adds a tip that opens its settings`() {
+        prestart(PrestartUiState(batteryRestricted = true))
+        compose.onNodeWithText("Let it run in the background", substring = true).performScrollTo().performClick()
+        assertEquals(listOf("battery"), calls)
+    }
+
+    @Test
+    fun `an unrestricted battery has no tip`() {
+        prestart(PrestartUiState())
+        compose.onNodeWithText("Let it run in the background", substring = true).assertDoesNotExist()
     }
 
     @Test

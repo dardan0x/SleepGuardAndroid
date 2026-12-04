@@ -9,9 +9,13 @@ import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 
-private val noActions = SettingsActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+private val noActions = SettingsActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
 
-private val loaded = SettingsUiState(SettingsUiState.Content.Loaded(SleepPreferences()), microphoneAllowed = true)
+private val loaded =
+    SettingsUiState(
+        SettingsUiState.Content.Loaded(SleepPreferences()),
+        access = SettingsAccess(microphone = true, batteryUnrestricted = true)
+    )
 
 @Composable
 private fun PreviewFrame(state: SettingsUiState) {
@@ -35,7 +39,7 @@ private fun LoadedPreview() = PreviewFrame(loaded)
 private fun LimitsOffMicrophoneDeniedPreview() = PreviewFrame(
     SettingsUiState(
         SettingsUiState.Content.Loaded(SleepPreferences(limitStorage = false, limitDays = false)),
-        microphoneAllowed = false
+        access = SettingsAccess(microphone = false, batteryUnrestricted = false)
     )
 )
 

@@ -37,9 +37,17 @@ public class OnboardingViewModel(
     /** The user swiped to [page]. */
     public fun onPageShown(page: OnboardingPage): Unit = moveTo(page)
 
-    /** The screen checked [page]'s permission (when it shows, and on each return to the app). No auto-advance. */
+    /**
+     * The screen checked [page]'s permission (when it shows, and on each return to the app,
+     * where it may have changed in the system's settings). No auto-advance; a request under
+     * way is left to its answer.
+     */
     public fun onPermissionChecked(page: OnboardingPage, granted: Boolean) {
-        if (granted) setPermission(page, OnboardingPermission.GRANTED)
+        val now = state.value.permission(page)
+        when {
+            granted -> setPermission(page, OnboardingPermission.GRANTED)
+            now == OnboardingPermission.GRANTED -> setPermission(page, OnboardingPermission.NOT_ASKED)
+        }
     }
 
     /** The current page's main button: ask, or go on when already granted. */

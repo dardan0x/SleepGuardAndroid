@@ -55,6 +55,65 @@ internal fun MicrophonePage(permission: OnboardingPermission, onRequest: () -> U
     )
 }
 
+/** The notification that keeps a night recording (Android 13+). Asks, or says it's on; "maybe later" moves on. */
+@Composable
+internal fun NotificationsPage(permission: OnboardingPermission, onRequest: () -> Unit, onSkip: () -> Unit) {
+    val palette = SleepGuardTheme.palette
+    val granted = permission == OnboardingPermission.GRANTED
+    OnboardingPageFrame(
+        visual = { PageIcon(if (granted) R.drawable.ic_onboarding_granted else R.drawable.ic_onboarding_bell) },
+        text = {
+            OnboardingTitle(stringResource(R.string.onboarding_notifications_title))
+            OnboardingBody(stringResource(R.string.onboarding_notifications_body))
+        },
+        buttons = {
+            OnboardingPrimaryButton(
+                title = stringResource(
+                    if (granted) R.string.onboarding_notifications_granted else R.string.onboarding_notifications_button
+                ),
+                onClick = onRequest,
+                color = if (granted) palette.scoreGreen else palette.accent,
+                busy = permission == OnboardingPermission.REQUESTING
+            )
+            OnboardingSecondaryButton(stringResource(R.string.onboarding_later), onSkip)
+        }
+    )
+}
+
+/**
+ * Background battery use: guidance, no permission. The button opens the system's battery
+ * settings ([onOpenSettings]) until the app is unrestricted, then moves on ([onNext]).
+ */
+@Composable
+internal fun BatteryPage(appName: String, unrestricted: Boolean, onOpenSettings: () -> Unit, onNext: () -> Unit) {
+    val palette = SleepGuardTheme.palette
+    OnboardingPageFrame(
+        visual = { PageIcon(if (unrestricted) R.drawable.ic_onboarding_granted else R.drawable.ic_onboarding_battery) },
+        text = {
+            OnboardingTitle(stringResource(R.string.onboarding_battery_title))
+            OnboardingBody(stringResource(R.string.onboarding_battery_body, appName))
+        },
+        buttons = {
+            OnboardingPrimaryButton(
+                title = stringResource(
+                    if (unrestricted) R.string.onboarding_battery_granted else R.string.onboarding_battery_button
+                ),
+                onClick = if (unrestricted) onNext else onOpenSettings,
+                color = if (unrestricted) palette.scoreGreen else palette.accent
+            )
+            OnboardingSecondaryButton(stringResource(R.string.onboarding_later), onNext)
+        }
+    )
+}
+
+/** A page's icon in a tinted circle. */
+@Composable
+private fun PageIcon(icon: Int) {
+    val palette = SleepGuardTheme.palette
+    Box(Modifier.size(160.dp).background(palette.accent.copy(alpha = 0.15f), CircleShape))
+    Icon(painterResource(icon), null, Modifier.size(72.dp), tint = palette.accent)
+}
+
 /** Two rings spreading out from the icon, over and over. */
 @Composable
 private fun Ripple() {

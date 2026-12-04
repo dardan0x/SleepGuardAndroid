@@ -101,4 +101,28 @@ class OnboardingViewModelTest {
         assertEquals(OnboardingFinish.BROWSE, state.finished)
         assertFalse(preferences.current.value.hasCompletedOnboarding)
     }
+
+    @Test
+    fun `a check can take a permission back, but leaves a request to its answer`() {
+        viewModel.onPermissionChecked(OnboardingPage.MICROPHONE, granted = true)
+        viewModel.onPermissionChecked(OnboardingPage.MICROPHONE, granted = false)
+        assertEquals(OnboardingPermission.NOT_ASKED, state.permission(OnboardingPage.MICROPHONE))
+
+        viewModel.onPageShown(OnboardingPage.MICROPHONE)
+        viewModel.onRequestPermission()
+        viewModel.onPermissionChecked(OnboardingPage.MICROPHONE, granted = false)
+        assertEquals(OnboardingPermission.REQUESTING, state.permission(OnboardingPage.MICROPHONE))
+    }
+
+    @Test
+    fun `Android's pages come between the microphone and the start`() {
+        val all = OnboardingViewModel(OnboardingPages(false, hasNotifications = true, hasBattery = true), preferences)
+        all.onPageShown(OnboardingPage.MICROPHONE)
+        all.onNext()
+        assertEquals(OnboardingPage.NOTIFICATIONS, all.uiState.value.page)
+        all.onNext()
+        assertEquals(OnboardingPage.BATTERY, all.uiState.value.page)
+        all.onSkip()
+        assertEquals(OnboardingPage.START, all.uiState.value.page)
+    }
 }

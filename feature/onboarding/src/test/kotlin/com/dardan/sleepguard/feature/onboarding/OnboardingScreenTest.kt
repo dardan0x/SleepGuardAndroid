@@ -31,19 +31,20 @@ class OnboardingScreenTest {
         onBack = { calls += "back" },
         onPageShown = { calls += "shown $it" },
         onRequestPermission = { calls += "request" },
+        onOpenBatterySettings = { calls += "battery settings" },
         onFinish = { calls += "finish $it" }
     )
 
-    private fun show(page: OnboardingPage, microphone: OnboardingPermission = OnboardingPermission.NOT_ASKED) {
-        val pages = OnboardingPages(hasHealth = false)
+    private fun show(page: OnboardingPage, permission: OnboardingPermission = OnboardingPermission.NOT_ASKED) {
+        val pages = OnboardingPages(hasHealth = false, hasNotifications = true, hasBattery = true)
         val state = OnboardingUiState(
             pages.pages,
             page,
             pages.showsSkip(on = page),
             pages.showsBack(on = page),
-            mapOf(OnboardingPage.MICROPHONE to microphone)
+            mapOf(page to permission)
         )
-        compose.setContent { SleepGuardTheme(SleepGuardPalette) { OnboardingScreen(state, actions) } }
+        compose.setContent { SleepGuardTheme(SleepGuardPalette) { OnboardingScreen(state, "SleepGuard", actions) } }
         compose.waitForIdle()
         calls.clear()
     }
@@ -79,6 +80,30 @@ class OnboardingScreenTest {
     fun `a granted microphone says it's ready`() {
         show(OnboardingPage.MICROPHONE, OnboardingPermission.GRANTED)
         compose.onNodeWithText("Microphone ready").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the notifications page asks, or moves on`() {
+        show(OnboardingPage.NOTIFICATIONS)
+        compose.onNodeWithText("Allow notifications").performClick()
+        compose.onNodeWithText("Maybe later").performClick()
+        assertEquals(listOf("request", "next"), calls)
+    }
+
+    @Test
+    fun `the battery page names the app and opens the battery settings`() {
+        show(OnboardingPage.BATTERY)
+        compose.onNodeWithText("Let SleepGuard run in the background", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Open battery settings").performClick()
+        compose.onNodeWithText("Maybe later").performClick()
+        assertEquals(listOf("battery settings", "next"), calls)
+    }
+
+    @Test
+    fun `an unrestricted battery says so and moves on`() {
+        show(OnboardingPage.BATTERY, OnboardingPermission.GRANTED)
+        compose.onNodeWithText("Battery unrestricted").performClick()
+        assertEquals(listOf("next"), calls)
     }
 
     @Test

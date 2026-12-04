@@ -33,12 +33,13 @@ internal class OnboardingActions(
     val onBack: () -> Unit,
     val onPageShown: (OnboardingPage) -> Unit,
     val onRequestPermission: () -> Unit,
+    val onOpenBatterySettings: () -> Unit,
     val onFinish: (OnboardingFinish) -> Unit
 )
 
 /** The pages, swiped or moved with the buttons; Skip at the top, the dots and Back at the bottom. */
 @Composable
-internal fun OnboardingScreen(state: OnboardingUiState, actions: OnboardingActions) {
+internal fun OnboardingScreen(state: OnboardingUiState, appName: String, actions: OnboardingActions) {
     val pager = rememberPagerState(state.pages.indexOf(state.page)) { state.pages.size }
     val target = state.pages.indexOf(state.page)
     LaunchedEffect(target) {
@@ -53,7 +54,7 @@ internal fun OnboardingScreen(state: OnboardingUiState, actions: OnboardingActio
             if (state.showsSkip) QuietButton(stringResource(R.string.onboarding_skip), actions.onSkip)
         }
         HorizontalPager(pager, Modifier.weight(1f)) { index ->
-            Page(state.pages[index], state, actions)
+            Page(state.pages[index], state, appName, actions)
         }
         Column(
             Modifier.fillMaxWidth().padding(bottom = 24.dp),
@@ -69,7 +70,7 @@ internal fun OnboardingScreen(state: OnboardingUiState, actions: OnboardingActio
 }
 
 @Composable
-private fun Page(page: OnboardingPage, state: OnboardingUiState, actions: OnboardingActions) {
+private fun Page(page: OnboardingPage, state: OnboardingUiState, appName: String, actions: OnboardingActions) {
     when (page) {
         OnboardingPage.WELCOME -> WelcomePage(actions.onNext)
 
@@ -79,10 +80,20 @@ private fun Page(page: OnboardingPage, state: OnboardingUiState, actions: Onboar
 
         OnboardingPage.MICROPHONE -> MicrophonePage(state.permission(page), actions.onRequestPermission, actions.onNext)
 
+        OnboardingPage.NOTIFICATIONS ->
+            NotificationsPage(state.permission(page), actions.onRequestPermission, actions.onNext)
+
+        OnboardingPage.BATTERY -> BatteryPage(
+            appName,
+            unrestricted = state.permission(page) == OnboardingPermission.GRANTED,
+            onOpenSettings = actions.onOpenBatterySettings,
+            onNext = actions.onNext
+        )
+
         OnboardingPage.START -> StartPage(actions.onFinish)
 
-        // Pages this app doesn't show yet (Health: F13; Notifications, Battery: F12-T2).
-        OnboardingPage.HEALTH, OnboardingPage.NOTIFICATIONS, OnboardingPage.BATTERY -> Unit
+        // Not shown until Health Connect (F13).
+        OnboardingPage.HEALTH -> Unit
     }
 }
 
