@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F11 — Settings and storage limits |
-| Task | — (F11 done) |
-| Branch | `feature/f11-settings-storage` (pushed) |
-| Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f11-settings-storage` → `main`. Then plan F12 (Roadmap) |
+| Feature | F12 — Onboarding and permissions |
+| Task | F12-T1 — Onboarding flow |
+| Branch | `feature/f12/t1-onboarding` (local, off `feature/f12-onboarding`) |
+| Step | `building` |
+| Next action | Port SleepCore's `OnboardingPages` with its tests; `hasCompletedOnboarding`; `:feature:onboarding`; the app's gate (tracker criteria) |
 
 ---
 
@@ -24,21 +24,21 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 12 |
+| Features (tracked) | 13 |
 | Done | 12 |
-| In Progress | 0 |
+| In Progress | 1 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 17 |
+| Total Tasks | 19 |
 | Tasks Done | 17 |
-| Tasks In Progress | 0 |
+| Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 0 |
+| Tasks Backlog | 1 |
 | — | — |
-| **Progress** | **100%** |
+| **Progress** | **89%** |
 
-F12–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
+F13–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
 ## Features
 
@@ -56,6 +56,7 @@ F12–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F9 | Recording and detection | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f9-recording-detection.md) |
 | F10 | Clip playback | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f10-clip-playback.md) |
 | F11 | Settings and storage limits | P1 | Done | 3/3 | ██████████ 100% | [tracker](trackers/f11-settings-storage.md) |
+| F12 | Onboarding and permissions | P1 | In Progress | 0/2 | ░░░░░░░░░░ 0% | [tracker](trackers/f12-onboarding.md) |
 
 ## Activity Log
 
@@ -63,6 +64,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F12 | Started | Feature branch `feature/f12-onboarding`; two tasks (owner): T1 onboarding flow, T2 notifications and battery guidance. Pages: iOS's + Notifications + Battery; battery guidance without the special permission |
+| 2026-12-04 | F11 | Merged | Pull request #12 |
 | 2026-12-04 | F11-T3 | Completed | Turning a limit on asks first; `MainActivityTest` on in-memory ports (3 clean runs per brand); last recording delay stored and offered first; `assemble check` green; emulator checked. F11 done, waiting for the GitHub merge |
 | 2026-12-04 | F11-T3 | Started | Owner's answers to F11's open questions: ask before turning a limit on, fix the timing-dependent Activity test, remember the delay; old stash dropped |
 | 2026-12-04 | F11-T2 | Completed | Storage sweep: SleepCore's `StoragePlan`/`StorageSweep` ported; clips swept at launch, on limit and night changes, never while recording; lower limits ask first; `assemble check` green; emulator: 100 MB limit took the 7 oldest nights' clips, rows kept. F11 done, waiting for the GitHub merge |
@@ -111,6 +114,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
+| F12-T1 | F12 | 2026-12-04 | AI |
 
 ## Blocked
 
@@ -123,6 +127,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
+| F12-T2 | F12 | P1 | Notifications and battery, after F12-T1 |
 
 ## Completed (last 10)
 
