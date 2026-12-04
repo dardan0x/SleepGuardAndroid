@@ -4,13 +4,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In Progress |
+| **Status** | Done |
 | **Priority** | P1 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
 | **Started** | 2026-12-04 |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Completed** | 2026-12-04 |
+| **Feature Doc** | [f13-health-connect.md](../features/f13-health-connect.md) |
 
 ## Summary
 
@@ -21,7 +21,7 @@ Health Connect for the brands that have it, as Apple Health on iOS: each saved n
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
 | F13-T1 | Nights out to Health Connect | Feature | Done | F12-T2 | :core:domain, :adapter:health, :adapter:persistence, :feature:onboarding, :feature:settings, :app | 2026-12-04 | 2026-12-04 |
-| F13-T2 | Sleep stages in, and the stages card | Feature | In Progress | F13-T1 | :core:domain, :adapter:health, :feature:nightdetail, :app | 2026-12-04 | — |
+| F13-T2 | Sleep stages in, and the stages card | Feature | Done | F13-T1 | :core:domain, :adapter:health, :feature:nightdetail, :app | 2026-12-04 | 2026-12-04 |
 
 ## Task Details
 
@@ -60,15 +60,23 @@ Health Connect for the brands that have it, as Apple Health on iOS: each saved n
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/presentation-layer.md`, `domain-layer.md` |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-04 |
-| Completed | — |
+| Completed | 2026-12-04 |
 
 **Acceptance Criteria:**
-- [ ] Reading stages: a night without stages asks Health Connect each time it opens (a wearable's data can arrive hours later), when "Enhanced sleep tracking" is on; only other apps' staged sessions inside the night, mapped to SleepCore's stages (tested); the night is saved with them and rescored
-- [ ] Night detail: the sleep-stages card (iOS's `SleepStagesCard` and score impact), shown when the night has stages
-- [ ] Every brand variant assembles; `./gradlew check` green
-- [ ] Emulator: stages written by a test app into Health Connect show on the night and change its score
+- [x] Reading stages: a night without stages asks Health Connect each time it opens (a wearable's data can arrive hours later), when "Enhanced sleep tracking" is on; only other apps' staged sessions inside the night, mapped to SleepCore's stages (tested); the night is saved with them and rescored
+- [x] Night detail: the sleep-stages card (iOS's `SleepStagesCard` and score impact), shown when the night has stages
+- [x] Every brand variant assembles; `./gradlew check` green
+- [x] Emulator: stages written by a test app into Health Connect show on the night and change its score
+
+**Prompt Used:**
+"go on" after F13-T1's handover: build T2 from the tracker. Approved with "go on"; the handover's open points (Statistics card, stage differences from iOS, stages not asked again, legend wrapping) were left as noted.
 
 **Notes:**
+- Verified on the emulator (API 36), sleepguard: a test app (scratchpad only, not in the repository) wrote watch-like staged sessions, 22:30 to 07:30, for ten nights. Opening Dec 2 showed the stages card (hypnogram, legend, info sheet with statuses and recommendations); its stages carry no penalty, so the score stayed 72. Restless stages for Dec 1 took it from 64 to 49 (15-point cap), on the card and in the history list after going back.
+- Found on the emulator: Health Connect matches a session by where it starts, so a watch session that starts before the recording wasn't returned. The query starts a day early; the stages are cut to the night (tested).
+- Deviations from iOS: awake in bed counts as awake (Health Connect splits it, HealthKit doesn't); stages are cut to the night (iOS keeps a stage that starts before it at a negative offset). The light-sleep recommendation reads 45–55% while the status uses 40–60%, as on iOS.
+- Not done: the Statistics tab's stages card (iOS shows the last night's there too); a night is asked once it has stages, as on iOS, so stages that change later aren't picked up.
+- Not verified: Android 11-13; a real wearable.
 - iOS sources: SleepGuard `Recordings/Helpers/SessionDetailModel.swift` (`enrichIfNeeded`); SleepGuardShared `SleepGuardContentKit/Stages/`, `SleepCore/Night/SleepStageBreakdown.swift`.

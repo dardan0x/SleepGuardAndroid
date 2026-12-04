@@ -7,6 +7,7 @@ import com.dardan.sleepguard.core.domain.onboarding.OnboardingPage
 import com.dardan.sleepguard.core.domain.onboarding.OnboardingPages
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
 import com.dardan.sleepguard.core.domain.storage.StorageSweeper
+import com.dardan.sleepguard.core.domain.usecase.AddHealthStagesUseCase
 import com.dardan.sleepguard.core.domain.usecase.CommitNightUseCase
 import com.dardan.sleepguard.core.domain.usecase.DeleteNightsUseCase
 import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
@@ -85,11 +86,15 @@ class AppGraph(
         StorageSweeper(sweep, infrastructure.preferences, infrastructure.nights, nightRecorder.state)
     }
     private val loadNightDetail by lazy { LoadNightDetailUseCase(infrastructure.nights) }
+    private val addHealthStages by lazy {
+        AddHealthStagesUseCase(infrastructure.nights, infrastructure.preferences, infrastructure.health)
+    }
 
     // Screen scope: one ViewModel per back-stack entry, kept for the entry's life.
     fun historyViewModel(): HistoryViewModel = HistoryViewModel(infrastructure.nights, deleteNights)
 
-    fun nightDetailViewModel(id: NightId): NightDetailViewModel = NightDetailViewModel(id, loadNightDetail)
+    fun nightDetailViewModel(id: NightId): NightDetailViewModel =
+        NightDetailViewModel(id, loadNightDetail, addHealthStages)
 
     /** A new player for each sheet; the ViewModel frees it. */
     fun playerViewModel(night: NightId, event: NightEventId): PlayerViewModel =

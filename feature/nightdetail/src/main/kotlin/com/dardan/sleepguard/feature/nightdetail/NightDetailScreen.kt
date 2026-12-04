@@ -11,7 +11,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -76,11 +80,15 @@ private fun LoadedNight(
     onPlayEvent: (NightEventId) -> Unit,
     zone: ZoneId
 ) {
+    var isStagesSheetShown by rememberSaveable { mutableStateOf(false) }
     LazyColumn(
         contentPadding = PaddingValues(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.s)
     ) {
         item { NightDetailHeader(state) }
+        state.stages?.let { card ->
+            item { SleepStagesSection(card, zone, onInfo = { isStagesSheetShown = true }) }
+        }
         if (state.filters.isNotEmpty()) {
             item { EventFilterChips(state.filters, state.filter, onFilterSelected) }
         }
@@ -94,5 +102,9 @@ private fun LoadedNight(
             )
         }
         items(state.rows, key = { it.id.value }) { row -> EventRow(row, zone) { onPlayEvent(row.id) } }
+    }
+    val stages = state.stages
+    if (isStagesSheetShown && stages != null) {
+        SleepStagesSheet(stages, onClose = { isStagesSheetShown = false })
     }
 }
