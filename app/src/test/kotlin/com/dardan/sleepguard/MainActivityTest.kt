@@ -167,4 +167,20 @@ class MainActivityTest {
             title("Last 7 Nights").assertIsDisplayed()
         }
     }
+
+    @Test
+    fun `Back in onboarding goes a page back, then leaves`() {
+        val preferences = ApplicationProvider.getApplicationContext<TestApplication>().graph.infrastructure.preferences
+        (preferences as FakePreferencesStore).current.value = SleepPreferences(hasCompletedOnboarding = false)
+        ActivityScenario.launch<MainActivity>(MainActivity::class.java).use { scenario ->
+            compose.onNodeWithText("Let's do this").performScrollTo().performClick()
+            compose.onNodeWithText("Cool, what else?").assertExists()
+
+            scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            compose.onNodeWithText("Let's do this").assertExists()
+
+            scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            scenario.onActivity { assertTrue(it.isFinishing) }
+        }
+    }
 }

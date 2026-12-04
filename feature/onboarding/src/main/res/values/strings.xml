@@ -29,6 +29,18 @@
     <string name="onboarding_microphone_granted">Microphone ready</string>
     <string name="onboarding_microphone_skip">I snore in private</string>
 
+    <!-- Android's pages (no iOS text). -->
+    <string name="onboarding_later">Maybe later</string>
+    <string name="onboarding_notifications_title">Can we leave\na note? 🔔</string>
+    <string name="onboarding_notifications_body">A quiet notification keeps the recording\ngoing all night — and lets you stop it.</string>
+    <string name="onboarding_notifications_button">Allow notifications</string>
+    <string name="onboarding_notifications_granted">Notifications on</string>
+    <!-- %1$s: the app's name. -->
+    <string name="onboarding_battery_title">Don\'t let your\nphone nap 🔋</string>
+    <string name="onboarding_battery_body">Some phones stop apps at night to save battery. Let %1$s run in the background so your night isn\'t cut short.</string>
+    <string name="onboarding_battery_button">Open battery settings</string>
+    <string name="onboarding_battery_granted">Battery unrestricted</string>
+
     <string name="onboarding_start_title">Ready for your\nfirst night?</string>
     <string name="onboarding_start_body">Place your phone on the nightstand and\nlet us do the rest.</string>
     <string name="onboarding_start_badge">Don\'t worry — we\'ll judge your snoring silently.</string>

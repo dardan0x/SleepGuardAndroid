@@ -4,13 +4,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In Progress |
+| **Status** | Done |
 | **Priority** | P1 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
 | **Started** | 2026-12-04 |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Completed** | 2026-12-04 |
+| **Feature Doc** | [f12-onboarding.md](../features/f12-onboarding.md) |
 
 ## Summary
 
@@ -21,7 +21,7 @@ A first-launch onboarding, as on iOS: Welcome, Features, Privacy, Microphone and
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
 | F12-T1 | Onboarding flow | Feature | Done | F11-T3 | :core:domain, :adapter:persistence, :feature:onboarding, :app | 2026-12-04 | 2026-12-04 |
-| F12-T2 | Notifications and battery guidance | Feature | In Progress | F12-T1 | :core:domain, :feature:onboarding, :feature:settings, :feature:recording, :app | 2026-12-04 | — |
+| F12-T2 | Notifications and battery guidance | Feature | Done | F12-T1 | :core:domain, :feature:onboarding, :feature:settings, :feature:recording, :app | 2026-12-04 | 2026-12-04 |
 
 ## Task Details
 
@@ -59,16 +59,25 @@ A first-launch onboarding, as on iOS: Welcome, Features, Privacy, Microphone and
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/android-platform-integration.md`, `security-and-privacy.md` |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-04 |
-| Completed | — |
+| Completed | 2026-12-04 |
 
 **Acceptance Criteria:**
-- [ ] Onboarding: a Notifications page (Android 13+ only) and a Battery page, with the reason, each skippable
-- [ ] Battery guidance with no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`: the system's battery-optimisation settings opened from the Battery page, a Settings row (showing whether the app is restricted) and a prestart tip
-- [ ] The prestart's Android-version branch (which permissions to ask) moves out of `:feature:recording` into `:app` (`AGENTS.md`: SDK branches live in `:app` or adapters)
-- [ ] Every brand variant assembles; `./gradlew check` green
-- [ ] Emulator: the pages on Android 13+; the settings screen opens; the Settings row follows the system's state
+- [x] Onboarding: a Notifications page (Android 13+ only) and a Battery page, with the reason, each skippable
+- [x] Battery guidance with no `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`: the system's battery-optimisation settings opened from the Battery page, a Settings row (showing whether the app is restricted) and a prestart tip
+- [x] The prestart's Android-version branch (which permissions to ask) moves out of `:feature:recording` into `:app` (`AGENTS.md`: SDK branches live in `:app` or adapters)
+- [x] Every brand variant assembles; `./gradlew check` green
+- [x] Emulator: the pages on Android 13+; the settings screen opens; the Settings row follows the system's state
+
+**Prompt Used:**
+"go on" after F12-T1 (owner's F12 plan: battery guidance without the special permission). Approved with "go on".
 
 **Notes:**
+- `:app`'s `NightPermissions` holds the one Android-version check: the prestart's permissions and onboarding's permission pages are values passed in. No `Build.VERSION` remains in features.
+- Battery use is checked with `PowerManager.isIgnoringBatteryOptimizations` on each resume (onboarding, Settings, prestart); the system's list opens through `ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS`, falling back to the app's settings where a maker dropped it.
+- Settings: `onMicrophoneChecked` became `onAccessChecked(SettingsAccess)` (microphone and battery together; detekt's function count).
+- Found on the emulator and fixed: the system's Back during onboarding left the app and lost the place; it now goes a page back (leaves only from the first page).
+- Verified on the emulator (API 36, sleepguard): Notifications page asked and moved on; Battery page opened the system's App battery usage list; with the app unrestricted (set through `dumpsys deviceidle`) the page showed "Battery unrestricted" and Settings "Unrestricted"; restricted again, Settings showed "Optimized" after a resume and the prestart showed the tip. Lite not re-run for this task (same code, unit-tested for both brands).
+- The texts of the two Android pages are new (iOS has no such pages).
 - Google Play restricts `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` to apps whose core function needs it; the owner chose guidance instead.

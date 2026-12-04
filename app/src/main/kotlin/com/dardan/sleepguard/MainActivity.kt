@@ -1,5 +1,6 @@
 package com.dardan.sleepguard
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -23,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -37,6 +40,7 @@ import com.dardan.sleepguard.navigation.AppRoute
 import com.dardan.sleepguard.navigation.AppTabBar
 import com.dardan.sleepguard.navigation.RecordingFlow
 import com.dardan.sleepguard.navigation.Tab
+import com.dardan.sleepguard.platform.NightPermissions
 import com.dardan.sleepguard.recording.RecordingService
 import kotlinx.coroutines.flow.first
 
@@ -86,14 +90,9 @@ class MainActivity : ComponentActivity() {
                 if (!idle) {
                     RecordingFlow(night, graph)
                 } else if (onboarded != true) {
-                    // Nothing while the flag is read: neither onboarding nor the tabs flash by.
-                    Box(Modifier.fillMaxSize().background(SleepGuardTheme.palette.bgPrimary).safeDrawingPadding()) {
-                        if (onboarded == false) {
-                            OnboardingRoute(viewModel { graph.onboardingViewModel() }) { how ->
-                                if (how == OnboardingFinish.START_RECORDING) navigator.open(AppRoute.StartRecording)
-                                onboarded = true
-                            }
-                        }
+                    Onboarding(graph, shows = onboarded == false) { how ->
+                        if (how == OnboardingFinish.START_RECORDING) navigator.open(AppRoute.StartRecording)
+                        onboarded = true
                     }
                 } else {
                     Scaffold(
@@ -106,6 +105,7 @@ class MainActivity : ComponentActivity() {
                             graph = graph,
                             onStartNight = { startNight(graph, it) },
                             onOpenSettings = ::openAppSettings,
+                            onOpenBatterySettings = ::openBatterySettings,
                             modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
                         )
                     }
@@ -128,6 +128,31 @@ class MainActivity : ComponentActivity() {
 
     private fun openAppSettings() {
         startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
+    }
+
+    /** Onboarding when it [shows]; otherwise (the flag still being read) the bare background, so nothing flashes by. */
+    @Composable
+    private fun Onboarding(graph: AppGraph, shows: Boolean, onFinished: (OnboardingFinish) -> Unit) {
+        Box(Modifier.fillMaxSize().background(SleepGuardTheme.palette.bgPrimary).safeDrawingPadding()) {
+            if (shows) {
+                OnboardingRoute(
+                    viewModel { graph.onboardingViewModel() },
+                    appName = stringResource(R.string.app_name),
+                    permissions = NightPermissions.onboarding,
+                    onOpenBatterySettings = ::openBatterySettings,
+                    onFinished = onFinished
+                )
+            }
+        }
+    }
+
+    /** The system's list of apps it may stop in the background; the app's own settings where a maker dropped it. */
+    private fun openBatterySettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        } catch (_: ActivityNotFoundException) {
+            openAppSettings()
+        }
     }
 
     private fun linkIn(intent: Intent): AppRoute? =

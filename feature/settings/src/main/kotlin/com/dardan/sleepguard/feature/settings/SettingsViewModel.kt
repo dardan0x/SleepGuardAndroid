@@ -29,12 +29,12 @@ public class SettingsViewModel(
     // Records and clips: two ports, so a use case.
     private val deleteNights: DeleteNightsUseCase
 ) : ViewModel() {
-    private val microphone = MutableStateFlow<Boolean?>(null)
+    private val access = MutableStateFlow<SettingsAccess?>(null)
     private val alert = MutableStateFlow<SettingsAlert?>(null)
 
     public val uiState: StateFlow<SettingsUiState> =
-        combine(preferences.observe(), microphone, alert) { stored, microphone, alert ->
-            SettingsUiState(SettingsUiState.Content.Loaded(stored), microphone, alert)
+        combine(preferences.observe(), access, alert) { stored, access, alert ->
+            SettingsUiState(SettingsUiState.Content.Loaded(stored), access, alert)
         }.stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(KEEP_ALIVE_MS),
@@ -81,9 +81,9 @@ public class SettingsViewModel(
         }
     }
 
-    /** The screen checked the microphone permission (it can change in the system's settings). */
-    public fun onMicrophoneChecked(allowed: Boolean) {
-        microphone.value = allowed
+    /** The screen checked what the system allows (it can change in the system's settings). */
+    public fun onAccessChecked(access: SettingsAccess) {
+        this.access.value = access
     }
 
     public fun onDeleteAllRequested() {

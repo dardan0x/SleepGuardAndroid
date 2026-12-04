@@ -10,26 +10,26 @@ import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.onboarding.OnboardingPage
 import com.dardan.sleepguard.core.domain.onboarding.OnboardingPages
 
-private val noActions = OnboardingActions({}, {}, {}, {}, {}, {})
+private val noActions = OnboardingActions({}, {}, {}, {}, {}, {}, {})
 
 private fun stateOn(
     page: OnboardingPage,
-    microphone: OnboardingPermission = OnboardingPermission.NOT_ASKED
+    permission: OnboardingPermission = OnboardingPermission.NOT_ASKED
 ): OnboardingUiState {
-    val pages = OnboardingPages(hasHealth = false)
+    val pages = OnboardingPages(hasHealth = false, hasNotifications = true, hasBattery = true)
     return OnboardingUiState(
         pages.pages,
         page,
         pages.showsSkip(on = page),
         pages.showsBack(on = page),
-        mapOf(OnboardingPage.MICROPHONE to microphone)
+        mapOf(page to permission)
     )
 }
 
 @Composable
 private fun PreviewFrame(state: OnboardingUiState) {
     SleepGuardTheme(SleepGuardPalette) {
-        Box(Modifier.background(SleepGuardTheme.palette.bgPrimary)) { OnboardingScreen(state, noActions) }
+        Box(Modifier.background(SleepGuardTheme.palette.bgPrimary)) { OnboardingScreen(state, "SleepGuard", noActions) }
     }
 }
 
@@ -56,3 +56,11 @@ private fun MicrophoneGrantedPreview() = PreviewFrame(stateOn(OnboardingPage.MIC
 @Preview(heightDp = 800)
 @Composable
 private fun StartPreview() = PreviewFrame(stateOn(OnboardingPage.START))
+
+@Preview(heightDp = 800)
+@Composable
+private fun NotificationsPreview() = PreviewFrame(stateOn(OnboardingPage.NOTIFICATIONS))
+
+@Preview(heightDp = 800)
+@Composable
+private fun BatteryPreview() = PreviewFrame(stateOn(OnboardingPage.BATTERY))

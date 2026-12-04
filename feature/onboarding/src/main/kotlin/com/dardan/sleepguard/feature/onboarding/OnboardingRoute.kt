@@ -1,7 +1,8 @@
 package com.dardan.sleepguard.feature.onboarding
 
-import android.Manifest
 import android.content.pm.PackageManager
+import android.os.PowerManager
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -13,39 +14,59 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dardan.sleepguard.core.domain.onboarding.OnboardingPage
 
 /**
- * The onboarding, connected to its ViewModel and the system's permission prompt. The microphone
- * is checked each time the screen resumes (the user may have allowed it in the system's
- * settings). [onFinished] goes out to the app, which leaves onboarding.
+ * The onboarding, connected to its ViewModel and the system. [permissions] are the system
+ * permissions the app's permission pages ask for (the app knows which this Android version
+ * has). Each, and background battery use, is checked every time the screen resumes (the user
+ * may have changed them in the system's settings). [onOpenBatterySettings] and [onFinished]
+ * go out to the app; [onFinished] leaves onboarding.
  */
 @Composable
-public fun OnboardingRoute(viewModel: OnboardingViewModel, onFinished: (OnboardingFinish) -> Unit) {
+public fun OnboardingRoute(
+    viewModel: OnboardingViewModel,
+    appName: String,
+    permissions: Map<OnboardingPage, String>,
+    onOpenBatterySettings: () -> Unit,
+    onFinished: (OnboardingFinish) -> Unit
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     LifecycleResumeEffect(context) {
+        permissions.forEach { (page, permission) ->
+            viewModel.onPermissionChecked(
+                page,
+                context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+            )
+        }
+        val power = context.getSystemService(PowerManager::class.java)
         viewModel.onPermissionChecked(
-            OnboardingPage.MICROPHONE,
-            context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+            OnboardingPage.BATTERY,
+            power.isIgnoringBatteryOptimizations(context.packageName)
         )
         onPauseOrDispose {}
     }
-    val microphone = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+    val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         viewModel.onPermissionResult(it)
     }
-    val asking = state.permission(OnboardingPage.MICROPHONE) == OnboardingPermission.REQUESTING
+    // The permission the current page is asking for, while it asks.
+    val asking = state.page.takeIf { state.permission(it) == OnboardingPermission.REQUESTING }?.let(permissions::get)
     LaunchedEffect(asking) {
-        if (asking) microphone.launch(Manifest.permission.RECORD_AUDIO)
+        asking?.let(request::launch)
     }
+    // The system's Back goes a page back; from the first page it leaves the app.
+    BackHandler(enabled = state.page != state.pages.first(), onBack = viewModel::onBack)
     LaunchedEffect(state.finished) {
         state.finished?.let(onFinished)
     }
     OnboardingScreen(
         state = state,
+        appName = appName,
         actions = OnboardingActions(
             onNext = viewModel::onNext,
             onSkip = viewModel::onSkip,
             onBack = viewModel::onBack,
             onPageShown = viewModel::onPageShown,
             onRequestPermission = viewModel::onRequestPermission,
+            onOpenBatterySettings = onOpenBatterySettings,
             onFinish = viewModel::onFinish
         )
     )

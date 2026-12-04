@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F12 — Onboarding and permissions |
-| Task | F12-T2 — Notifications and battery guidance |
-| Branch | `feature/f12/t2-notifications-battery` (local, off `feature/f12-onboarding`) |
-| Step | `building` |
-| Next action | Notifications page (Android 13+) and Battery page in onboarding; battery-optimisation settings from the page, a Settings row and a prestart tip; move the prestart's SDK branch into `:app` (tracker criteria) |
+| Task | — (F12 done) |
+| Branch | `feature/f12-onboarding` (pushed) |
+| Step | `awaiting-github-merge` |
+| Next action | Owner merges F12's pull request into `main` on GitHub; then plan F13 (Roadmap) |
 
 ---
 
@@ -25,18 +25,18 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 13 |
-| Done | 12 |
-| In Progress | 1 |
+| Done | 13 |
+| In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 19 |
-| Tasks Done | 18 |
-| Tasks In Progress | 1 |
+| Tasks Done | 19 |
+| Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **95%** |
+| **Progress** | **100%** |
 
 F13–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -56,7 +56,7 @@ F13–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F9 | Recording and detection | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f9-recording-detection.md) |
 | F10 | Clip playback | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f10-clip-playback.md) |
 | F11 | Settings and storage limits | P1 | Done | 3/3 | ██████████ 100% | [tracker](trackers/f11-settings-storage.md) |
-| F12 | Onboarding and permissions | P1 | In Progress | 1/2 | █████░░░░░ 50% | [tracker](trackers/f12-onboarding.md) |
+| F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
 
 ## Activity Log
 
@@ -64,6 +64,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F12-T2 | Completed | Notifications (Android 13+) and Battery pages; battery guidance in Settings and the prestart (no special permission); the Android-version branch in `:app` (`NightPermissions`); system Back goes a page back in onboarding; `assemble check` green; emulator (sleepguard). F12 done, waiting for the GitHub merge |
 | 2026-12-04 | F12-T2 | Started | Branch `feature/f12/t2-notifications-battery` |
 | 2026-12-04 | F12-T1 | Completed | SleepCore's `OnboardingPages` ported; `hasCompletedOnboarding` (iOS key); `:feature:onboarding` with iOS's pages and text; the app shows it until finished (Start Recording → prestart, Just browsing → dashboard, links wait); Start/Stop buttons moved to the design system; `assemble check` green; emulator on both brands |
 | 2026-12-04 | F12 | Started | Feature branch `feature/f12-onboarding`; two tasks (owner): T1 onboarding flow, T2 notifications and battery guidance. Pages: iOS's + Notifications + Battery; battery guidance without the special permission |
@@ -116,7 +117,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F12-T2 | F12 | 2026-12-04 | AI |
+| — | — | — | — |
 
 ## Blocked
 
@@ -129,12 +130,13 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | — | — | F12-T2 is the last task of F12; F13 is planned next |
+| — | — | — | F12 waits for the GitHub merge; F13 is planned next (Roadmap) |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F12-T2 | Notifications and battery guidance | 2026-12-04 | 1 sitting |
 | F12-T1 | Onboarding flow | 2026-12-04 | 1 sitting |
 | F11-T3 | Follow-ups | 2026-12-04 | 1 sitting |
 | F11-T2 | Storage sweep | 2026-12-04 | 1 sitting |

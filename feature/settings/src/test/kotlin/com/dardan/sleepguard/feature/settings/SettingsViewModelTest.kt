@@ -89,11 +89,11 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `the microphone's permission is shown once checked`() = runTest {
+    fun `what the system allows is shown once checked`() = runTest {
         observe()
-        assertNull(viewModel.uiState.value.microphoneAllowed)
-        viewModel.onMicrophoneChecked(false)
-        assertEquals(false, viewModel.uiState.value.microphoneAllowed)
+        assertNull(viewModel.uiState.value.access)
+        viewModel.onAccessChecked(SettingsAccess(microphone = false, batteryUnrestricted = true))
+        assertEquals(SettingsAccess(microphone = false, batteryUnrestricted = true), viewModel.uiState.value.access)
     }
 
     @Test

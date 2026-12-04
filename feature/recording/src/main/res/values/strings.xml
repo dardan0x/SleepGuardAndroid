@@ -5,6 +5,7 @@
     <string name="recording_prestart_body">We\'ll listen for snoring through the night. Audio stays on your device.</string>
     <string name="recording_prestart_tip_phone">Keep your phone on the nightstand or locked.</string>
     <string name="recording_prestart_tip_plugged_in">Keep it plugged in.</string>
+    <string name="recording_prestart_tip_battery">Let it run in the background, so the night isn\'t cut short.</string>
     <string name="recording_prestart_delay_label">Start recording after</string>
     <string name="recording_prestart_delay_off">Off</string>
     <string name="recording_prestart_delay_minutes">%1$dm</string>
