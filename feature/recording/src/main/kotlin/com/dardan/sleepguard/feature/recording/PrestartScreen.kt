@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import com.dardan.sleepguard.core.designsystem.Radii
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
+import com.dardan.sleepguard.core.designsystem.StartRecordingButton
 import com.dardan.sleepguard.core.domain.recording.RecordingDelay
 
 /** What the prestart asks for. The app maps [onCancel] and [onOpenSettings]; the rest go to the ViewModel. */
@@ -61,7 +62,7 @@ internal fun PrestartScreen(state: PrestartUiState, appName: String, actions: Pr
             Modifier.padding(horizontal = Spacing.xl).navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            StartRecordingButton(onClick = actions.onStart)
+            StartRecordingButton(stringResource(R.string.recording_action_start), onClick = actions.onStart)
             TextButton(onClick = actions.onCancel) {
                 Text(
                     stringResource(R.string.recording_action_cancel),

@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
+import com.dardan.sleepguard.core.designsystem.StopRecordingButton
 import java.time.ZoneId
 
 /** The bedside clock, connected to its ViewModel. The screen stays on while it shows, as on iOS. */
@@ -77,7 +78,7 @@ internal fun BedsideClockScreen(
         SnoreStatus(state.snoreState)
         Spacer(Modifier.weight(1f))
         Column(Modifier.padding(start = Spacing.xl, end = Spacing.xl, bottom = 32.dp)) {
-            StopRecordingButton(enabled = state.canStop, onClick = actions.onStop)
+            StopRecordingButton(stringResource(R.string.recording_action_stop), state.canStop, actions.onStop)
         }
     }
     state.alert?.let { BedsideAlertDialog(it, actions, minimumMinutes) }
