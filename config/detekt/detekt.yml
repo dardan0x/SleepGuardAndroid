@@ -11,6 +11,18 @@ complexity:
     allowedConstructorParameters: 7
   TooManyFunctions:
     ignoreAnnotatedFunctions: ['Preview']
+    # The composition root is a list of ViewModel factories, one per screen (ADR 0014).
+    # detekt's own excludes (test sources), plus the composition root.
+    excludes:
+      - '**/test/**'
+      - '**/androidTest/**'
+      - '**/commonTest/**'
+      - '**/jvmTest/**'
+      - '**/androidUnitTest/**'
+      - '**/androidInstrumentedTest/**'
+      - '**/jsTest/**'
+      - '**/iosTest/**'
+      - '**/app/src/main/kotlin/com/dardan/sleepguard/AppGraph.kt'
 
 naming:
   FunctionNaming:

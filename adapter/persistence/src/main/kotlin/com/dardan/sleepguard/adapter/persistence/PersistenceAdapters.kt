@@ -1,17 +1,23 @@
 package com.dardan.sleepguard.adapter.persistence
 
 import android.content.Context
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.dardan.sleepguard.adapter.persistence.datastore.DataStorePreferencesStore
 import com.dardan.sleepguard.adapter.persistence.files.FileCheckpointStore
 import com.dardan.sleepguard.adapter.persistence.files.FileClipStore
 import com.dardan.sleepguard.adapter.persistence.room.NightDatabase
 import com.dardan.sleepguard.adapter.persistence.room.RoomNightRepository
 import com.dardan.sleepguard.core.domain.port.ClipFileStore
 import com.dardan.sleepguard.core.domain.port.NightRepository
+import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
 import java.io.File
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 
 /**
  * This module's whole public surface: the ports it implements, built once per
@@ -39,9 +45,24 @@ public class PersistenceAdapters(context: Context, ioDispatcher: CoroutineDispat
         FileCheckpointStore(File(appContext.noBackupFilesDir, CHECKPOINT_FILE), ioDispatcher)
     }
 
+    /**
+     * The user's settings. DataStore's file work runs in a scope of its own on [ioDispatcher],
+     * which lives as long as this instance: the process (one DataStore per file is allowed).
+     */
+    public val preferences: PreferencesStore by lazy {
+        DataStorePreferencesStore(
+            PreferenceDataStoreFactory.create(scope = CoroutineScope(SupervisorJob() + ioDispatcher)) {
+                appContext.preferencesDataStoreFile(PREFERENCES_FILE)
+            }
+        )
+    }
+
     internal companion object {
         const val DATABASE_NAME = "sleepguard.db"
         const val CHECKPOINT_FILE = "recording-checkpoint.json"
+
+        /** Backed up, like the database: settings come back with the history on a new phone. */
+        const val PREFERENCES_FILE = "settings"
 
         /**
          * App-private, and excluded from cloud backup and device transfer by this

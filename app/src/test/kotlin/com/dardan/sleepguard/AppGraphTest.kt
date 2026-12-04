@@ -7,6 +7,7 @@ import com.dardan.sleepguard.core.testing.FakeClipFileStore
 import com.dardan.sleepguard.core.testing.FakeClipPlayer
 import com.dardan.sleepguard.core.testing.FakeClipWaveformSource
 import com.dardan.sleepguard.core.testing.FakeNightRepository
+import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 import com.dardan.sleepguard.core.testing.MainDispatcherRule
 import com.dardan.sleepguard.core.testing.Sample
@@ -28,6 +29,7 @@ class AppGraphTest {
                 FakeNightRepository(),
                 FakeClipFileStore(),
                 FakeRecordingCheckpointStore(),
+                FakePreferencesStore(),
                 newCapture = ::FakeAudioCapture,
                 isCharging = { true },
                 newClipPlayer = ::FakeClipPlayer,
@@ -45,6 +47,7 @@ class AppGraphTest {
         assertNotNull(graph.trendsViewModel())
         assertNotNull(graph.calendarViewModel())
         assertNotNull(graph.lastSevenNightsViewModel())
+        assertNotNull(graph.settingsViewModel())
         assertNotNull(graph.prestartViewModel())
         assertNotNull(graph.countdownViewModel())
         assertNotNull(graph.bedsideClockViewModel())

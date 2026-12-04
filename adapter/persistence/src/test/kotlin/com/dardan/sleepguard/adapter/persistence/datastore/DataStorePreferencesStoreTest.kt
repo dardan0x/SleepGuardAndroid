@@ -1,0 +1,58 @@
+package com.dardan.sleepguard.adapter.persistence.datastore
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
+import com.dardan.sleepguard.core.domain.port.PreferencesStore
+import com.dardan.sleepguard.core.domain.settings.SleepPreferences
+import com.dardan.sleepguard.core.testing.PreferencesStoreContract
+import java.io.File
+import kotlin.test.assertEquals
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+/** The DataStore store keeps the contract's promises, and reads what iOS would read as defaults the same way. */
+@OptIn(ExperimentalCoroutinesApi::class) // UnconfinedTestDispatcher: a store is made outside runTest
+class DataStorePreferencesStoreTest : PreferencesStoreContract() {
+    @get:Rule
+    val temporary = TemporaryFolder()
+
+    private val scope = CoroutineScope(UnconfinedTestDispatcher() + Job())
+    private val dataStore: DataStore<Preferences> by lazy {
+        PreferenceDataStoreFactory.create(scope = scope) { File(temporary.root, "settings.preferences_pb") }
+    }
+
+    override fun createStore(): PreferencesStore = DataStorePreferencesStore(dataStore)
+
+    @After
+    fun closeStore() = scope.cancel()
+
+    @Test
+    fun `invalid stored values read as the defaults`() = runTest {
+        dataStore.edit {
+            it[PreferencesCodec.SENSITIVITY] = "loudest"
+            it[PreferencesCodec.STORAGE_LIMIT_MB] = 0
+            it[PreferencesCodec.MAX_DAYS] = -1
+        }
+        assertEquals(SleepPreferences(), createStore().observe().first())
+    }
+
+    @Test
+    fun `values are stored as iOS stores them`() = runTest {
+        createStore().update { it.copy(sensitivity = DetectionSensitivity.HIGH, storageLimitMegabytes = 250) }
+        val stored = dataStore.data.first()
+        assertEquals("high", stored[PreferencesCodec.SENSITIVITY])
+        assertEquals(250, stored[PreferencesCodec.STORAGE_LIMIT_MB])
+    }
+}

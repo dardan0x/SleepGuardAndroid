@@ -20,8 +20,8 @@ A Settings tab, as on iOS, for the settings that already have a feature: detecti
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F11-T1 | Preferences and the Settings tab | Feature | In Progress | F10-T1 | :core:domain, :core:testing, :adapter:persistence, :feature:settings, :app | 2026-12-04 | — |
-| F11-T2 | Storage sweep | Feature | Backlog | F11-T1 | :core:domain, :core:testing, :adapter:persistence, :feature:settings, :app | — | — |
+| F11-T1 | Preferences and the Settings tab | Feature | Done | F10-T1 | :core:domain, :core:testing, :adapter:persistence, :feature:settings, :app | 2026-12-04 | 2026-12-04 |
+| F11-T2 | Storage sweep | Feature | In Progress | F11-T1 | :core:domain, :core:testing, :adapter:persistence, :feature:settings, :app | 2026-12-04 | — |
 
 ## Task Details
 
@@ -30,24 +30,29 @@ A Settings tab, as on iOS, for the settings that already have a feature: detecti
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/domain-layer.md` (ports), `data-layer.md` (DataStore), `presentation-layer.md`, `navigation.md` (tabs) |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-04 |
-| Completed | — |
+| Completed | 2026-12-04 |
 
 **Acceptance Criteria:**
-- [ ] `:core:domain`: SleepCore's `SleepPreferences`, limited to the fields that have a feature (sensitivity, sleep talking, the storage limits and their switches), and `StorageLimits` (options and defaults), ported with their tests. A `PreferencesStore` port (a cold `Flow` of the whole value; `update`). A fake and a contract in `:core:testing`
-- [ ] `:adapter:persistence`: a Preferences DataStore implementation, `internal`, with the factory exposing it; the contract passes; unknown or invalid stored values fall back to the defaults (as `PreferencesDefaults` does)
-- [ ] A `DeleteAllDataUseCase`: every night and every clip removed; the KDoc says what happens if it fails halfway
-- [ ] `:feature:settings`: `SettingsViewModel` (state from the store, intents for each setting, the delete confirmation as state) tested with fakes; `SettingsScreen` with sections for recording, storage, permissions, data and about, with Compose tests
-- [ ] `:app`: a Settings tab for both brands; the recording session takes the stored sensitivity and sleep-talk setting; `AppGraph` built for both brands with the new factory
-- [ ] Every brand variant assembles; `./gradlew check` green
-- [ ] Emulator, both brands: settings changed, kept after the app is killed, a night recorded with the new sensitivity; delete all data empties History
+- [x] `:core:domain`: SleepCore's `SleepPreferences`, limited to the fields that have a feature (sensitivity, sleep talking, the storage limits and their switches), and `StorageLimits` (options and defaults), ported with their tests. A `PreferencesStore` port (a cold `Flow` of the whole value; `update`). A fake and a contract in `:core:testing`
+- [x] `:adapter:persistence`: a Preferences DataStore implementation, `internal`, with the factory exposing it; the contract passes; unknown or invalid stored values fall back to the defaults (as `PreferencesDefaults` does)
+- [x] Delete all: every night and every clip removed (changed while building: `DeleteNightsUseCase` with every night's id, see the notes; no new use case)
+- [x] `:feature:settings`: `SettingsViewModel` (state from the store, intents for each setting, the delete confirmation as state) tested with fakes; `SettingsScreen` with sections for recording, storage, permissions, data and about, with Compose tests
+- [x] `:app`: a Settings tab for both brands; the recording session takes the stored sensitivity and sleep-talk setting; `AppGraph` built for both brands with the new factory
+- [x] Every brand variant assembles; `./gradlew check` green
+- [x] Emulator, both brands (partly: see the notes): settings changed, kept after the app is killed, a night recorded with the stored settings; delete all data empties History
 
 **Prompt Used:**
-"continue" (F10 merged, pull request #11): plan F11. Owner: two tasks; delete all data in F11; both brands.
+"continue" (F10 merged, pull request #11): plan F11. Owner: two tasks; delete all data in F11; both brands. AppGraph over detekt's function count: "Exempt AppGraph + ADR". Approved with "go on".
 
 **Notes:**
 - Ported from SleepGuardShared at `c20f796` (2026-11-30): `SleepCore/Settings/SleepPreferences.swift`, `SleepCore/Storage/StoragePlan.swift` (`StorageLimits`), `SleepSettings/PreferencesDefaults.swift` (stored keys' validity).
+- **Built (2026-12-04):** `SleepPreferences` (the fields with a feature) and `StorageLimits` in `core/domain/settings`; `PreferencesStore` port (`observe()`, `update(transform)`), `FakePreferencesStore`, `PreferencesStoreContract`. `DataStorePreferencesStore` (DataStore 1.3.0, iOS's keys and raw values; invalid values read as defaults; unreadable storage reads as defaults) exposed as `PersistenceAdapters.preferences`. `NightRecorder` takes the store and reads it when a night starts recording. `:feature:settings`: `SettingsViewModel`, sections Permissions (microphone, checked on resume; not allowed opens the app's system settings), Detection, Storage, Data (Delete All Recordings, confirmed), About (version). `Tab.SETTINGS` for both brands.
+- **Deviations:** no `DeleteAllDataUseCase`: it would only forward every id to `DeleteNightsUseCase` (records first, then clips), a one-call use case `AGENTS.md` forbids; the ViewModel passes `DeleteNightsUseCase` every night's id. Settings are kept by Delete All, as on iOS. **Sleep talking now defaults to off** (SleepCore's default); before F11 the Android recorder had it on.
+- **ADR 0014:** detekt's `TooManyFunctions` excludes `AppGraph.kt` (owner's decision): the twelfth factory, `settingsViewModel()`, crossed the limit of 11.
+- **Manual checks (emulator, API 36, 2026-12-04):** SleepGuard: sensitivity High, sleep talking on, 250 MB, day limit off; force-stopped and relaunched: all kept. Microphone revoked: "Not Allowed", a tap opened the app's system settings; granted there, back: "Allowed". Delete All (12 sample nights): History empty. Two nights through the speech stand-in (`docs/emulator-audio.md`): sleep talking on → 2 sleep-talking events in the checkpoint; off → 0. Lite: Low, storage limit off, kept after a kill, Lite's colours. **Not checked:** sensitivity's effect on snoring by sound (no snore recording; covered by unit tests); a DataStore read failure (unit-tested only).
+- **Follow-ups:** `MainActivityTest`'s night-link test failed once in a full `check` (passed alone and in later runs): it reads the real app's database on a background thread the test doesn't wait for; predates F11. The recording delay isn't stored (iOS remembers the last choice); not asked for.
 - **Not in F11:** Health sync (F13), briefing and profile (F15), Snore Interrupter (F14), the onboarding flag and notifications (F12), appearance (Android has only the dark palette), preserving raw audio (debug-only on iOS; no raw recording on Android yet).
 
 ### F11-T2 — Storage sweep
@@ -55,8 +60,8 @@ A Settings tab, as on iOS, for the settings that already have a feature: detecti
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/data-layer.md` (clips), `concurrency.md` (app scope) |
-| Status | Backlog |
-| Started | — |
+| Status | In Progress |
+| Started | 2026-12-04 |
 | Completed | — |
 
 **Acceptance Criteria:**

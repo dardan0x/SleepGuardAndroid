@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F11 — Settings and storage limits |
-| Task | F11-T1 — Preferences and the Settings tab |
-| Branch | `feature/f11/t1-settings` (local, off `feature/f11-settings-storage`) |
+| Task | F11-T2 — Storage sweep |
+| Branch | `feature/f11/t2-storage-sweep` (local, off `feature/f11-settings-storage`) |
 | Step | `building` |
-| Next action | Domain first: port `SleepPreferences` and `StorageLimits` with their tests; the `PreferencesStore` port, fake and contract; then the DataStore adapter, `DeleteAllDataUseCase`, `:feature:settings`, the tab and the recorder's wiring (tracker criteria, in order) |
+| Next action | Port SleepCore's `StoragePlan`/`StorageSweep`/`NightFiles` (SleepGuardShared `c20f796`) with their tests; then the ports, the sweep use case, its triggers and the lower-a-limit confirmation (tracker criteria) |
 
 ---
 
@@ -31,12 +31,12 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 16 |
-| Tasks Done | 14 |
+| Tasks Done | 15 |
 | Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 1 |
+| Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **88%** |
+| **Progress** | **94%** |
 
 F12–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -55,7 +55,7 @@ F12–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F8 | Statistics | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f8-statistics.md) |
 | F9 | Recording and detection | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f9-recording-detection.md) |
 | F10 | Clip playback | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f10-clip-playback.md) |
-| F11 | Settings and storage limits | P1 | In Progress | 0/2 | ░░░░░░░░░░ 0% | [tracker](trackers/f11-settings-storage.md) |
+| F11 | Settings and storage limits | P1 | In Progress | 1/2 | █████░░░░░ 50% | [tracker](trackers/f11-settings-storage.md) |
 
 ## Activity Log
 
@@ -63,6 +63,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F11-T1 | Completed | Preferences (DataStore, iOS keys) read by the recorder; Settings tab for both brands: detection, storage limits, microphone, delete all recordings, version; ADR 0014 (AppGraph exempt from detekt's function count); `assemble check` green; emulator on both brands. Sleep talking now off by default (iOS) |
 | 2026-12-04 | F11 | Started | Feature branch `feature/f11-settings-storage`; two tasks (owner): T1 preferences and the Settings tab, with delete all data; T2 the storage sweep. Both brands. Dashboard task counts corrected (were 12/11) |
 | 2026-12-04 | F10 | Merged | Pull request #11 |
 | 2026-12-04 | F10-T1 | Completed | Tapping an event row opens a player sheet: the episode's clips in order, 15 s skips, waveform seek, enhanced audio (Media3 with a band-pass and boost); `assemble check` green; emulator on both brands with placed clips. Not heard by ear. F10 done, waiting for the GitHub merge |
@@ -107,7 +108,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F11-T1 | F11 | 2026-12-04 | AI |
+| F11-T2 | F11 | 2026-12-04 | AI |
 
 ## Blocked
 
@@ -120,12 +121,12 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F11-T2 | F11 | P1 | Storage sweep, after F11-T1 |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F11-T1 | Preferences and the Settings tab | 2026-12-04 | 1 sitting |
 | F10-T1 | Clip playback | 2026-12-04 | 1 sitting |
 | F9-T2 | Emulator audio | 2026-12-04 | 1 sitting |
 | F9-T1 | Recording and detection | 2026-12-03 | 1 sitting |

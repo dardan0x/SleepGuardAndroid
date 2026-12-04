@@ -59,11 +59,19 @@ class AppRouteTest {
     @Test
     fun `a route starts its own tab's stack and leaves the others at their roots`() {
         assertEquals(
-            mapOf(Tab.STATISTICS to listOf(StatisticsKey), Tab.HISTORY to listOf(HistoryKey, NightDetailKey("n"))),
+            mapOf(
+                Tab.STATISTICS to listOf(StatisticsKey),
+                Tab.HISTORY to listOf(HistoryKey, NightDetailKey("n")),
+                Tab.SETTINGS to listOf(SettingsKey)
+            ),
             AppRoute.Night(NightId("n")).stacks()
         )
         assertEquals(
-            mapOf(Tab.STATISTICS to listOf(StatisticsKey), Tab.HISTORY to listOf(HistoryKey)),
+            mapOf(
+                Tab.STATISTICS to listOf(StatisticsKey),
+                Tab.HISTORY to listOf(HistoryKey),
+                Tab.SETTINGS to listOf(SettingsKey)
+            ),
             AppRoute.Home.stacks()
         )
     }

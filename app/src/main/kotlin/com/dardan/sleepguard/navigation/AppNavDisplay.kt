@@ -15,6 +15,7 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.dardan.sleepguard.AppGraph
+import com.dardan.sleepguard.BuildConfig
 import com.dardan.sleepguard.R
 import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
@@ -22,6 +23,7 @@ import com.dardan.sleepguard.feature.history.HistoryRoute
 import com.dardan.sleepguard.feature.nightdetail.NightDetailRoute
 import com.dardan.sleepguard.feature.nightdetail.PlayerRoute
 import com.dardan.sleepguard.feature.recording.PrestartRoute
+import com.dardan.sleepguard.feature.settings.SettingsRoute
 import com.dardan.sleepguard.feature.statistics.CalendarRoute
 import com.dardan.sleepguard.feature.statistics.LastSevenNightsRoute
 import com.dardan.sleepguard.feature.statistics.StatisticsRoute
@@ -82,6 +84,13 @@ fun AppNavDisplay(
         }
         entry<HistoryKey> {
             HistoryRoute(viewModel { graph.historyViewModel() }, onOpenNight = navigator::openNight)
+        }
+        entry<SettingsKey> {
+            SettingsRoute(
+                viewModel { graph.settingsViewModel() },
+                version = BuildConfig.VERSION_NAME,
+                onOpenSystemSettings = onOpenSettings
+            )
         }
         entry<NightDetailKey> { key ->
             NightDetailRoute(
