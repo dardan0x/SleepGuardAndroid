@@ -7,12 +7,11 @@ import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.SleepSessionRecord
 
-/** The sleep permissions the app asks for, and the one that lets it write a night. */
+/** The sleep permissions the app asks for, both at once: writing nights, reading stages. */
 internal object SleepAccess {
     val write: String = HealthPermission.getWritePermission(SleepSessionRecord::class)
-
-    /** Reading comes with the stages (F13-T2); asked for now, so the user answers once. */
-    val all: Set<String> = setOf(write, HealthPermission.getReadPermission(SleepSessionRecord::class))
+    val read: String = HealthPermission.getReadPermission(SleepSessionRecord::class)
+    val all: Set<String> = setOf(write, read)
 }
 
 /** Health Connect's permission screen for [SleepAccess.all]: true when writing sleep is allowed. */

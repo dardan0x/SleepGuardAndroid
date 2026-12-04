@@ -25,6 +25,10 @@ public data class Palette(
     val snoreEpic: Color,
     val sleepTalking: Color,
     val noise: Color,
+    val stageDeep: Color,
+    val stageLight: Color,
+    val stageRem: Color,
+    val stageAwake: Color,
     val textPrimary: Color,
     val textSecondary: Color,
     val textTertiary: Color
@@ -59,6 +63,10 @@ public val SleepGuardPalette: Palette = Palette(
     snoreEpic = Color(0xFFFF2D55),
     sleepTalking = Color(0xFFBF5AF2),
     noise = Color(0xFFFF9F0A),
+    stageDeep = Color(0xFF5E5CE6),
+    stageLight = Color(0xFF0A84FF),
+    stageRem = Color(0xFF64D2FF),
+    stageAwake = Color(0xFFFFD60A),
     textPrimary = Color(0xFFFFFFFF),
     textSecondary = Color(0xFFABABAB),
     textTertiary = Color(0xFF8E8E93)

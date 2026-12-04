@@ -25,6 +25,8 @@ public sealed interface NightDetailUiState {
         val filters: List<EventFilter>,
         val filter: EventFilter,
         /** The event list under [filter], in time order. */
-        val rows: List<EventListRow>
+        val rows: List<EventListRow>,
+        /** The sleep-stages card; `null` for a night without stages. */
+        val stages: SleepStagesCard? = null
     ) : NightDetailUiState
 }
