@@ -4,13 +4,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In Progress |
+| **Status** | Done |
 | **Priority** | P1 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
 | **Started** | 2026-12-04 |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Completed** | 2026-12-04 |
+| **Feature Doc** | [f11-settings-storage.md](../features/f11-settings-storage.md) |
 
 ## Summary
 
@@ -21,7 +21,7 @@ A Settings tab, as on iOS, for the settings that already have a feature: detecti
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
 | F11-T1 | Preferences and the Settings tab | Feature | Done | F10-T1 | :core:domain, :core:testing, :adapter:persistence, :feature:settings, :app | 2026-12-04 | 2026-12-04 |
-| F11-T2 | Storage sweep | Feature | In Progress | F11-T1 | :core:domain, :core:testing, :adapter:persistence, :feature:settings, :app | 2026-12-04 | — |
+| F11-T2 | Storage sweep | Feature | Done | F11-T1 | :core:domain, :core:testing, :adapter:persistence, :feature:settings, :app | 2026-12-04 | 2026-12-04 |
 
 ## Task Details
 
@@ -60,17 +60,24 @@ A Settings tab, as on iOS, for the settings that already have a feature: detecti
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/data-layer.md` (clips), `concurrency.md` (app scope) |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-04 |
-| Completed | — |
+| Completed | 2026-12-04 |
 
 **Acceptance Criteria:**
-- [ ] `:core:domain`: SleepCore's `StoragePlan` and `StorageSweep` (with `NightFiles`) ported with their tests; a use case that sweeps: reads the limits, the nights' clips and the clip folder, clears the chosen nights' clip names and then deletes their files and the leftovers (the night being recorded is never touched); the KDoc says how a failure leaves a consistent state
-- [ ] The ports gain what the sweep needs (the clip folder's files and sizes; clearing a night's clip names), with fakes, contracts and adapter tests
-- [ ] The sweep runs at launch, after a night is saved, and when a limit changes, on the app scope
-- [ ] Settings: lowering a limit asks first, as on iOS
-- [ ] Every brand variant assembles; `./gradlew check` green
-- [ ] Emulator: with a low limit, the oldest nights lose their clips and keep their rows
+- [x] `:core:domain`: SleepCore's `StoragePlan` and `StorageSweep` (with `NightFiles`) ported with their tests; a use case that sweeps: reads the limits, the nights' clips and the clip folder, clears the chosen nights' clip names and then deletes their files and the leftovers (the night being recorded is never touched); the KDoc says how a failure leaves a consistent state
+- [x] The ports gain what the sweep needs (the clip folder's files and sizes; clearing a night's clip names), with fakes, contracts and adapter tests
+- [x] The sweep runs at launch, after a night is saved, and when a limit changes, on the app scope
+- [x] Settings: lowering a limit asks first, as on iOS
+- [x] Every brand variant assembles; `./gradlew check` green
+- [x] Emulator: with a low limit, the oldest nights lose their clips and keep their rows
+
+**Prompt Used:**
+"go on" (F11-T1 approved): build F11-T2. Approved with "go on".
 
 **Notes:**
 - Ported from SleepGuardShared at `c20f796`: `SleepCore/Storage/StoragePlan.swift`, `NightFiles.swift`, `Tests/SleepCoreTests/StorageSweepTests.swift`.
+- **Built (2026-12-04):** `StoragePlan`, `NightFiles`/`RawRecording`/`StorageSweep` in `core/domain/storage`, with SleepCore's `StoragePlanTests` (6) and `StorageSweepTests` (2) unchanged. `ClipFileStore.files()` (names and sizes); `NightRepository.nightFiles()` (one `LEFT JOIN` read) and `clearClips(ids)` (one `UPDATE`); `ClipFileStoreContract` (new: the store is now stateful) and two new `NightRepositoryContract` cases, passed by the fakes and the adapters. Room schema unchanged (queries only). `SweepStorageUseCase`: lists the folder, does nothing unless the recorder is idle, then clears the chosen nights' clip names and removes their files and the leftovers. `StorageSweeper.run()`, started by `SleepGuardApplication` on the app scope: sweeps at start and whenever the limits, the saved nights or the recorder's idleness change, one sweep at a time, deferred while a night is under way.
+- **Deviations from iOS:** iOS sweeps at launch, after a save and after a confirmed lower size limit; Android also sweeps whenever a limit changes in any way, and when a night ends. So lowering the **day** limit asks too (iOS's text fits it; on iOS it waits for the next launch). Turning a limit on doesn't ask, as on iOS, but takes effect at once. `SettingsViewModel`'s two confirm intents became one, `onAlertConfirmed()` (acts on the alert that is due), to stay within detekt's function count. `RawRecording`'s names are ported although Android records no raw audio, so both platforms sweep the same files.
+- **Manual check (emulator, API 36, SleepGuard, 2026-12-04):** 12 sample nights given one 20 MB clip each (240 MB) and a stray file. Launch: the stray file went, every clip stayed (limit 250 MB). Max Size → 100 MB: "Delete Old Audio?" shown, nothing removed before confirming; Delete: the 7 oldest nights' clips removed (files and names), the 5 newest (100 MB) kept, all 12 nights and their events kept. **Not checked on a device:** the sweep after a recorded night is saved, and deferral while recording (both unit-tested); Lite (same code, assembled and tested).
+

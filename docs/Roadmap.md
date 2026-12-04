@@ -32,7 +32,7 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 | F8 | Statistics | Done | Dashboard, trends, calendar, last 7 nights; the tab bar ([tracker](trackers/f8-statistics.md)) |
 | F9 | Recording and detection | Done | Microphone foreground service, capture, classifier (YAMNet on LiteRT, owner's decision 2026-12-03), the detection state machine ported from SleepCore, checkpoints and recovery. The hard part ([tracker](trackers/f9-recording-detection.md)) |
 | F10 | Clip playback | Done | Media3 player, events in sequence, enhanced audio, waveform ([tracker](trackers/f10-clip-playback.md)) |
-| F11 | Settings and storage limits | In Progress | DataStore preferences, the Settings tab, delete all data, storage sweep ([tracker](trackers/f11-settings-storage.md)) |
+| F11 | Settings and storage limits | Done | DataStore preferences, the Settings tab, delete all data, storage sweep ([tracker](trackers/f11-settings-storage.md)) |
 | F12 | Onboarding and permissions | Planned | Microphone, notifications, battery guidance |
 | F13 | Health Connect | Planned | Sleep stages in, nights out; a brand capability |
 | F14 | Snore Interrupter | Planned | Melody on snoring, capture paused while it plays; a brand capability |

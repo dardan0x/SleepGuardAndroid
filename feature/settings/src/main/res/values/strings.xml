@@ -37,5 +37,8 @@
     <string name="settings_version">Version</string>
     <string name="settings_action_delete_all">Delete All</string>
     <string name="settings_action_cancel">Cancel</string>
+    <string name="settings_action_delete">Delete</string>
+    <string name="settings_lower_limit_title">Delete Old Audio?</string>
+    <string name="settings_lower_limit_message">Lowering the limit will permanently delete old session audio files to stay within the new limit. Session summaries are kept.</string>
     <string name="settings_action_ok">OK</string>
 </resources>

@@ -8,6 +8,7 @@ import com.dardan.sleepguard.core.domain.model.SleepStageSegment
 import com.dardan.sleepguard.core.domain.port.NightNotFoundException
 import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.rules.summary
+import com.dardan.sleepguard.core.domain.storage.NightFiles
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.time.Duration
@@ -116,5 +117,36 @@ public abstract class NightRepositoryContract {
 
         assertFailsWith<NightNotFoundException> { repository.night(early.id) }
         assertFailsWith<NightNotFoundException> { repository.night(late.id) }
+    }
+
+    @Test
+    public fun `night files are each night's start and clip names`(): Unit = runTest {
+        val repository = createRepository()
+        repository.save(early, early.summary(), VERSION)
+        repository.save(late, late.summary(), VERSION)
+
+        val files = repository.nightFiles().sortedBy { it.start }
+
+        assertEquals(
+            listOf(
+                NightFiles(early.id, early.start, listOf("a.m4a", "b.m4a")),
+                NightFiles(late.id, late.start, emptyList())
+            ),
+            files.map { it.copy(clipFileNames = it.clipFileNames.sorted()) }
+        )
+    }
+
+    @Test
+    public fun `clearing clips keeps the nights and their events, without clip names`(): Unit = runTest {
+        val repository = createRepository()
+        repository.save(early, early.summary(), VERSION)
+        repository.save(late, late.summary(), VERSION)
+
+        repository.clearClips(listOf(early.id, NightId("missing")))
+
+        val cleared = repository.night(early.id)
+        assertEquals(early.events.size, cleared.events.size)
+        assertEquals(listOf(null, null), cleared.events.map { it.clipFileName })
+        assertEquals(listOf(early.id, late.id).toSet(), repository.nightFiles().map { it.id }.toSet())
     }
 }

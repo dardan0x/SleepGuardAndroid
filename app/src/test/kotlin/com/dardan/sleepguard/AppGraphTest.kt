@@ -54,5 +54,6 @@ class AppGraphTest {
         assertNotNull(graph.sessionSummaryViewModel(Sample.night()))
         assertNotNull(graph.commitNight)
         assertNotNull(graph.recoverInterruptedNight)
+        assertNotNull(graph.storageSweeper)
     }
 }

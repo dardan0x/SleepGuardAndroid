@@ -4,11 +4,13 @@ import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
+import com.dardan.sleepguard.core.domain.storage.StorageSweeper
 import com.dardan.sleepguard.core.domain.usecase.CommitNightUseCase
 import com.dardan.sleepguard.core.domain.usecase.DeleteNightsUseCase
 import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
 import com.dardan.sleepguard.core.domain.usecase.LoadNightDetailUseCase
 import com.dardan.sleepguard.core.domain.usecase.RecoverInterruptedNightUseCase
+import com.dardan.sleepguard.core.domain.usecase.SweepStorageUseCase
 import com.dardan.sleepguard.feature.history.HistoryViewModel
 import com.dardan.sleepguard.feature.nightdetail.NightDetailViewModel
 import com.dardan.sleepguard.feature.nightdetail.PlayerViewModel
@@ -59,6 +61,19 @@ class AppGraph(
             clock = clock,
             preferences = infrastructure.preferences
         )
+    }
+
+    /** Keeps the clips within the storage limits; `Application` runs it on [applicationScope]. */
+    val storageSweeper: StorageSweeper by lazy {
+        val sweep = SweepStorageUseCase(
+            nights = infrastructure.nights,
+            clips = infrastructure.clips,
+            checkpoints = infrastructure.checkpoints,
+            preferences = infrastructure.preferences,
+            recorder = nightRecorder.state,
+            clock = clock
+        )
+        StorageSweeper(sweep, infrastructure.preferences, infrastructure.nights, nightRecorder.state)
     }
     private val loadNightDetail by lazy { LoadNightDetailUseCase(infrastructure.nights) }
 

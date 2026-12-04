@@ -102,7 +102,7 @@ class SettingsViewModelTest {
         viewModel.onDeleteAllRequested()
         assertEquals(SettingsAlert.ConfirmDeleteAll, viewModel.uiState.value.alert)
 
-        viewModel.onDeleteAllConfirmed()
+        viewModel.onAlertConfirmed()
 
         assertNull(viewModel.uiState.value.alert)
         assertEquals(setOf(NightId("a"), NightId("b")), nights.deletedIds.single().toSet())
@@ -122,7 +122,33 @@ class SettingsViewModelTest {
     fun `a failed delete is an alert`() = runTest {
         observe()
         nights.failure = IOException("disk")
-        viewModel.onDeleteAllConfirmed()
+        viewModel.onDeleteAllRequested()
+        viewModel.onAlertConfirmed()
         assertEquals(SettingsAlert.DeleteAllFailed, viewModel.uiState.value.alert)
+    }
+
+    @Test
+    fun `a lower storage limit asks first, and is stored once confirmed`() = runTest {
+        observe()
+        viewModel.onStorageLimitSelected(100)
+        assertEquals(SettingsAlert.ConfirmLowerStorageLimit(100), viewModel.uiState.value.alert)
+        assertEquals(500, preferences.current.value.storageLimitMegabytes)
+
+        viewModel.onAlertConfirmed()
+
+        assertNull(viewModel.uiState.value.alert)
+        assertEquals(100, preferences.current.value.storageLimitMegabytes)
+    }
+
+    @Test
+    fun `a lower day limit asks first, and cancelling keeps the old one`() = runTest {
+        observe()
+        viewModel.onMaxDaysSelected(7)
+        assertEquals(SettingsAlert.ConfirmLowerDayLimit(7), viewModel.uiState.value.alert)
+
+        viewModel.onAlertDismissed()
+
+        assertNull(viewModel.uiState.value.alert)
+        assertEquals(30, preferences.current.value.maxDays)
     }
 }

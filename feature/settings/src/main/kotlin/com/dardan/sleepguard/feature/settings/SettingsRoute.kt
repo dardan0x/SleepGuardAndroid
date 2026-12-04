@@ -35,7 +35,7 @@ public fun SettingsRoute(viewModel: SettingsViewModel, version: String, onOpenSy
             onMaxDaysSelected = viewModel::onMaxDaysSelected,
             onOpenSystemSettings = onOpenSystemSettings,
             onDeleteAllRequested = viewModel::onDeleteAllRequested,
-            onDeleteAllConfirmed = viewModel::onDeleteAllConfirmed,
+            onAlertConfirmed = viewModel::onAlertConfirmed,
             onAlertDismissed = viewModel::onAlertDismissed
         )
     )

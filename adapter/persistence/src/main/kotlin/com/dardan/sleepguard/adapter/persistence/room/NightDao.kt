@@ -38,6 +38,19 @@ internal interface NightDao {
         return missing
     }
 
+    /** Each night with each of its clip names; a night without clips appears once, with `null`. */
+    @Query(
+        """
+        SELECT nights.id AS night_id, nights.start_epoch_ms AS start_epoch_ms, night_events.clip_file_name AS clip_file_name
+        FROM nights LEFT JOIN night_events
+            ON night_events.night_id = nights.id AND night_events.clip_file_name IS NOT NULL
+        """
+    )
+    suspend fun nightClips(): List<NightClipRow>
+
+    @Query("UPDATE night_events SET clip_file_name = NULL WHERE night_id IN (:nightIds)")
+    suspend fun clearClips(nightIds: List<String>)
+
     @Upsert
     suspend fun upsertNight(night: NightEntity)
 
