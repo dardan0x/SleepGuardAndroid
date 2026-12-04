@@ -9,6 +9,9 @@
     <string name="settings_microphone_access">Microphone Access</string>
     <string name="settings_microphone_allowed">Allowed</string>
     <string name="settings_microphone_not_allowed">Not Allowed</string>
+    <string name="settings_battery">Background Battery Use</string>
+    <string name="settings_battery_unrestricted">Unrestricted</string>
+    <string name="settings_battery_restricted">Optimized</string>
     <string name="settings_sensitivity">Sensitivity</string>
     <string name="settings_sensitivity_low">Low</string>
     <string name="settings_sensitivity_medium">Medium</string>

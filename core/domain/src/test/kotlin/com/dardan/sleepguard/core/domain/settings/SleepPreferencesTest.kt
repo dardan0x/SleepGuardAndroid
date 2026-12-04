@@ -19,6 +19,7 @@ class SleepPreferencesTest {
         assertEquals(true, preferences.limitDays)
         assertEquals(30, preferences.maxDays)
         assertEquals(0, preferences.recordingDelayMinutes)
+        assertEquals(false, preferences.hasCompletedOnboarding)
     }
 
     @Test

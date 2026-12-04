@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iOS's English text (SleepStrings, SleepGuardShared c20f796). -->
+<resources>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_back">Back</string>
+
+    <string name="onboarding_welcome_title">Hey 🖐 Ready to\nspy on your sleep?</string>
+    <string name="onboarding_welcome_body">Don\'t worry — we\'re only listening for sounds, not secrets.</string>
+    <string name="onboarding_welcome_badge">Your snoring finally gets the attention it deserves.</string>
+    <string name="onboarding_welcome_button">Let\'s do this</string>
+
+    <string name="onboarding_features_title">Here\'s what we do\nwhile you snooze</string>
+    <string name="onboarding_features_score_title">Sleep Score</string>
+    <string name="onboarding_features_score_description">Get a score for how peacefully you slept (or didn\'t 😴)</string>
+    <string name="onboarding_features_detection_title">Sound Detection</string>
+    <string name="onboarding_features_detection_description">We detect snores, sleep talking, and nighttime noise so you don\'t have to wonder what happened.</string>
+    <string name="onboarding_features_trends_title">Sleep Trends</string>
+    <string name="onboarding_features_trends_description">See if your snoring improves… or if your pillow is the problem.</string>
+    <string name="onboarding_features_button">Cool, what else?</string>
+
+    <string name="onboarding_privacy_title">We\'re not that\nkind of app</string>
+    <string name="onboarding_privacy_body">Everything is processed on your device.\nNo uploads. No weird cloud stuff.\nNo selling your sleep drama.</string>
+    <string name="onboarding_privacy_badge">Your secrets stay between you and your pillow</string>
+    <string name="onboarding_privacy_button">I trust you</string>
+
+    <string name="onboarding_microphone_title">We need your\nmicrophone 🎙️</string>
+    <string name="onboarding_microphone_body">Only to detect snoring — we\'re not\neavesdropping on your midnight thoughts.</string>
+    <string name="onboarding_microphone_button">Yes, listen to my snoring</string>
+    <string name="onboarding_microphone_granted">Microphone ready</string>
+    <string name="onboarding_microphone_skip">I snore in private</string>
+
+    <!-- Android's pages (no iOS text). -->
+    <string name="onboarding_later">Maybe later</string>
+    <string name="onboarding_notifications_title">Can we leave\na note? 🔔</string>
+    <string name="onboarding_notifications_body">A quiet notification keeps the recording\ngoing all night — and lets you stop it.</string>
+    <string name="onboarding_notifications_button">Allow notifications</string>
+    <string name="onboarding_notifications_granted">Notifications on</string>
+    <!-- %1$s: the app's name. -->
+    <string name="onboarding_battery_title">Don\'t let your\nphone nap 🔋</string>
+    <string name="onboarding_battery_body">Some phones stop apps at night to save battery. Let %1$s run in the background so your night isn\'t cut short.</string>
+    <string name="onboarding_battery_button">Open battery settings</string>
+    <string name="onboarding_battery_granted">Battery unrestricted</string>
+
+    <string name="onboarding_start_title">Ready for your\nfirst night?</string>
+    <string name="onboarding_start_body">Place your phone on the nightstand and\nlet us do the rest.</string>
+    <string name="onboarding_start_badge">Don\'t worry — we\'ll judge your snoring silently.</string>
+    <string name="onboarding_start_button">Start Recording</string>
+    <string name="onboarding_start_browse">Just browsing (for now)</string>
+</resources>

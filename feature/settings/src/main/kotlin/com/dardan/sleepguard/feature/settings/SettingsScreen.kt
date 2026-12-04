@@ -27,7 +27,10 @@ import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.domain.settings.StorageLimits
 
-/** What Settings asks for. The app maps [onOpenSystemSettings]; the rest go to the ViewModel. */
+/**
+ * What Settings asks for. The app maps [onOpenSystemSettings] and [onOpenBatterySettings]; the rest
+ * go to the ViewModel.
+ */
 internal class SettingsActions(
     val onSensitivitySelected: (DetectionSensitivity) -> Unit,
     val onSleepTalkingChanged: (Boolean) -> Unit,
@@ -36,6 +39,7 @@ internal class SettingsActions(
     val onLimitDaysChanged: (Boolean) -> Unit,
     val onMaxDaysSelected: (Int) -> Unit,
     val onOpenSystemSettings: () -> Unit,
+    val onOpenBatterySettings: () -> Unit,
     val onDeleteAllRequested: () -> Unit,
     val onAlertConfirmed: () -> Unit,
     val onAlertDismissed: () -> Unit
@@ -61,7 +65,7 @@ internal fun SettingsScreen(state: SettingsUiState, version: String, actions: Se
                 Modifier.verticalScroll(rememberScrollState()).padding(Spacing.m),
                 verticalArrangement = Arrangement.spacedBy(Spacing.xl)
             ) {
-                PermissionsSection(state.microphoneAllowed, actions)
+                PermissionsSection(state.access, actions)
                 DetectionSection(content.preferences, actions)
                 StorageSection(content.preferences, actions)
                 DataSection(actions)
@@ -74,32 +78,6 @@ internal fun SettingsScreen(state: SettingsUiState, version: String, actions: Se
         }
     }
     state.alert?.let { SettingsAlertDialog(it, actions) }
-}
-
-/** Not allowed: a tap opens the system's settings for the app, where it can be allowed. */
-@Composable
-private fun PermissionsSection(microphoneAllowed: Boolean?, actions: SettingsActions) {
-    if (microphoneAllowed == null) return
-    val palette = SleepGuardTheme.palette
-    SettingsCard(stringResource(R.string.settings_section_permissions)) {
-        val modifier = if (microphoneAllowed) {
-            Modifier
-        } else {
-            Modifier.clickable(role = Role.Button, onClick = actions.onOpenSystemSettings)
-        }
-        SettingsRow(stringResource(R.string.settings_microphone_access), modifier) {
-            val status = if (microphoneAllowed) {
-                R.string.settings_microphone_allowed
-            } else {
-                R.string.settings_microphone_not_allowed
-            }
-            Text(
-                stringResource(status),
-                color = if (microphoneAllowed) palette.scoreGreen else palette.destructive,
-                fontSize = 16.sp
-            )
-        }
-    }
 }
 
 @Composable

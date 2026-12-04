@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F11 — Settings and storage limits |
-| Task | — (F11 done) |
-| Branch | `feature/f11-settings-storage` (pushed) |
+| Feature | F12 — Onboarding and permissions |
+| Task | — (F12 done) |
+| Branch | `feature/f12-onboarding` (pushed) |
 | Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f11-settings-storage` → `main`. Then plan F12 (Roadmap) |
+| Next action | Owner merges F12's pull request into `main` on GitHub; then plan F13 (Roadmap) |
 
 ---
 
@@ -24,21 +24,21 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 12 |
-| Done | 12 |
+| Features (tracked) | 13 |
+| Done | 13 |
 | In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 17 |
-| Tasks Done | 17 |
+| Total Tasks | 19 |
+| Tasks Done | 19 |
 | Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
 | **Progress** | **100%** |
 
-F12–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
+F13–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
 ## Features
 
@@ -56,6 +56,7 @@ F12–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F9 | Recording and detection | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f9-recording-detection.md) |
 | F10 | Clip playback | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f10-clip-playback.md) |
 | F11 | Settings and storage limits | P1 | Done | 3/3 | ██████████ 100% | [tracker](trackers/f11-settings-storage.md) |
+| F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
 
 ## Activity Log
 
@@ -63,6 +64,11 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F12-T2 | Completed | Notifications (Android 13+) and Battery pages; battery guidance in Settings and the prestart (no special permission); the Android-version branch in `:app` (`NightPermissions`); system Back goes a page back in onboarding; `assemble check` green; emulator (sleepguard). F12 done, waiting for the GitHub merge |
+| 2026-12-04 | F12-T2 | Started | Branch `feature/f12/t2-notifications-battery` |
+| 2026-12-04 | F12-T1 | Completed | SleepCore's `OnboardingPages` ported; `hasCompletedOnboarding` (iOS key); `:feature:onboarding` with iOS's pages and text; the app shows it until finished (Start Recording → prestart, Just browsing → dashboard, links wait); Start/Stop buttons moved to the design system; `assemble check` green; emulator on both brands |
+| 2026-12-04 | F12 | Started | Feature branch `feature/f12-onboarding`; two tasks (owner): T1 onboarding flow, T2 notifications and battery guidance. Pages: iOS's + Notifications + Battery; battery guidance without the special permission |
+| 2026-12-04 | F11 | Merged | Pull request #12 |
 | 2026-12-04 | F11-T3 | Completed | Turning a limit on asks first; `MainActivityTest` on in-memory ports (3 clean runs per brand); last recording delay stored and offered first; `assemble check` green; emulator checked. F11 done, waiting for the GitHub merge |
 | 2026-12-04 | F11-T3 | Started | Owner's answers to F11's open questions: ask before turning a limit on, fix the timing-dependent Activity test, remember the delay; old stash dropped |
 | 2026-12-04 | F11-T2 | Completed | Storage sweep: SleepCore's `StoragePlan`/`StorageSweep` ported; clips swept at launch, on limit and night changes, never while recording; lower limits ask first; `assemble check` green; emulator: 100 MB limit took the 7 oldest nights' clips, rows kept. F11 done, waiting for the GitHub merge |
@@ -111,6 +117,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
+| — | — | — | — |
 
 ## Blocked
 
@@ -123,11 +130,14 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
+| — | — | — | F12 waits for the GitHub merge; F13 is planned next (Roadmap) |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F12-T2 | Notifications and battery guidance | 2026-12-04 | 1 sitting |
+| F12-T1 | Onboarding flow | 2026-12-04 | 1 sitting |
 | F11-T3 | Follow-ups | 2026-12-04 | 1 sitting |
 | F11-T2 | Storage sweep | 2026-12-04 | 1 sitting |
 | F11-T1 | Preferences and the Settings tab | 2026-12-04 | 1 sitting |

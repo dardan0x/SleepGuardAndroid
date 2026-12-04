@@ -28,6 +28,7 @@ class AppGraphTest {
         assertNotNull(graph.calendarViewModel())
         assertNotNull(graph.lastSevenNightsViewModel())
         assertNotNull(graph.settingsViewModel())
+        assertNotNull(graph.onboardingViewModel())
         assertNotNull(graph.prestartViewModel())
         assertNotNull(graph.countdownViewModel())
         assertNotNull(graph.bedsideClockViewModel())

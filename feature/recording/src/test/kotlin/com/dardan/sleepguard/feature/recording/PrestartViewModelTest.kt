@@ -5,6 +5,7 @@ import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.MainDispatcherRule
 import java.io.IOException
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import org.junit.Rule
@@ -79,5 +80,13 @@ class PrestartViewModelTest {
         viewModel.onStartAnyway()
         assertEquals(60, viewModel.uiState.value.startWithDelay)
         assertEquals(0, preferences.current.value.recordingDelayMinutes)
+    }
+
+    @Test
+    fun `the battery check says whether the tip shows`() {
+        viewModel.onBatteryChecked(unrestricted = false)
+        assertTrue(viewModel.uiState.value.batteryRestricted)
+        viewModel.onBatteryChecked(unrestricted = true)
+        assertFalse(viewModel.uiState.value.batteryRestricted)
     }
 }

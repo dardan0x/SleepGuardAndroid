@@ -15,9 +15,12 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import com.dardan.sleepguard.core.domain.settings.SleepPreferences
+import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.Sample
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -134,6 +137,50 @@ class MainActivityTest {
                 .setPackage(context.packageName)
             val handlers = context.packageManager.queryIntentActivities(intent, 0)
             assertEquals(MainActivity::class.java.name, handlers.singleOrNull()?.activityInfo?.name, path)
+        }
+    }
+
+    @Test
+    fun `a first launch shows onboarding, and Start Recording finishes it on the prestart`() {
+        val preferences = ApplicationProvider.getApplicationContext<TestApplication>().graph.infrastructure.preferences
+        (preferences as FakePreferencesStore).current.value = SleepPreferences(hasCompletedOnboarding = false)
+        ActivityScenario.launch<MainActivity>(link("last7nights")).use {
+            compose.onNodeWithText("Skip").performClick()
+            // On a short screen the page scrolls to its buttons.
+            compose.onNodeWithText("Start Recording").performScrollTo().performClick()
+
+            title("Ready to track your sleep?").assertIsDisplayed()
+            assertTrue(preferences.current.value.hasCompletedOnboarding)
+        }
+    }
+
+    @Test
+    fun `a link waits for onboarding, and Just browsing opens it`() {
+        val preferences = ApplicationProvider.getApplicationContext<TestApplication>().graph.infrastructure.preferences
+        (preferences as FakePreferencesStore).current.value = SleepPreferences(hasCompletedOnboarding = false)
+        ActivityScenario.launch<MainActivity>(link("last7nights")).use {
+            tab("Statistics").assertDoesNotExist()
+            compose.onNodeWithText("Skip").performClick()
+            compose.onNodeWithText("Just browsing (for now)").performScrollTo().performClick()
+
+            tab("Statistics").assertIsSelected()
+            title("Last 7 Nights").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun `Back in onboarding goes a page back, then leaves`() {
+        val preferences = ApplicationProvider.getApplicationContext<TestApplication>().graph.infrastructure.preferences
+        (preferences as FakePreferencesStore).current.value = SleepPreferences(hasCompletedOnboarding = false)
+        ActivityScenario.launch<MainActivity>(MainActivity::class.java).use { scenario ->
+            compose.onNodeWithText("Let's do this").performScrollTo().performClick()
+            compose.onNodeWithText("Cool, what else?").assertExists()
+
+            scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            compose.onNodeWithText("Let's do this").assertExists()
+
+            scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            scenario.onActivity { assertTrue(it.isFinishing) }
         }
     }
 }

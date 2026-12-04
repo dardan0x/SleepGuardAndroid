@@ -47,6 +47,11 @@ public class PrestartViewModel(
         }
     }
 
+    /** The screen checked whether the system may stop the app in the background (it can change in its settings). */
+    public fun onBatteryChecked(unrestricted: Boolean) {
+        state.update { it.copy(batteryRestricted = !unrestricted) }
+    }
+
     /** Start: the permissions first. */
     public fun onStart() {
         state.update { it.copy(requestingPermissions = true) }
@@ -90,6 +95,8 @@ public data class PrestartUiState(
     /** The screen asks the system for the permissions, then reports back. */
     val requestingPermissions: Boolean = false,
     val alert: PrestartAlert? = null,
+    /** The system may stop the app in the background to save battery: a tip offers its settings. */
+    val batteryRestricted: Boolean = false,
     /** Set once everything is in place: the app starts the night with this delay. */
     val startWithDelay: Int? = null
 )

@@ -1,5 +1,6 @@
 package com.dardan.sleepguard
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -8,10 +9,14 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -20,22 +25,29 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
+import com.dardan.sleepguard.feature.onboarding.OnboardingFinish
+import com.dardan.sleepguard.feature.onboarding.OnboardingRoute
 import com.dardan.sleepguard.navigation.AppNavDisplay
 import com.dardan.sleepguard.navigation.AppNavigator
 import com.dardan.sleepguard.navigation.AppRoute
 import com.dardan.sleepguard.navigation.AppTabBar
 import com.dardan.sleepguard.navigation.RecordingFlow
 import com.dardan.sleepguard.navigation.Tab
+import com.dardan.sleepguard.platform.NightPermissions
 import com.dardan.sleepguard.recording.RecordingService
+import kotlinx.coroutines.flow.first
 
 /**
- * The one Activity. Opens on the start tab, or where a deep link points. While a night
- * is under way its screens replace the tabs, and links wait until it is over.
+ * The one Activity. Opens on the start tab, or where a deep link points. Until onboarding
+ * is finished it shows onboarding instead (iOS's root swap); while a night is under way its
+ * screens replace the tabs. Links wait for both.
  */
 class MainActivity : ComponentActivity() {
     /** A link that arrived while running, opened once by the composition (UI events are state). */
@@ -61,14 +73,27 @@ class MainActivity : ComponentActivity() {
                 val navigator = remember { AppNavigator(stacks, selected) }
                 val night by graph.nightRecorder.state.collectAsStateWithLifecycle()
                 val idle = night == NightRecorder.State.Idle
-                LaunchedEffect(pendingLink, idle) {
-                    if (idle) {
+                // Read once: from then on only finishing onboarding ends it, so the stored flag
+                // can't take the screen away before it has said how it finished.
+                var onboarded by rememberSaveable { mutableStateOf<Boolean?>(null) }
+                LaunchedEffect(Unit) {
+                    if (onboarded == null) {
+                        onboarded = graph.infrastructure.preferences.observe().first().hasCompletedOnboarding
+                    }
+                }
+                LaunchedEffect(pendingLink, idle, onboarded) {
+                    if (idle && onboarded == true) {
                         pendingLink?.let(navigator::open)
                         pendingLink = null
                     }
                 }
                 if (!idle) {
                     RecordingFlow(night, graph)
+                } else if (onboarded != true) {
+                    Onboarding(graph, shows = onboarded == false) { how ->
+                        if (how == OnboardingFinish.START_RECORDING) navigator.open(AppRoute.StartRecording)
+                        onboarded = true
+                    }
                 } else {
                     Scaffold(
                         containerColor = SleepGuardTheme.palette.bgPrimary,
@@ -80,6 +105,7 @@ class MainActivity : ComponentActivity() {
                             graph = graph,
                             onStartNight = { startNight(graph, it) },
                             onOpenSettings = ::openAppSettings,
+                            onOpenBatterySettings = ::openBatterySettings,
                             modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
                         )
                     }
@@ -102,6 +128,31 @@ class MainActivity : ComponentActivity() {
 
     private fun openAppSettings() {
         startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
+    }
+
+    /** Onboarding when it [shows]; otherwise (the flag still being read) the bare background, so nothing flashes by. */
+    @Composable
+    private fun Onboarding(graph: AppGraph, shows: Boolean, onFinished: (OnboardingFinish) -> Unit) {
+        Box(Modifier.fillMaxSize().background(SleepGuardTheme.palette.bgPrimary).safeDrawingPadding()) {
+            if (shows) {
+                OnboardingRoute(
+                    viewModel { graph.onboardingViewModel() },
+                    appName = stringResource(R.string.app_name),
+                    permissions = NightPermissions.onboarding,
+                    onOpenBatterySettings = ::openBatterySettings,
+                    onFinished = onFinished
+                )
+            }
+        }
+    }
+
+    /** The system's list of apps it may stop in the background; the app's own settings where a maker dropped it. */
+    private fun openBatterySettings() {
+        try {
+            startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        } catch (_: ActivityNotFoundException) {
+            openAppSettings()
+        }
     }
 
     private fun linkIn(intent: Intent): AppRoute? =

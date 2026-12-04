@@ -28,6 +28,7 @@ import com.dardan.sleepguard.feature.statistics.CalendarRoute
 import com.dardan.sleepguard.feature.statistics.LastSevenNightsRoute
 import com.dardan.sleepguard.feature.statistics.StatisticsRoute
 import com.dardan.sleepguard.feature.statistics.TrendsRoute
+import com.dardan.sleepguard.platform.NightPermissions
 
 /**
  * Shows the selected tab's stack. Every tab's entries stay decorated while
@@ -41,6 +42,7 @@ fun AppNavDisplay(
     graph: AppGraph,
     onStartNight: (delayMinutes: Int) -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenBatterySettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val provider = entryProvider<NavKey> {
@@ -57,12 +59,14 @@ fun AppNavDisplay(
             PrestartRoute(
                 viewModel { graph.prestartViewModel() },
                 appName = stringResource(R.string.app_name),
+                permissions = NightPermissions.night,
                 onStartNight = {
                     navigator.back()
                     onStartNight(it)
                 },
                 onCancel = navigator::back,
-                onOpenSettings = onOpenSettings
+                onOpenSettings = onOpenSettings,
+                onOpenBatterySettings = onOpenBatterySettings
             )
         }
         entry<TrendsKey> { TrendsRoute(viewModel { graph.trendsViewModel() }, onBack = navigator::back) }
@@ -89,7 +93,8 @@ fun AppNavDisplay(
             SettingsRoute(
                 viewModel { graph.settingsViewModel() },
                 version = BuildConfig.VERSION_NAME,
-                onOpenSystemSettings = onOpenSettings
+                onOpenSystemSettings = onOpenSettings,
+                onOpenBatterySettings = onOpenBatterySettings
             )
         }
         entry<NightDetailKey> { key ->

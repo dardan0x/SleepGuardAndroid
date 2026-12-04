@@ -1,6 +1,7 @@
 package com.dardan.sleepguard.feature.recording
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,6 +23,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -32,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import com.dardan.sleepguard.core.designsystem.Radii
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
+import com.dardan.sleepguard.core.designsystem.StartRecordingButton
 import com.dardan.sleepguard.core.domain.recording.RecordingDelay
 
 /** What the prestart asks for. The app maps [onCancel] and [onOpenSettings]; the rest go to the ViewModel. */
@@ -41,10 +45,11 @@ internal class PrestartActions(
     val onCancel: () -> Unit,
     val onStartAnyway: () -> Unit,
     val onOpenSettings: () -> Unit,
+    val onOpenBatterySettings: () -> Unit,
     val onAlertDismissed: () -> Unit
 )
 
-/** Before a night: what to expect, two tips, the start delay, then Start and Cancel at the bottom. */
+/** Before a night: what to expect, the tips, the start delay, then Start and Cancel at the bottom. */
 @Composable
 internal fun PrestartScreen(state: PrestartUiState, appName: String, actions: PrestartActions) {
     val palette = SleepGuardTheme.palette
@@ -54,14 +59,14 @@ internal fun PrestartScreen(state: PrestartUiState, appName: String, actions: Pr
             verticalArrangement = Arrangement.spacedBy(Spacing.xl)
         ) {
             PrestartHeader()
-            PrestartTips()
+            PrestartTips(state.batteryRestricted, actions.onOpenBatterySettings)
             DelayOptions(state.delayMinutes, actions.onDelaySelected)
         }
         Column(
             Modifier.padding(horizontal = Spacing.xl).navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            StartRecordingButton(onClick = actions.onStart)
+            StartRecordingButton(stringResource(R.string.recording_action_start), onClick = actions.onStart)
             TextButton(onClick = actions.onCancel) {
                 Text(
                     stringResource(R.string.recording_action_cancel),
@@ -104,23 +109,34 @@ private fun PrestartHeader() {
     }
 }
 
-/** Keep the phone close, stay plugged in. */
+/** Keep the phone close, stay plugged in; while the system may stop the app, a tip that opens its battery settings. */
 @Composable
-private fun PrestartTips() {
+private fun PrestartTips(batteryRestricted: Boolean, onOpenBatterySettings: () -> Unit) {
     val palette = SleepGuardTheme.palette
     Column(Modifier.fillMaxWidth().background(palette.bgCard, Radii.card)) {
         TipRow(stringResource(R.string.recording_prestart_tip_phone))
         HorizontalDivider(Modifier.padding(start = 52.dp), color = palette.border)
         TipRow(stringResource(R.string.recording_prestart_tip_plugged_in))
+        if (batteryRestricted) {
+            HorizontalDivider(Modifier.padding(start = 52.dp), color = palette.border)
+            TipRow(
+                stringResource(R.string.recording_prestart_tip_battery),
+                Modifier.clickable(role = Role.Button, onClick = onOpenBatterySettings),
+                palette.accent
+            )
+        }
     }
 }
 
 @Composable
-private fun TipRow(text: String) {
+private fun TipRow(text: String, modifier: Modifier = Modifier, color: Color = SleepGuardTheme.palette.textSecondary) {
     val palette = SleepGuardTheme.palette
-    Row(Modifier.padding(horizontal = Spacing.m, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = Spacing.m, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Box(Modifier.size(8.dp).background(palette.accent, RoundedCornerShape(4.dp)))
-        Text(text, color = palette.textSecondary, fontSize = 16.sp, modifier = Modifier.padding(start = 28.dp))
+        Text(text, color = color, fontSize = 16.sp, modifier = Modifier.padding(start = 28.dp))
     }
 }
 

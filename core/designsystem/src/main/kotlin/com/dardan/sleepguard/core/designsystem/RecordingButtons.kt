@@ -1,4 +1,4 @@
-package com.dardan.sleepguard.feature.recording
+package com.dardan.sleepguard.core.designsystem
 
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -27,14 +27,11 @@ import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.shadow.Shadow
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.dardan.sleepguard.core.designsystem.Radii
-import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 
 /** The large glowing card button behind Start and Stop: the brand's recording red around a card face. */
 @Composable
@@ -61,8 +58,9 @@ private fun RecordingActionButton(
     )
 }
 
+/** Start a night: the recording dot pulses beside [label]. On the prestart and the onboarding's last page. */
 @Composable
-internal fun StartRecordingButton(onClick: () -> Unit) {
+public fun StartRecordingButton(label: String, onClick: () -> Unit) {
     val palette = SleepGuardTheme.palette
     val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
         initialValue = 1f,
@@ -76,7 +74,7 @@ internal fun StartRecordingButton(onClick: () -> Unit) {
             Box(Modifier.size(10.dp).background(palette.destructive, CircleShape))
         }
         Text(
-            stringResource(R.string.recording_action_start),
+            label,
             color = palette.textPrimary,
             fontSize = 17.sp,
             fontWeight = FontWeight.SemiBold
@@ -84,13 +82,14 @@ internal fun StartRecordingButton(onClick: () -> Unit) {
     }
 }
 
+/** Stop the night: a square beside [label], dimmed while [enabled] is false. */
 @Composable
-internal fun StopRecordingButton(enabled: Boolean, onClick: () -> Unit) {
+public fun StopRecordingButton(label: String, enabled: Boolean, onClick: () -> Unit) {
     val palette = SleepGuardTheme.palette
     RecordingActionButton(height = 52.dp, enabled = enabled, onClick = onClick) {
         Box(Modifier.size(12.dp).background(palette.destructive, RoundedCornerShape(3.dp)))
         Text(
-            stringResource(R.string.recording_action_stop),
+            label,
             color = palette.textPrimary.copy(alpha = if (enabled) 1f else DISABLED_ALPHA),
             fontSize = 17.sp,
             fontWeight = FontWeight.SemiBold
