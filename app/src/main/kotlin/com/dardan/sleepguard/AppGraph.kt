@@ -3,6 +3,7 @@ package com.dardan.sleepguard
 import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
+import com.dardan.sleepguard.core.domain.onboarding.OnboardingPages
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
 import com.dardan.sleepguard.core.domain.storage.StorageSweeper
 import com.dardan.sleepguard.core.domain.usecase.CommitNightUseCase
@@ -14,6 +15,7 @@ import com.dardan.sleepguard.core.domain.usecase.SweepStorageUseCase
 import com.dardan.sleepguard.feature.history.HistoryViewModel
 import com.dardan.sleepguard.feature.nightdetail.NightDetailViewModel
 import com.dardan.sleepguard.feature.nightdetail.PlayerViewModel
+import com.dardan.sleepguard.feature.onboarding.OnboardingViewModel
 import com.dardan.sleepguard.feature.recording.BedsideClockViewModel
 import com.dardan.sleepguard.feature.recording.CountdownViewModel
 import com.dardan.sleepguard.feature.recording.PrestartViewModel
@@ -97,6 +99,10 @@ class AppGraph(
 
     fun settingsViewModel(): SettingsViewModel =
         SettingsViewModel(infrastructure.preferences, infrastructure.nights, deleteNights)
+
+    /** No Health page until Health Connect arrives (F13). */
+    fun onboardingViewModel(): OnboardingViewModel =
+        OnboardingViewModel(OnboardingPages(hasHealth = false), infrastructure.preferences)
 
     fun prestartViewModel(): PrestartViewModel =
         PrestartViewModel(infrastructure.isCharging, infrastructure.preferences)

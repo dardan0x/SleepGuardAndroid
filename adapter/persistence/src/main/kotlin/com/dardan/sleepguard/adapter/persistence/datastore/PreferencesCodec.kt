@@ -22,6 +22,7 @@ internal object PreferencesCodec {
     val LIMIT_DAYS = booleanPreferencesKey("limitDaysEnabled")
     val MAX_DAYS = intPreferencesKey("maxDays")
     val RECORDING_DELAY = intPreferencesKey("recordingDelayMinutes")
+    val HAS_COMPLETED_ONBOARDING = booleanPreferencesKey("hasCompletedOnboarding")
 
     private val fallback = SleepPreferences()
 
@@ -33,7 +34,8 @@ internal object PreferencesCodec {
         storageLimitMegabytes = stored[STORAGE_LIMIT_MB]?.takeIf { it > 0 } ?: fallback.storageLimitMegabytes,
         limitDays = stored[LIMIT_DAYS] ?: fallback.limitDays,
         maxDays = stored[MAX_DAYS]?.takeIf { it > 0 } ?: fallback.maxDays,
-        recordingDelayMinutes = RecordingDelay.valid(stored[RECORDING_DELAY] ?: fallback.recordingDelayMinutes)
+        recordingDelayMinutes = RecordingDelay.valid(stored[RECORDING_DELAY] ?: fallback.recordingDelayMinutes),
+        hasCompletedOnboarding = stored[HAS_COMPLETED_ONBOARDING] ?: fallback.hasCompletedOnboarding
     )
 
     fun write(preferences: SleepPreferences, into: MutablePreferences) {
@@ -44,6 +46,7 @@ internal object PreferencesCodec {
         into[LIMIT_DAYS] = preferences.limitDays
         into[MAX_DAYS] = preferences.maxDays
         into[RECORDING_DELAY] = preferences.recordingDelayMinutes
+        into[HAS_COMPLETED_ONBOARDING] = preferences.hasCompletedOnboarding
     }
 
     /** SleepCore's raw values. */

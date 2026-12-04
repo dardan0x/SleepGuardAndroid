@@ -16,7 +16,9 @@ public data class SleepPreferences(
     val limitDays: Boolean = true,
     val maxDays: Int = StorageLimits.DEFAULT_DAYS,
     /** The last start delay chosen, offered first on the next night. One of [RecordingDelay.options]. */
-    val recordingDelayMinutes: Int = 0
+    val recordingDelayMinutes: Int = 0,
+    /** The first-launch onboarding was finished. */
+    val hasCompletedOnboarding: Boolean = false
 ) {
     init {
         require(recordingDelayMinutes in RecordingDelay.options) { "A delay is one of the options" }
