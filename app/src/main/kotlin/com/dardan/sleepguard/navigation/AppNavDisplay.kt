@@ -93,6 +93,7 @@ fun AppNavDisplay(
             SettingsRoute(
                 viewModel { graph.settingsViewModel() },
                 version = BuildConfig.VERSION_NAME,
+                healthAccess = graph.brand.health?.requestAccess,
                 onOpenSystemSettings = onOpenSettings,
                 onOpenBatterySettings = onOpenBatterySettings
             )

@@ -3,7 +3,10 @@ package com.dardan.sleepguard.feature.settings
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.PowerManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -14,15 +17,21 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
  * are checked each time the screen resumes (the user may have changed them in the system's
  * settings). [version] is the app's; [onOpenSystemSettings] and [onOpenBatterySettings] go out
  * to the app, which opens the app's system settings or the battery-optimisation list.
+ * [healthAccess] is Health Connect's screen asking for access (`null` in an app without it).
  */
 @Composable
 public fun SettingsRoute(
     viewModel: SettingsViewModel,
     version: String,
+    healthAccess: ActivityResultContract<Unit, Boolean>?,
     onOpenSystemSettings: () -> Unit,
     onOpenBatterySettings: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val requestHealth = healthAccess?.let { rememberLauncherForActivityResult(it, viewModel::onHealthAccessResult) }
+    LaunchedEffect(state.askingHealth) {
+        if (state.askingHealth != null) requestHealth?.launch(Unit)
+    }
     val context = LocalContext.current
     LifecycleResumeEffect(context) {
         viewModel.onAccessChecked(
@@ -45,6 +54,7 @@ public fun SettingsRoute(
             onStorageLimitSelected = viewModel::onStorageLimitSelected,
             onLimitDaysChanged = viewModel::onLimitDaysChanged,
             onMaxDaysSelected = viewModel::onMaxDaysSelected,
+            onHealthSettingChanged = viewModel::onHealthSettingChanged,
             onOpenSystemSettings = onOpenSystemSettings,
             onOpenBatterySettings = onOpenBatterySettings,
             onDeleteAllRequested = viewModel::onDeleteAllRequested,

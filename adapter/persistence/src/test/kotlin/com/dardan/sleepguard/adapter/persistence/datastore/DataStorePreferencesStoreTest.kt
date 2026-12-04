@@ -3,6 +3,7 @@ package com.dardan.sleepguard.adapter.persistence.datastore
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
@@ -56,7 +57,9 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
                 sensitivity = DetectionSensitivity.HIGH,
                 storageLimitMegabytes = 250,
                 recordingDelayMinutes = 30,
-                hasCompletedOnboarding = true
+                hasCompletedOnboarding = true,
+                syncToHealth = true,
+                enhancedSleepTracking = true
             )
         }
         val stored = dataStore.data.first()
@@ -64,5 +67,7 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
         assertEquals(250, stored[PreferencesCodec.STORAGE_LIMIT_MB])
         assertEquals(30, stored[PreferencesCodec.RECORDING_DELAY])
         assertEquals(true, stored[PreferencesCodec.HAS_COMPLETED_ONBOARDING])
+        assertEquals(true, stored[booleanPreferencesKey("syncToHealthKit")])
+        assertEquals(true, stored[booleanPreferencesKey("enhancedSleepTracking")])
     }
 }

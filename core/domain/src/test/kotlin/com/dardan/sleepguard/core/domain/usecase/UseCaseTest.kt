@@ -6,8 +6,11 @@ import com.dardan.sleepguard.core.domain.rules.SaveRules
 import com.dardan.sleepguard.core.domain.rules.SleepScore
 import com.dardan.sleepguard.core.domain.rules.SleepScoreConfig
 import com.dardan.sleepguard.core.domain.rules.summary
+import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
+import com.dardan.sleepguard.core.testing.FakeHealthStore
 import com.dardan.sleepguard.core.testing.FakeNightRepository
+import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 import com.dardan.sleepguard.core.testing.Sample
 import java.io.IOException
@@ -78,11 +81,14 @@ class LoadNightDetailUseCaseTest {
 
 class CommitNightUseCaseTest {
     private val checkpoints = FakeRecordingCheckpointStore(Sample.night())
+    private val preferences = FakePreferencesStore(SleepPreferences(syncToHealth = true))
+    private val health = FakeHealthStore(writable = true)
 
     @Test
     fun `a night shorter than the save rule is refused, not stored, and keeps its checkpoint`() = runTest {
         val nights = FakeNightRepository()
-        val commit = CommitNightUseCase(nights, checkpoints, SaveRules(minimumDuration = 30.minutes))
+        val commit =
+            CommitNightUseCase(nights, checkpoints, preferences, health, SaveRules(minimumDuration = 30.minutes))
 
         val result = commit(Sample.night(hours = 0.25))
 
@@ -97,7 +103,7 @@ class CommitNightUseCaseTest {
             val nights = FakeNightRepository()
             val recorded = Sample.night(events = listOf(Sample.event(0.seconds)))
 
-            val result = CommitNightUseCase(nights, checkpoints)(recorded)
+            val result = CommitNightUseCase(nights, checkpoints, preferences, health = null)(recorded)
 
             assertEquals(CommitNightUseCase.Result.SAVED, result)
             assertEquals(listOf(recorded.summary()), nights.observeSummaries().first())
@@ -109,7 +115,46 @@ class CommitNightUseCaseTest {
     fun `a failed save keeps the checkpoint`() = runTest {
         val nights = FakeNightRepository().apply { failure = IOException("disk") }
 
-        assertFailsWith<IOException> { CommitNightUseCase(nights, checkpoints)(Sample.night()) }
+        assertFailsWith<IOException> { CommitNightUseCase(nights, checkpoints, preferences, health)(Sample.night()) }
         assertEquals(0, checkpoints.clears)
+        assertEquals(emptyMap(), health.written)
+    }
+
+    @Test
+    fun `a saved night is written to the health store when the user syncs to it`() = runTest {
+        val nights = FakeNightRepository()
+        val recorded = Sample.night(events = listOf(Sample.event(0.seconds)))
+
+        val result = CommitNightUseCase(nights, checkpoints, preferences, health)(recorded)
+
+        assertEquals(CommitNightUseCase.Result.SAVED, result)
+        assertEquals(recorded to recorded.summary(), health.written[recorded.id.value])
+    }
+
+    @Test
+    fun `nothing is written when the user doesn't sync, or took writing back`() = runTest {
+        val notSyncing = FakePreferencesStore(SleepPreferences(syncToHealth = false))
+        val refused = FakeHealthStore(writable = false)
+
+        val first = CommitNightUseCase(FakeNightRepository(), checkpoints, notSyncing, health)(Sample.night())
+        val second = CommitNightUseCase(FakeNightRepository(), checkpoints, preferences, refused)(Sample.night())
+
+        assertEquals(CommitNightUseCase.Result.SAVED, first)
+        assertEquals(CommitNightUseCase.Result.SAVED, second)
+        assertEquals(emptyMap(), health.written)
+        assertEquals(emptyMap(), refused.written)
+    }
+
+    @Test
+    fun `a health store that fails keeps the night saved and its checkpoint cleared`() = runTest {
+        val nights = FakeNightRepository()
+        health.failure = IOException("Health Connect")
+        val recorded = Sample.night()
+
+        val result = CommitNightUseCase(nights, checkpoints, preferences, health)(recorded)
+
+        assertEquals(CommitNightUseCase.Result.SAVED_NOT_IN_HEALTH, result)
+        assertEquals(listOf(recorded.summary()), nights.observeSummaries().first())
+        assertNull(checkpoints.night)
     }
 }

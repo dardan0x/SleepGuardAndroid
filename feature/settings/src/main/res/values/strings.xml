@@ -30,6 +30,10 @@
         <item quantity="one">%d day</item>
         <item quantity="other">%d days</item>
     </plurals>
+    <string name="settings_sync_health">Sync to Health Connect</string>
+    <string name="settings_enhanced_sleep_tracking">Enhanced Sleep Tracking</string>
+    <string name="settings_health_unavailable_title">Health Connect Unavailable</string>
+    <string name="settings_health_unavailable_message">Health Connect isn\'t available on this phone. Install or update it from Google Play, then try again.</string>
     <string name="settings_delete_all">Delete All Recordings</string>
     <string name="settings_delete_all_confirm_title">Delete All Recordings?</string>
     <string name="settings_delete_all_confirm_message">This will permanently delete all sleep sessions and sound events. This action cannot be undone.</string>

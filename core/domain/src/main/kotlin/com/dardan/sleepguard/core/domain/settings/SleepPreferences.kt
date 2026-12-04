@@ -5,8 +5,8 @@ import com.dardan.sleepguard.core.domain.recording.RecordingDelay
 
 /**
  * The user's settings that the app has a feature for, with their defaults in one place
- * (SleepCore's `SleepPreferences`; its other fields arrive with their features: Health
- * sync in F13, the Snore Interrupter in F14, the briefing and profile in F15).
+ * (SleepCore's `SleepPreferences`, plus SleepGuard's `enhancedSleepTracking`; its other fields
+ * arrive with their features: the Snore Interrupter in F14, the briefing and profile in F15).
  */
 public data class SleepPreferences(
     val sensitivity: DetectionSensitivity = DetectionSensitivity.MEDIUM,
@@ -18,7 +18,11 @@ public data class SleepPreferences(
     /** The last start delay chosen, offered first on the next night. One of [RecordingDelay.options]. */
     val recordingDelayMinutes: Int = 0,
     /** The first-launch onboarding was finished. */
-    val hasCompletedOnboarding: Boolean = false
+    val hasCompletedOnboarding: Boolean = false,
+    /** Write each saved night to the health store (brands that have one). */
+    val syncToHealth: Boolean = false,
+    /** Read a wearable's sleep stages from the health store into the night (brands that have one). */
+    val enhancedSleepTracking: Boolean = false
 ) {
     init {
         require(recordingDelayMinutes in RecordingDelay.options) { "A delay is one of the options" }

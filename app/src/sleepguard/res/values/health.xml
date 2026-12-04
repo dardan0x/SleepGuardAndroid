@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The privacy screen Health Connect opens from its permission screen. %1$s: the app's name. -->
+    <string name="health_privacy_title">%1$s and Health Connect</string>
+    <string name="health_privacy_body">%1$s writes each night you save to Health Connect as a sleep session, with its snoring in the notes. It reads the sleep stages a wearable recorded during your nights, to show them and score the night. You turn each on or off in %1$s\'s Settings.\n\nYour health data never leaves your phone: %1$s has no internet access, and shares nothing with anyone.</string>
+    <string name="health_privacy_close">Close</string>
+</resources>

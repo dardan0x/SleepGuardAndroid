@@ -2,8 +2,11 @@ package com.dardan.sleepguard.feature.recording
 
 import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
+import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.domain.usecase.CommitNightUseCase
+import com.dardan.sleepguard.core.testing.FakeHealthStore
 import com.dardan.sleepguard.core.testing.FakeNightRepository
+import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.MainDispatcherRule
 import com.dardan.sleepguard.core.testing.Sample
 import java.io.IOException
@@ -21,6 +24,8 @@ class SessionSummaryViewModelTest {
     val main = MainDispatcherRule()
 
     private val nights = FakeNightRepository()
+    private val preferences = FakePreferencesStore(SleepPreferences(syncToHealth = true))
+    private val health = FakeHealthStore(writable = true)
 
     private fun TestScope.summary(night: Night): Pair<RecorderHarness, SessionSummaryViewModel> {
         val harness = RecorderHarness(this)
@@ -28,7 +33,7 @@ class SessionSummaryViewModelTest {
         val viewModel = SessionSummaryViewModel(
             night,
             harness.recorder,
-            CommitNightUseCase(nights, harness.checkpoints),
+            CommitNightUseCase(nights, harness.checkpoints, preferences, health),
             harness.discard
         )
         return harness to viewModel
@@ -41,6 +46,17 @@ class SessionSummaryViewModelTest {
         viewModel.onSave()
         assertEquals(listOf(night.id), nights.observeSummaries().first().map { it.id })
         assertEquals(NightRecorder.State.Idle, harness.recorder.state.value)
+    }
+
+    @Test
+    fun `a night Health Connect refuses is still saved, and the summary ends without an alert`() = runTest {
+        health.failure = IOException("Health Connect")
+        val night = Sample.night(hours = 8.0)
+        val (harness, viewModel) = summary(night)
+        viewModel.onSave()
+        assertEquals(listOf(night.id), nights.observeSummaries().first().map { it.id })
+        assertEquals(NightRecorder.State.Idle, harness.recorder.state.value)
+        assertEquals(null, viewModel.uiState.value.alert)
     }
 
     @Test

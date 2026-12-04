@@ -4,6 +4,7 @@ import android.content.pm.PackageManager
 import android.os.PowerManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -16,15 +17,17 @@ import com.dardan.sleepguard.core.domain.onboarding.OnboardingPage
 /**
  * The onboarding, connected to its ViewModel and the system. [permissions] are the system
  * permissions the app's permission pages ask for (the app knows which this Android version
- * has). Each, and background battery use, is checked every time the screen resumes (the user
- * may have changed them in the system's settings). [onOpenBatterySettings] and [onFinished]
- * go out to the app; [onFinished] leaves onboarding.
+ * has); [healthAccess] is the health store's own screen asking for access (`null` in an app
+ * without one). Each, and background battery use, is checked every time the screen resumes
+ * (the user may have changed them in the system's settings). [onOpenBatterySettings] and
+ * [onFinished] go out to the app; [onFinished] leaves onboarding.
  */
 @Composable
 public fun OnboardingRoute(
     viewModel: OnboardingViewModel,
     appName: String,
     permissions: Map<OnboardingPage, String>,
+    healthAccess: ActivityResultContract<Unit, Boolean>?,
     onOpenBatterySettings: () -> Unit,
     onFinished: (OnboardingFinish) -> Unit
 ) {
@@ -42,6 +45,7 @@ public fun OnboardingRoute(
             OnboardingPage.BATTERY,
             power.isIgnoringBatteryOptimizations(context.packageName)
         )
+        viewModel.onCheckHealth()
         onPauseOrDispose {}
     }
     val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -51,6 +55,12 @@ public fun OnboardingRoute(
     val asking = state.page.takeIf { state.permission(it) == OnboardingPermission.REQUESTING }?.let(permissions::get)
     LaunchedEffect(asking) {
         asking?.let(request::launch)
+    }
+    val requestHealth = healthAccess?.let { rememberLauncherForActivityResult(it, viewModel::onPermissionResult) }
+    val askingHealth = state.page == OnboardingPage.HEALTH &&
+        state.permission(OnboardingPage.HEALTH) == OnboardingPermission.REQUESTING
+    LaunchedEffect(askingHealth) {
+        if (askingHealth) requestHealth?.launch(Unit)
     }
     // The system's Back goes a page back; from the first page it leaves the app.
     BackHandler(enabled = state.page != state.pages.first(), onBack = viewModel::onBack)

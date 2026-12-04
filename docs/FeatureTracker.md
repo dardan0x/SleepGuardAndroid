@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F13 — Health Connect |
-| Task | F13-T1 — Nights out to Health Connect |
-| Branch | `feature/f13/t1-health-write` (local, off `feature/f13-health-connect`) |
+| Task | F13-T2 — Sleep stages in, and the stages card |
+| Branch | `feature/f13/t2-health-stages` (local, off `feature/f13-health-connect`) |
 | Step | `building` |
-| Next action | `HealthStore` port and fake; the Health preferences; `:adapter:health`; the brand capability; writing on save; onboarding page and Settings switches (tracker criteria) |
+| Next action | Read stages from Health Connect when a night opens (Enhanced Sleep Tracking on), save and rescore; the night detail's stages card (tracker criteria) |
 
 ---
 
@@ -31,12 +31,12 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 21 |
-| Tasks Done | 19 |
+| Tasks Done | 20 |
 | Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 1 |
+| Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **90%** |
+| **Progress** | **95%** |
 
 F14–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -57,7 +57,7 @@ F14–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F10 | Clip playback | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f10-clip-playback.md) |
 | F11 | Settings and storage limits | P1 | Done | 3/3 | ██████████ 100% | [tracker](trackers/f11-settings-storage.md) |
 | F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
-| F13 | Health Connect | P1 | In Progress | 0/2 | ░░░░░░░░░░ 0% | [tracker](trackers/f13-health-connect.md) |
+| F13 | Health Connect | P1 | In Progress | 1/2 | █████░░░░░ 50% | [tracker](trackers/f13-health-connect.md) |
 
 ## Activity Log
 
@@ -65,6 +65,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F13-T2 | Started | Branch `feature/f13/t2-health-stages` |
+| 2026-12-04 | F13-T1 | Completed | Nights written to Health Connect after the save; `:adapter:health` (SleepGuard only); onboarding's Health page and Settings' two switches; privacy screen (ADR 0015); screen ViewModels exempt from detekt's function count (ADR 0016, owner); `assemble check` green (549 tests); emulator: grant, privacy screen, sessions in Health Connect, Lite without Health |
 | 2026-12-04 | F13 | Started | Feature branch `feature/f13-health-connect`; two tasks (owner): T1 nights out, T2 stages in and the card. SleepGuard only; full iOS parity; a night written as a session with title and notes; `connect-client` 1.1.0 (stable) |
 | 2026-12-04 | F12 | Merged | Pull request #13 |
 | 2026-12-04 | F12-T2 | Completed | Notifications (Android 13+) and Battery pages; battery guidance in Settings and the prestart (no special permission); the Android-version branch in `:app` (`NightPermissions`); system Back goes a page back in onboarding; `assemble check` green; emulator (sleepguard). F12 done, waiting for the GitHub merge |
@@ -120,7 +122,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F13-T1 | F13 | 2026-12-04 | AI |
+| F13-T2 | F13 | 2026-12-04 | AI |
 
 ## Blocked
 
@@ -133,12 +135,13 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F13-T2 | F13 | P1 | Stages in and the card, after F13-T1 |
+| — | — | — | F13-T2 is the last task of F13 |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F13-T1 | Nights out to Health Connect | 2026-12-04 | 1 sitting |
 | F12-T2 | Notifications and battery guidance | 2026-12-04 | 1 sitting |
 | F12-T1 | Onboarding flow | 2026-12-04 | 1 sitting |
 | F11-T3 | Follow-ups | 2026-12-04 | 1 sitting |
