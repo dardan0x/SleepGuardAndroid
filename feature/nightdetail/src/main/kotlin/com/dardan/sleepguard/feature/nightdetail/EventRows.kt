@@ -2,6 +2,7 @@ package com.dardan.sleepguard.feature.nightdetail
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -38,9 +39,9 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** One event (or snoring episode): kind, start time, length. Read as "Snoring, 23:15, 2:30". */
+/** One event (or snoring episode): kind, start time, length; tap to play. Read as "Snoring, 23:15, 2:30". */
 @Composable
-internal fun EventRow(row: EventListRow, zone: ZoneId) {
+internal fun EventRow(row: EventListRow, zone: ZoneId, onPlay: () -> Unit) {
     val palette = SleepGuardTheme.palette
     val locale = LocalConfiguration.current.locales[0]
     val time = remember(row.start, zone, locale) {
@@ -52,8 +53,9 @@ internal fun EventRow(row: EventListRow, zone: ZoneId) {
         modifier = Modifier
             .fillMaxWidth()
             .background(palette.bgCard, Radii.card)
-            .padding(horizontal = Spacing.m, vertical = 14.dp)
-            .clearAndSetSemantics { contentDescription = "$kind, $time, $length" },
+            .clickable(onClickLabel = stringResource(R.string.nightdetail_play_event), onClick = onPlay)
+            .clearAndSetSemantics { contentDescription = "$kind, $time, $length" }
+            .padding(horizontal = Spacing.m, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -92,7 +94,7 @@ internal fun Palette.eventColor(category: SoundCategory, intensity: SnoreIntensi
 }
 
 @get:StringRes
-private val SoundCategory.label: Int
+internal val SoundCategory.label: Int
     get() = when (this) {
         SoundCategory.SNORING -> R.string.nightdetail_kind_snoring
         SoundCategory.SLEEP_TALKING -> R.string.nightdetail_kind_sleep_talking

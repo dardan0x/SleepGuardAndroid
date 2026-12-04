@@ -25,6 +25,7 @@ import com.dardan.sleepguard.core.designsystem.MessageAction
 import com.dardan.sleepguard.core.designsystem.MessageState
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
+import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.rules.EventFilter
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -37,6 +38,7 @@ internal fun NightDetailScreen(
     onBack: () -> Unit,
     onRetry: () -> Unit,
     onFilterSelected: (EventFilter) -> Unit,
+    onPlayEvent: (NightEventId) -> Unit = {},
     zone: ZoneId = ZoneId.systemDefault()
 ) {
     val locale = LocalConfiguration.current.locales[0]
@@ -62,13 +64,18 @@ internal fun NightDetailScreen(
                 action = MessageAction(stringResource(R.string.nightdetail_try_again), onRetry)
             )
 
-            is NightDetailUiState.Loaded -> LoadedNight(state, onFilterSelected, zone)
+            is NightDetailUiState.Loaded -> LoadedNight(state, onFilterSelected, onPlayEvent, zone)
         }
     }
 }
 
 @Composable
-private fun LoadedNight(state: NightDetailUiState.Loaded, onFilterSelected: (EventFilter) -> Unit, zone: ZoneId) {
+private fun LoadedNight(
+    state: NightDetailUiState.Loaded,
+    onFilterSelected: (EventFilter) -> Unit,
+    onPlayEvent: (NightEventId) -> Unit,
+    zone: ZoneId
+) {
     LazyColumn(
         contentPadding = PaddingValues(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.s)
@@ -86,6 +93,6 @@ private fun LoadedNight(state: NightDetailUiState.Loaded, onFilterSelected: (Eve
                 modifier = Modifier.padding(top = Spacing.m).semantics { heading() }
             )
         }
-        items(state.rows, key = { it.id.value }) { row -> EventRow(row, zone) }
+        items(state.rows, key = { it.id.value }) { row -> EventRow(row, zone) { onPlayEvent(row.id) } }
     }
 }

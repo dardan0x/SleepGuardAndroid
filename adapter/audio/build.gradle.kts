@@ -9,4 +9,5 @@ android {
 dependencies {
     implementation(projects.core.domain)
     implementation(libs.litert)
+    implementation(libs.media3.exoplayer)
 }
