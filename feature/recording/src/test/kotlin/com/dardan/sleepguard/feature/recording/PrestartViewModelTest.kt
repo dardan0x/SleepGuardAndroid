@@ -1,13 +1,24 @@
 package com.dardan.sleepguard.feature.recording
 
+import com.dardan.sleepguard.core.domain.settings.SleepPreferences
+import com.dardan.sleepguard.core.testing.FakePreferencesStore
+import com.dardan.sleepguard.core.testing.MainDispatcherRule
+import java.io.IOException
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.junit.Rule
 import org.junit.Test
 
 class PrestartViewModelTest {
+    @get:Rule
+    val main = MainDispatcherRule()
+
     private var charging = true
-    private val viewModel = PrestartViewModel(isCharging = { charging })
+    private val preferences = FakePreferencesStore()
+
+    // Lazy: built inside the test, after the rule has replaced Dispatchers.Main.
+    private val viewModel by lazy { PrestartViewModel(isCharging = { charging }, preferences = preferences) }
 
     @Test
     fun `start asks for the permissions, then starts with the chosen delay`() {
@@ -47,5 +58,26 @@ class PrestartViewModelTest {
     fun `a delay that isn't an option is off`() {
         viewModel.onDelaySelected(7)
         assertEquals(0, viewModel.uiState.value.delayMinutes)
+    }
+
+    @Test
+    fun `the last delay chosen is offered first`() {
+        preferences.current.value = SleepPreferences(recordingDelayMinutes = 45)
+        assertEquals(45, viewModel.uiState.value.delayMinutes)
+    }
+
+    @Test
+    fun `a chosen delay is remembered`() {
+        viewModel.onDelaySelected(15)
+        assertEquals(15, preferences.current.value.recordingDelayMinutes)
+    }
+
+    @Test
+    fun `a delay that can't be remembered is still tonight's`() {
+        preferences.failure = IOException("disk full")
+        viewModel.onDelaySelected(60)
+        viewModel.onStartAnyway()
+        assertEquals(60, viewModel.uiState.value.startWithDelay)
+        assertEquals(0, preferences.current.value.recordingDelayMinutes)
     }
 }

@@ -1,6 +1,7 @@
 package com.dardan.sleepguard.core.domain.settings
 
 import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
+import com.dardan.sleepguard.core.domain.recording.RecordingDelay
 
 /**
  * The user's settings that the app has a feature for, with their defaults in one place
@@ -13,9 +14,12 @@ public data class SleepPreferences(
     val limitStorage: Boolean = true,
     val storageLimitMegabytes: Int = StorageLimits.DEFAULT_MEGABYTES,
     val limitDays: Boolean = true,
-    val maxDays: Int = StorageLimits.DEFAULT_DAYS
+    val maxDays: Int = StorageLimits.DEFAULT_DAYS,
+    /** The last start delay chosen, offered first on the next night. One of [RecordingDelay.options]. */
+    val recordingDelayMinutes: Int = 0
 ) {
     init {
+        require(recordingDelayMinutes in RecordingDelay.options) { "A delay is one of the options" }
         require(storageLimitMegabytes > 0) { "A storage limit is positive" }
         require(maxDays > 0) { "A day limit is positive" }
     }
