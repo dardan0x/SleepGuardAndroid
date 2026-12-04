@@ -9,6 +9,7 @@ import com.dardan.sleepguard.core.domain.port.ClipFileStore
 import com.dardan.sleepguard.core.domain.port.ClipPlayer
 import com.dardan.sleepguard.core.domain.port.ClipWaveformSource
 import com.dardan.sleepguard.core.domain.port.NightRepository
+import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
 import kotlinx.coroutines.Dispatchers
 
@@ -17,6 +18,7 @@ class Infrastructure(
     val nights: NightRepository,
     val clips: ClipFileStore,
     val checkpoints: RecordingCheckpointStore,
+    val preferences: PreferencesStore,
     /** A microphone for one night. */
     val newCapture: () -> AudioCapture,
     /** Plugged in or full. */
@@ -40,6 +42,7 @@ class Infrastructure(
                 nights = persistence.nights,
                 clips = persistence.clips,
                 checkpoints = persistence.checkpoints,
+                preferences = persistence.preferences,
                 newCapture = audio::newCapture,
                 isCharging = battery::isCharging,
                 newClipPlayer = audio::newClipPlayer,

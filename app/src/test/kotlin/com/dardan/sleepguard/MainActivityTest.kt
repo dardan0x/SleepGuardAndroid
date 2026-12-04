@@ -28,9 +28,14 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
-/** The real Activity, application and navigation, driven by this brand's deep links and the tab bar. */
+/**
+ * The real Activity, application and navigation, driven by this brand's deep links and the tab
+ * bar, on in-memory ports ([TestApplication]).
+ */
 @RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class)
 class MainActivityTest {
     @get:Rule
     val compose = createEmptyComposeRule()
@@ -87,7 +92,7 @@ class MainActivityTest {
 
     @Test
     fun `tapping an event opens the player sheet over the night, and Close goes back to it`() {
-        val graph = ApplicationProvider.getApplicationContext<SleepGuardApplication>().graph
+        val graph = ApplicationProvider.getApplicationContext<TestApplication>().graph
         val night = Sample.night(events = listOf(Sample.event(at = 600.seconds)))
         runBlocking { graph.commitNight(night) }
         ActivityScenario.launch<MainActivity>(link("night/${night.id.value}")).use {
@@ -107,7 +112,7 @@ class MainActivityTest {
     @Test
     fun `a night under way replaces the tabs, and a link waits until it is over`() {
         val activity = Robolectric.buildActivity(MainActivity::class.java).setup()
-        val recorder = ApplicationProvider.getApplicationContext<SleepGuardApplication>().graph.nightRecorder
+        val recorder = ApplicationProvider.getApplicationContext<TestApplication>().graph.nightRecorder
         recorder.recovered(Sample.night(hours = 7.5))
         compose.onNodeWithText("You slept 7h 30 mins").assertIsDisplayed()
 

@@ -71,3 +71,10 @@ internal data class NightWithEvents(
     @Relation(parentColumns = ["id"], entityColumns = ["night_id"])
     val events: List<NightEventEntity>
 )
+
+/** One row of [NightDao.nightClips]: a night and one of its clip names (`null` when it has none). */
+internal data class NightClipRow(
+    @ColumnInfo(name = "night_id") val nightId: String,
+    @ColumnInfo(name = "start_epoch_ms") val startEpochMs: Long,
+    @ColumnInfo(name = "clip_file_name") val clipFileName: String?
+)

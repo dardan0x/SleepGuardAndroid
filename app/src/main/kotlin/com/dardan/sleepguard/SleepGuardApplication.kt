@@ -5,12 +5,20 @@ import com.dardan.sleepguard.core.domain.common.suspendRunCatching
 import kotlinx.coroutines.launch
 
 /** Holds the composition root for the process. Android-created objects reach it from here. */
-class SleepGuardApplication : Application() {
-    val graph: AppGraph by lazy { AppGraph(Infrastructure.production(this), Brand.configuration) }
+open class SleepGuardApplication : Application() {
+    val graph: AppGraph by lazy { AppGraph(infrastructure(), Brand.configuration) }
+
+    /**
+     * The ports: the adapters. Open only so the Activity's Robolectric tests run the real app on
+     * in-memory fakes, whose reads finish on the main thread the tests wait for.
+     */
+    protected open fun infrastructure(): Infrastructure = Infrastructure.production(this)
 
     override fun onCreate() {
         super.onCreate()
         recoverInterruptedNight()
+        // At launch and whenever the limits or the saved nights change, for the process's life.
+        graph.applicationScope.launch { graph.storageSweeper.run() }
         // Debug builds fill an empty history with sample nights; release builds do nothing.
         SampleNights.seed(graph)
     }

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_permissions">PERMISSIONS</string>
+    <string name="settings_section_detection">DETECTION</string>
+    <string name="settings_section_storage">STORAGE</string>
+    <string name="settings_section_data">DATA</string>
+    <string name="settings_section_about">ABOUT</string>
+    <string name="settings_microphone_access">Microphone Access</string>
+    <string name="settings_microphone_allowed">Allowed</string>
+    <string name="settings_microphone_not_allowed">Not Allowed</string>
+    <string name="settings_sensitivity">Sensitivity</string>
+    <string name="settings_sensitivity_low">Low</string>
+    <string name="settings_sensitivity_medium">Medium</string>
+    <string name="settings_sensitivity_high">High</string>
+    <string name="settings_detect_sleep_talking">Detect Sleep Talking</string>
+    <string name="settings_limit_storage">Limit Storage</string>
+    <string name="settings_limit_storage_description">Automatically delete oldest audio clips when total storage exceeds the limit. Session data is kept.</string>
+    <string name="settings_storage_limit">Max Size</string>
+    <string name="settings_limit_days">Delete Old Audio</string>
+    <string name="settings_limit_days_description">Remove audio clips older than the selected number of days. Session data is kept.</string>
+    <string name="settings_max_days">Max Age</string>
+    <!-- "500 MB" -->
+    <string name="settings_megabytes">%d MB</string>
+    <!-- "30 days" -->
+    <plurals name="settings_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="settings_delete_all">Delete All Recordings</string>
+    <string name="settings_delete_all_confirm_title">Delete All Recordings?</string>
+    <string name="settings_delete_all_confirm_message">This will permanently delete all sleep sessions and sound events. This action cannot be undone.</string>
+    <string name="settings_delete_all_failed_title">Couldn\'t Delete Recordings</string>
+    <string name="settings_delete_all_failed_message">Something went wrong while deleting. Some recordings may still be saved, so you can try again.</string>
+    <string name="settings_save_failed_title">Couldn\'t Save Setting</string>
+    <string name="settings_save_failed_message">The setting couldn\'t be saved. Please try again.</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_action_delete_all">Delete All</string>
+    <string name="settings_action_cancel">Cancel</string>
+    <string name="settings_action_delete">Delete</string>
+    <string name="settings_lower_limit_title">Delete Old Audio?</string>
+    <!-- Not on iOS, which doesn't ask when a limit is turned on. -->
+    <string name="settings_limit_on_message">Turning on the limit will permanently delete old session audio files beyond it. Session summaries are kept.</string>
+    <string name="settings_lower_limit_message">Lowering the limit will permanently delete old session audio files to stay within the new limit. Session summaries are kept.</string>
+    <string name="settings_action_ok">OK</string>
+</resources>

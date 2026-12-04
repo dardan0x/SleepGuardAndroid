@@ -15,6 +15,7 @@ room3 {
 
 dependencies {
     implementation(projects.core.domain)
+    implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.room3.runtime)
     implementation(libs.androidx.sqlite.framework)
     ksp(libs.androidx.room3.compiler)

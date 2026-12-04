@@ -52,6 +52,7 @@ dependencies {
     implementation(projects.feature.nightdetail)
     implementation(projects.feature.statistics)
     implementation(projects.feature.recording)
+    implementation(projects.feature.settings)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

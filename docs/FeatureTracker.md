@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F10 — Clip playback |
-| Task | F10-T1 — Clip playback |
-| Branch | `feature/f10-clip-playback` (pushed; F10-T1 merged) |
-| Step | `done` |
-| Next action | The owner merges `feature/f10-clip-playback` → `main`; then plan F11 (settings and storage limits) |
+| Feature | F11 — Settings and storage limits |
+| Task | — (F11 done) |
+| Branch | `feature/f11-settings-storage` (pushed) |
+| Step | `awaiting-github-merge` |
+| Next action | Owner opens and merges the pull request `feature/f11-settings-storage` → `main`. Then plan F12 (Roadmap) |
 
 ---
 
@@ -24,21 +24,21 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 11 |
-| Done | 11 |
+| Features (tracked) | 12 |
+| Done | 12 |
 | In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 12 |
-| Tasks Done | 11 |
-| Tasks In Progress | 1 |
+| Total Tasks | 17 |
+| Tasks Done | 17 |
+| Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **92%** |
+| **Progress** | **100%** |
 
-F11–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
+F12–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
 ## Features
 
@@ -55,6 +55,7 @@ F11–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F8 | Statistics | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f8-statistics.md) |
 | F9 | Recording and detection | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f9-recording-detection.md) |
 | F10 | Clip playback | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f10-clip-playback.md) |
+| F11 | Settings and storage limits | P1 | Done | 3/3 | ██████████ 100% | [tracker](trackers/f11-settings-storage.md) |
 
 ## Activity Log
 
@@ -62,6 +63,12 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F11-T3 | Completed | Turning a limit on asks first; `MainActivityTest` on in-memory ports (3 clean runs per brand); last recording delay stored and offered first; `assemble check` green; emulator checked. F11 done, waiting for the GitHub merge |
+| 2026-12-04 | F11-T3 | Started | Owner's answers to F11's open questions: ask before turning a limit on, fix the timing-dependent Activity test, remember the delay; old stash dropped |
+| 2026-12-04 | F11-T2 | Completed | Storage sweep: SleepCore's `StoragePlan`/`StorageSweep` ported; clips swept at launch, on limit and night changes, never while recording; lower limits ask first; `assemble check` green; emulator: 100 MB limit took the 7 oldest nights' clips, rows kept. F11 done, waiting for the GitHub merge |
+| 2026-12-04 | F11-T1 | Completed | Preferences (DataStore, iOS keys) read by the recorder; Settings tab for both brands: detection, storage limits, microphone, delete all recordings, version; ADR 0014 (AppGraph exempt from detekt's function count); `assemble check` green; emulator on both brands. Sleep talking now off by default (iOS) |
+| 2026-12-04 | F11 | Started | Feature branch `feature/f11-settings-storage`; two tasks (owner): T1 preferences and the Settings tab, with delete all data; T2 the storage sweep. Both brands. Dashboard task counts corrected (were 12/11) |
+| 2026-12-04 | F10 | Merged | Pull request #11 |
 | 2026-12-04 | F10-T1 | Completed | Tapping an event row opens a player sheet: the episode's clips in order, 15 s skips, waveform seek, enhanced audio (Media3 with a band-pass and boost); `assemble check` green; emulator on both brands with placed clips. Not heard by ear. F10 done, waiting for the GitHub merge |
 | 2026-12-04 | F10 | Started | Feature branch `feature/f10-clip-playback`; one task, F10-T1 |
 | 2026-12-04 | F9 | Merged | Pull request #10 |
@@ -116,12 +123,14 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | F11 | P1 | Settings and storage limits (`Roadmap.md` M3) |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F11-T3 | Follow-ups | 2026-12-04 | 1 sitting |
+| F11-T2 | Storage sweep | 2026-12-04 | 1 sitting |
+| F11-T1 | Preferences and the Settings tab | 2026-12-04 | 1 sitting |
 | F10-T1 | Clip playback | 2026-12-04 | 1 sitting |
 | F9-T2 | Emulator audio | 2026-12-04 | 1 sitting |
 | F9-T1 | Recording and detection | 2026-12-03 | 1 sitting |

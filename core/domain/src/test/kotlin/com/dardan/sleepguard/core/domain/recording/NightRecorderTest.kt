@@ -1,11 +1,14 @@
 package com.dardan.sleepguard.core.domain.recording
 
 import com.dardan.sleepguard.core.domain.model.Night
+import com.dardan.sleepguard.core.domain.model.SoundCategory
 import com.dardan.sleepguard.core.domain.recording.NightRecorder.Phase
 import com.dardan.sleepguard.core.domain.recording.NightRecorder.State
+import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
 import com.dardan.sleepguard.core.testing.FakeAudioCapture
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
+import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 import com.dardan.sleepguard.core.testing.Sample
 import java.time.Clock
@@ -42,12 +45,14 @@ class NightRecorderTest {
         val capture = FakeAudioCapture()
         val checkpoints = FakeRecordingCheckpointStore()
         val clips = FakeClipFileStore()
+        val preferences = FakePreferencesStore()
         val recorder = NightRecorder(
             newCapture = { capture },
             checkpoints = checkpoints,
             discardRecording = DiscardRecordingUseCase(checkpoints, clips),
             dispatcher = StandardTestDispatcher(scope.testScheduler),
-            clock = SchedulerClock(scope)
+            clock = SchedulerClock(scope),
+            preferences = preferences
         )
 
         /** A few readings, 50 ms apart from the night's start: the decimator holds the first back. */
@@ -185,5 +190,24 @@ class NightRecorderTest {
         assertEquals(State.Finished(night), harness.recorder.state.value)
         harness.recorder.finish()
         assertEquals(State.Idle, harness.recorder.state.value)
+    }
+
+    @Test
+    fun `the night detects with the settings stored when it starts`() = runTest {
+        for (sleepTalking in listOf(false, true)) {
+            val harness = Harness(this)
+            harness.preferences.current.value = SleepPreferences(detectSleepTalking = sleepTalking)
+            harness.recorder.begin(delayMinutes = 0)
+            harness.runInService()
+            runCurrent()
+            for (millis in 0L..2_000L step 50) harness.capture.send(reading(millis, db = -40f, speech = 0.8f))
+            runCurrent()
+            harness.recorder.stop(keep = true)
+            runCurrent()
+
+            val night = assertIs<State.Finished>(harness.recorder.state.value).night
+            val talking = night.events.count { it.category == SoundCategory.SLEEP_TALKING }
+            assertEquals(if (sleepTalking) 1 else 0, talking, "sleep talking $sleepTalking")
+        }
     }
 }

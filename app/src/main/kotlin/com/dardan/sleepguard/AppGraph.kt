@@ -4,11 +4,13 @@ import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
+import com.dardan.sleepguard.core.domain.storage.StorageSweeper
 import com.dardan.sleepguard.core.domain.usecase.CommitNightUseCase
 import com.dardan.sleepguard.core.domain.usecase.DeleteNightsUseCase
 import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
 import com.dardan.sleepguard.core.domain.usecase.LoadNightDetailUseCase
 import com.dardan.sleepguard.core.domain.usecase.RecoverInterruptedNightUseCase
+import com.dardan.sleepguard.core.domain.usecase.SweepStorageUseCase
 import com.dardan.sleepguard.feature.history.HistoryViewModel
 import com.dardan.sleepguard.feature.nightdetail.NightDetailViewModel
 import com.dardan.sleepguard.feature.nightdetail.PlayerViewModel
@@ -16,6 +18,7 @@ import com.dardan.sleepguard.feature.recording.BedsideClockViewModel
 import com.dardan.sleepguard.feature.recording.CountdownViewModel
 import com.dardan.sleepguard.feature.recording.PrestartViewModel
 import com.dardan.sleepguard.feature.recording.SessionSummaryViewModel
+import com.dardan.sleepguard.feature.settings.SettingsViewModel
 import com.dardan.sleepguard.feature.statistics.CalendarViewModel
 import com.dardan.sleepguard.feature.statistics.LastSevenNightsViewModel
 import com.dardan.sleepguard.feature.statistics.StatisticsViewModel
@@ -55,8 +58,22 @@ class AppGraph(
             checkpoints = infrastructure.checkpoints,
             discardRecording = discardRecording,
             dispatcher = Dispatchers.Default,
+            clock = clock,
+            preferences = infrastructure.preferences
+        )
+    }
+
+    /** Keeps the clips within the storage limits; `Application` runs it on [applicationScope]. */
+    val storageSweeper: StorageSweeper by lazy {
+        val sweep = SweepStorageUseCase(
+            nights = infrastructure.nights,
+            clips = infrastructure.clips,
+            checkpoints = infrastructure.checkpoints,
+            preferences = infrastructure.preferences,
+            recorder = nightRecorder.state,
             clock = clock
         )
+        StorageSweeper(sweep, infrastructure.preferences, infrastructure.nights, nightRecorder.state)
     }
     private val loadNightDetail by lazy { LoadNightDetailUseCase(infrastructure.nights) }
 
@@ -78,7 +95,11 @@ class AppGraph(
     fun lastSevenNightsViewModel(): LastSevenNightsViewModel =
         LastSevenNightsViewModel(infrastructure.nights, clock.zone)
 
-    fun prestartViewModel(): PrestartViewModel = PrestartViewModel(infrastructure.isCharging)
+    fun settingsViewModel(): SettingsViewModel =
+        SettingsViewModel(infrastructure.preferences, infrastructure.nights, deleteNights)
+
+    fun prestartViewModel(): PrestartViewModel =
+        PrestartViewModel(infrastructure.isCharging, infrastructure.preferences)
 
     fun countdownViewModel(): CountdownViewModel = CountdownViewModel(nightRecorder, clock)
 
