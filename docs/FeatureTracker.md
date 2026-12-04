@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F10 — Clip playback |
-| Task | F10-T1 — Clip playback |
-| Branch | `feature/f10-clip-playback` (pushed; F10-T1 merged) |
-| Step | `done` |
-| Next action | The owner merges `feature/f10-clip-playback` → `main`; then plan F11 (settings and storage limits) |
+| Feature | F11 — Settings and storage limits |
+| Task | F11-T1 — Preferences and the Settings tab |
+| Branch | `feature/f11/t1-settings` (local, off `feature/f11-settings-storage`) |
+| Step | `building` |
+| Next action | Domain first: port `SleepPreferences` and `StorageLimits` with their tests; the `PreferencesStore` port, fake and contract; then the DataStore adapter, `DeleteAllDataUseCase`, `:feature:settings`, the tab and the recorder's wiring (tracker criteria, in order) |
 
 ---
 
@@ -24,21 +24,21 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 11 |
+| Features (tracked) | 12 |
 | Done | 11 |
-| In Progress | 0 |
+| In Progress | 1 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 12 |
-| Tasks Done | 11 |
+| Total Tasks | 16 |
+| Tasks Done | 14 |
 | Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 0 |
+| Tasks Backlog | 1 |
 | — | — |
-| **Progress** | **92%** |
+| **Progress** | **88%** |
 
-F11–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
+F12–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
 ## Features
 
@@ -55,6 +55,7 @@ F11–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F8 | Statistics | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f8-statistics.md) |
 | F9 | Recording and detection | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f9-recording-detection.md) |
 | F10 | Clip playback | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f10-clip-playback.md) |
+| F11 | Settings and storage limits | P1 | In Progress | 0/2 | ░░░░░░░░░░ 0% | [tracker](trackers/f11-settings-storage.md) |
 
 ## Activity Log
 
@@ -62,6 +63,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F11 | Started | Feature branch `feature/f11-settings-storage`; two tasks (owner): T1 preferences and the Settings tab, with delete all data; T2 the storage sweep. Both brands. Dashboard task counts corrected (were 12/11) |
+| 2026-12-04 | F10 | Merged | Pull request #11 |
 | 2026-12-04 | F10-T1 | Completed | Tapping an event row opens a player sheet: the episode's clips in order, 15 s skips, waveform seek, enhanced audio (Media3 with a band-pass and boost); `assemble check` green; emulator on both brands with placed clips. Not heard by ear. F10 done, waiting for the GitHub merge |
 | 2026-12-04 | F10 | Started | Feature branch `feature/f10-clip-playback`; one task, F10-T1 |
 | 2026-12-04 | F9 | Merged | Pull request #10 |
@@ -104,6 +107,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
+| F11-T1 | F11 | 2026-12-04 | AI |
 
 ## Blocked
 
@@ -116,7 +120,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | F11 | P1 | Settings and storage limits (`Roadmap.md` M3) |
+| F11-T2 | F11 | P1 | Storage sweep, after F11-T1 |
 
 ## Completed (last 10)
 
