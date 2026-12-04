@@ -6,6 +6,8 @@ import com.dardan.sleepguard.adapter.audio.AudioAdapters
 import com.dardan.sleepguard.adapter.persistence.PersistenceAdapters
 import com.dardan.sleepguard.core.domain.port.AudioCapture
 import com.dardan.sleepguard.core.domain.port.ClipFileStore
+import com.dardan.sleepguard.core.domain.port.ClipPlayer
+import com.dardan.sleepguard.core.domain.port.ClipWaveformSource
 import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
 import kotlinx.coroutines.Dispatchers
@@ -18,7 +20,10 @@ class Infrastructure(
     /** A microphone for one night. */
     val newCapture: () -> AudioCapture,
     /** Plugged in or full. */
-    val isCharging: () -> Boolean
+    val isCharging: () -> Boolean,
+    /** A clip player for one player sheet (main thread). */
+    val newClipPlayer: () -> ClipPlayer,
+    val waveforms: ClipWaveformSource
 ) {
     companion object {
         fun production(context: Context): Infrastructure {
@@ -36,7 +41,9 @@ class Infrastructure(
                 clips = persistence.clips,
                 checkpoints = persistence.checkpoints,
                 newCapture = audio::newCapture,
-                isCharging = battery::isCharging
+                isCharging = battery::isCharging,
+                newClipPlayer = audio::newClipPlayer,
+                waveforms = audio.waveforms
             )
         }
     }

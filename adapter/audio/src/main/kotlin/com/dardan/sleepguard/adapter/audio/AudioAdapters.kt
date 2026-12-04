@@ -1,13 +1,17 @@
 package com.dardan.sleepguard.adapter.audio
 
 import android.content.Context
+import androidx.media3.common.util.UnstableApi
 import com.dardan.sleepguard.core.domain.port.AudioCapture
+import com.dardan.sleepguard.core.domain.port.ClipPlayer
+import com.dardan.sleepguard.core.domain.port.ClipWaveformSource
 import java.io.File
 import java.time.Clock
 import kotlinx.coroutines.CoroutineDispatcher
 
 /**
- * This module's whole public surface: a capture per night. Clips are written into
+ * This module's whole public surface: a capture per night, a clip player per player
+ * sheet, and clip waveforms. Clips are written into
  * [clipsDirectory], the folder the clip store serves and deletes from. Blocking work
  * (the microphone, files, the encoder) runs on [ioDispatcher]; the classifier on
  * [cpuDispatcher]. Every implementation type stays internal.
@@ -37,4 +41,10 @@ public class AudioAdapters(
         clock = clock,
         standIn = microphoneStandIn
     )
+
+    /** A player for one player sheet; main thread only; released by its owner. */
+    @androidx.annotation.OptIn(UnstableApi::class)
+    public fun newClipPlayer(): ClipPlayer = Media3ClipPlayer(appContext, clipsDirectory, ioDispatcher)
+
+    public val waveforms: ClipWaveformSource = DecoderWaveformSource(clipsDirectory, ioDispatcher)
 }

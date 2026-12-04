@@ -1,6 +1,7 @@
 package com.dardan.sleepguard
 
 import com.dardan.sleepguard.core.domain.model.Night
+import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
 import com.dardan.sleepguard.core.domain.usecase.CommitNightUseCase
@@ -10,6 +11,7 @@ import com.dardan.sleepguard.core.domain.usecase.LoadNightDetailUseCase
 import com.dardan.sleepguard.core.domain.usecase.RecoverInterruptedNightUseCase
 import com.dardan.sleepguard.feature.history.HistoryViewModel
 import com.dardan.sleepguard.feature.nightdetail.NightDetailViewModel
+import com.dardan.sleepguard.feature.nightdetail.PlayerViewModel
 import com.dardan.sleepguard.feature.recording.BedsideClockViewModel
 import com.dardan.sleepguard.feature.recording.CountdownViewModel
 import com.dardan.sleepguard.feature.recording.PrestartViewModel
@@ -62,6 +64,10 @@ class AppGraph(
     fun historyViewModel(): HistoryViewModel = HistoryViewModel(infrastructure.nights, deleteNights)
 
     fun nightDetailViewModel(id: NightId): NightDetailViewModel = NightDetailViewModel(id, loadNightDetail)
+
+    /** A new player for each sheet; the ViewModel frees it. */
+    fun playerViewModel(night: NightId, event: NightEventId): PlayerViewModel =
+        PlayerViewModel(night, event, infrastructure.nights, infrastructure.newClipPlayer(), infrastructure.waveforms)
 
     fun statisticsViewModel(): StatisticsViewModel = StatisticsViewModel(infrastructure.nights, clock)
 

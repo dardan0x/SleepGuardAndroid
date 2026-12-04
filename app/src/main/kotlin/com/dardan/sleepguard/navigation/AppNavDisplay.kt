@@ -3,6 +3,7 @@ package com.dardan.sleepguard.navigation
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -15,9 +16,11 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.dardan.sleepguard.AppGraph
 import com.dardan.sleepguard.R
+import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.feature.history.HistoryRoute
 import com.dardan.sleepguard.feature.nightdetail.NightDetailRoute
+import com.dardan.sleepguard.feature.nightdetail.PlayerRoute
 import com.dardan.sleepguard.feature.recording.PrestartRoute
 import com.dardan.sleepguard.feature.statistics.CalendarRoute
 import com.dardan.sleepguard.feature.statistics.LastSevenNightsRoute
@@ -83,14 +86,26 @@ fun AppNavDisplay(
         entry<NightDetailKey> { key ->
             NightDetailRoute(
                 viewModel { graph.nightDetailViewModel(NightId(key.nightId)) },
-                onBack = navigator::back
+                onBack = navigator::back,
+                onPlayEvent = { navigator.push(PlayerKey(key.nightId, it.value)) }
+            )
+        }
+        entry<PlayerKey>(metadata = BottomSheetSceneStrategy.bottomSheet()) { key ->
+            PlayerRoute(
+                viewModel { graph.playerViewModel(NightId(key.nightId), NightEventId(key.eventId)) },
+                onClose = navigator::back
             )
         }
     }
     val entries = Tab.entries.associateWith { tab -> key(tab) { rememberTabEntries(stacks.getValue(tab), provider) } }
     // NavDisplay handles Back above a root; at another tab's root, Back goes to the start tab.
     BackHandler(enabled = navigator.handlesRootBack, onBack = navigator::back)
-    NavDisplay(entries = entries.getValue(navigator.tab), modifier = modifier, onBack = navigator::back)
+    NavDisplay(
+        entries = entries.getValue(navigator.tab),
+        modifier = modifier,
+        sceneStrategies = listOf(remember { BottomSheetSceneStrategy() }),
+        onBack = navigator::back
+    )
 }
 
 @Composable

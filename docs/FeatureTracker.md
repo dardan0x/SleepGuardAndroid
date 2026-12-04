@@ -14,9 +14,9 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 |-------|-------|
 | Feature | F10 — Clip playback |
 | Task | F10-T1 — Clip playback |
-| Branch | `feature/f10/t1-clip-playback` (local, off `feature/f10-clip-playback`) |
-| Step | `building` |
-| Next action | Domain first: port `ClipPlaylist`, `PlaybackGain`, `WaveformAccumulator` with their tests; ports and fakes; then the Media3 player and waveform reader, the player screen, the sheets in `:app` (tracker criteria, in order) |
+| Branch | `feature/f10-clip-playback` (pushed; F10-T1 merged) |
+| Step | `done` |
+| Next action | The owner merges `feature/f10-clip-playback` → `main`; then plan F11 (settings and storage limits) |
 
 ---
 
@@ -25,8 +25,8 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 11 |
-| Done | 10 |
-| In Progress | 1 |
+| Done | 11 |
+| In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
@@ -53,8 +53,8 @@ F11–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F6 | Persistence adapter | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f6-persistence.md) |
 | F7 | History → Night detail | P0 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f7-history-night-detail.md) |
 | F8 | Statistics | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f8-statistics.md) |
-| F9 | Recording and detection | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f9-recording-detection.md) |
-| F10 | Clip playback | P1 | In Progress | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f10-clip-playback.md) |
+| F9 | Recording and detection | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f9-recording-detection.md) |
+| F10 | Clip playback | P1 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f10-clip-playback.md) |
 
 ## Activity Log
 
@@ -62,6 +62,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-04 | F10-T1 | Completed | Tapping an event row opens a player sheet: the episode's clips in order, 15 s skips, waveform seek, enhanced audio (Media3 with a band-pass and boost); `assemble check` green; emulator on both brands with placed clips. Not heard by ear. F10 done, waiting for the GitHub merge |
 | 2026-12-04 | F10 | Started | Feature branch `feature/f10-clip-playback`; one task, F10-T1 |
 | 2026-12-04 | F9 | Merged | Pull request #10 |
 | 2026-12-04 | F9-T2 | Completed | Debug builds hear a WAV file in place of the microphone (`docs/emulator-audio.md`); sleep talking detected by sound on the emulator; snoring not yet (needs a real recording); light system-bar icons; `assemble check` green |
@@ -103,7 +104,6 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F10-T1 | F10 | 2026-12-04 | AI |
 
 ## Blocked
 
@@ -122,6 +122,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F10-T1 | Clip playback | 2026-12-04 | 1 sitting |
 | F9-T2 | Emulator audio | 2026-12-04 | 1 sitting |
 | F9-T1 | Recording and detection | 2026-12-03 | 1 sitting |
 | F4-T2 | JDK 21 | 2026-12-03 | 1 sitting |

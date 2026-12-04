@@ -18,4 +18,28 @@
     <string name="nightdetail_kind_sleep_talking">Sleep talking</string>
     <string name="nightdetail_kind_coughing">Coughing</string>
     <string name="nightdetail_kind_noise">Noise</string>
+    <!-- Player sheet -->
+    <string name="player_title_snoring">Snoring Player</string>
+    <string name="player_title_sleep_talking">Sleep Talking Player</string>
+    <string name="player_title_noise">Noise Player</string>
+    <string name="player_close">Close</string>
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_back_15">Back 15 seconds</string>
+    <string name="player_forward_15">Forward 15 seconds</string>
+    <string name="player_skip_seconds">15</string>
+    <string name="player_event_number">Event %1$d / %2$d</string>
+    <string name="player_events">Events</string>
+    <string name="player_loading_audio">Loading audio…</string>
+    <string name="player_waveform">Recording</string>
+    <string name="player_enhanced_audio">Enhanced Audio</string>
+    <string name="player_enhanced_audio_description">Boosts volume and reduces background noise</string>
+    <string name="player_no_audio_title">Audio Unavailable</string>
+    <string name="player_no_audio_message">This event was saved without audio.</string>
+    <string name="player_not_found">This event is no longer stored.</string>
+    <string name="player_intensity_quiet">Quiet</string>
+    <string name="player_intensity_light">Light</string>
+    <string name="player_intensity_loud">Loud</string>
+    <string name="player_intensity_epic">Epic</string>
+    <string name="nightdetail_play_event">Play</string>
 </resources>
