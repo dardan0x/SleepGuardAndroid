@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 
-/** The alert that is due: confirm deleting everything, or say something failed. */
+/** The alert that is due: confirm deleting everything or old audio, or say something failed. */
 @Composable
 internal fun SettingsAlertDialog(alert: SettingsAlert, actions: SettingsActions) {
     when (alert) {
@@ -16,11 +16,25 @@ internal fun SettingsAlertDialog(alert: SettingsAlert, actions: SettingsActions)
             title = { Text(stringResource(R.string.settings_delete_all_confirm_title)) },
             text = { Text(stringResource(R.string.settings_delete_all_confirm_message)) },
             confirmButton = {
-                TextButton(onClick = actions.onDeleteAllConfirmed) {
+                TextButton(onClick = actions.onAlertConfirmed) {
                     Text(
                         stringResource(R.string.settings_action_delete_all),
                         color = SleepGuardTheme.palette.destructive
                     )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = actions.onAlertDismissed) { Text(stringResource(R.string.settings_action_cancel)) }
+            }
+        )
+
+        is SettingsAlert.ConfirmLowerStorageLimit, is SettingsAlert.ConfirmLowerDayLimit -> AlertDialog(
+            onDismissRequest = actions.onAlertDismissed,
+            title = { Text(stringResource(R.string.settings_lower_limit_title)) },
+            text = { Text(stringResource(R.string.settings_lower_limit_message)) },
+            confirmButton = {
+                TextButton(onClick = actions.onAlertConfirmed) {
+                    Text(stringResource(R.string.settings_action_delete), color = SleepGuardTheme.palette.destructive)
                 }
             },
             dismissButton = {

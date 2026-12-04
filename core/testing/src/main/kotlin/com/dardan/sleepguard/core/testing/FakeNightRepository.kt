@@ -8,6 +8,7 @@ import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.rules.SleepScore
 import com.dardan.sleepguard.core.domain.rules.SleepScoreConfig
 import com.dardan.sleepguard.core.domain.rules.summary
+import com.dardan.sleepguard.core.domain.storage.NightFiles
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -26,7 +27,7 @@ public class FakeNightRepository(nights: List<Night> = emptyList()) : NightRepos
         nights.associate { it.id to Stored(it, it.summary(), SleepScore.cacheVersion(SleepScoreConfig.Default)) }
     )
 
-    /** Thrown once by the next [night], [save] or [delete], then cleared. */
+    /** Thrown once by the next [night], [save], [delete], [nightFiles] or [clearClips], then cleared. */
     public var failure: Exception? = null
 
     /** The score version each stored night was saved with. */
@@ -55,6 +56,32 @@ public class FakeNightRepository(nights: List<Night> = emptyList()) : NightRepos
         if (missing != null) throw NightNotFoundException(missing)
         stored.update { it - ids.toSet() }
         deletedIds += ids
+    }
+
+    override suspend fun nightFiles(): List<NightFiles> {
+        throwScriptedFailure()
+        return stored.value.values.map { (night) ->
+            NightFiles(night.id, night.start, night.events.mapNotNull { it.clipFileName }.distinct())
+        }
+    }
+
+    override suspend fun clearClips(ids: List<NightId>) {
+        throwScriptedFailure()
+        stored.update { nights ->
+            nights.mapValues { (id, stored) ->
+                if (id !in ids) {
+                    stored
+                } else {
+                    stored.copy(
+                        night = stored.night.copy(
+                            events = stored.night.events.map {
+                                it.copy(clipFileName = null)
+                            }
+                        )
+                    )
+                }
+            }
+        }
     }
 
     private fun throwScriptedFailure() {

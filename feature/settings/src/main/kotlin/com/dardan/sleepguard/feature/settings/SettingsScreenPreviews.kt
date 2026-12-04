@@ -42,3 +42,7 @@ private fun LimitsOffMicrophoneDeniedPreview() = PreviewFrame(
 @Preview
 @Composable
 private fun ConfirmDeleteAllPreview() = PreviewFrame(loaded.copy(alert = SettingsAlert.ConfirmDeleteAll))
+
+@Preview
+@Composable
+private fun ConfirmLowerLimitPreview() = PreviewFrame(loaded.copy(alert = SettingsAlert.ConfirmLowerStorageLimit(100)))

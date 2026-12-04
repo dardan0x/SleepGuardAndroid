@@ -11,6 +11,8 @@ class SleepGuardApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         recoverInterruptedNight()
+        // At launch and whenever the limits or the saved nights change, for the process's life.
+        graph.applicationScope.launch { graph.storageSweeper.run() }
         // Debug builds fill an empty history with sample nights; release builds do nothing.
         SampleNights.seed(graph)
     }

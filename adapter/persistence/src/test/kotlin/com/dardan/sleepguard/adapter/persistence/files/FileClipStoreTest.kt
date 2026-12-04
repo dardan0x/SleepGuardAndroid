@@ -1,19 +1,44 @@
 package com.dardan.sleepguard.adapter.persistence.files
 
+import com.dardan.sleepguard.core.domain.port.ClipFileStore
+import com.dardan.sleepguard.core.testing.ClipFileStoreContract
 import java.io.File
+import java.io.IOException
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
-class FileClipStoreTest {
+/** The file adapter keeps the same promises as the fake ([ClipFileStoreContract]), on a temporary folder. */
+class FileClipStoreTest : ClipFileStoreContract() {
     @get:Rule
     val temporary = TemporaryFolder()
 
     private val clips: File by lazy { temporary.newFolder("clips") }
+
+    override fun createStore(files: Map<String, Long>): ClipFileStore {
+        files.forEach { (name, size) -> File(clips, name).writeBytes(ByteArray(size.toInt())) }
+        return FileClipStore(clips, Dispatchers.Unconfined)
+    }
+
+    @Test
+    fun `a folder inside is not a file`() = runTest {
+        File(clips, "nested").mkdirs()
+
+        assertEquals(mapOf("a.m4a" to 2L), createStore(mapOf("a.m4a" to 2L)).files())
+    }
+
+    @Test
+    fun `a folder that can't be listed throws`() = runTest {
+        val missing = File(temporary.root, "missing")
+
+        assertFailsWith<IOException> { FileClipStore(missing, StandardTestDispatcher(testScheduler)).files() }
+    }
 
     @Test
     fun `removes the named clips and only those`() = runTest {

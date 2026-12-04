@@ -3,6 +3,7 @@ package com.dardan.sleepguard.core.domain.port
 import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.core.domain.model.NightSummary
+import com.dardan.sleepguard.core.domain.storage.NightFiles
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -34,6 +35,15 @@ public interface NightRepository {
      * (a failure, or an id that isn't stored, which throws [NightNotFoundException]).
      */
     public suspend fun delete(ids: List<NightId>)
+
+    /** Every night's start and the clip file names its events refer to, in one read: what storage limits measure. */
+    public suspend fun nightFiles(): List<NightFiles>
+
+    /**
+     * Clears the clip names of these nights' events, in one write; the nights and events stay.
+     * An id that isn't stored is skipped (the night was deleted meanwhile).
+     */
+    public suspend fun clearClips(ids: List<NightId>)
 }
 
 /** A night that isn't stored: a caller can act on it (show "not found", go back). */

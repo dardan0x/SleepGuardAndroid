@@ -37,7 +37,7 @@ internal class SettingsActions(
     val onMaxDaysSelected: (Int) -> Unit,
     val onOpenSystemSettings: () -> Unit,
     val onDeleteAllRequested: () -> Unit,
-    val onDeleteAllConfirmed: () -> Unit,
+    val onAlertConfirmed: () -> Unit,
     val onAlertDismissed: () -> Unit
 )
 

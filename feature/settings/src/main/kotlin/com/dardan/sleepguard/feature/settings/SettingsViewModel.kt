@@ -18,7 +18,8 @@ import kotlinx.coroutines.launch
 
 /**
  * The user's settings, live from the store: each change is written at once and shows when
- * the store has it. Deleting all recordings asks first; a failure is an alert.
+ * the store has it. Deleting all recordings, or lowering a storage limit (the sweep then
+ * deletes old audio), asks first; a failure is an alert.
  */
 public class SettingsViewModel(
     // A plain read and write: the port itself (domain-layer.md).
@@ -48,11 +49,23 @@ public class SettingsViewModel(
 
     public fun onLimitStorageChanged(on: Boolean): Unit = save { it.copy(limitStorage = on) }
 
-    public fun onStorageLimitSelected(megabytes: Int): Unit = save { it.copy(storageLimitMegabytes = megabytes) }
+    public fun onStorageLimitSelected(megabytes: Int) {
+        if (megabytes < (uiState.value.stored?.storageLimitMegabytes ?: megabytes)) {
+            alert.value = SettingsAlert.ConfirmLowerStorageLimit(megabytes)
+        } else {
+            save { it.copy(storageLimitMegabytes = megabytes) }
+        }
+    }
 
     public fun onLimitDaysChanged(on: Boolean): Unit = save { it.copy(limitDays = on) }
 
-    public fun onMaxDaysSelected(days: Int): Unit = save { it.copy(maxDays = days) }
+    public fun onMaxDaysSelected(days: Int) {
+        if (days < (uiState.value.stored?.maxDays ?: days)) {
+            alert.value = SettingsAlert.ConfirmLowerDayLimit(days)
+        } else {
+            save { it.copy(maxDays = days) }
+        }
+    }
 
     /** The screen checked the microphone permission (it can change in the system's settings). */
     public fun onMicrophoneChecked(allowed: Boolean) {
@@ -63,11 +76,21 @@ public class SettingsViewModel(
         alert.value = SettingsAlert.ConfirmDeleteAll
     }
 
-    public fun onDeleteAllConfirmed() {
+    /** The alert that is due was confirmed: everything is deleted, or the lower limit is stored. */
+    public fun onAlertConfirmed() {
+        val asked = alert.value
         alert.value = null
-        viewModelScope.launch {
-            suspendRunCatching { deleteNights(nights.observeSummaries().first().map { it.id }) }
-                .onFailure { alert.value = SettingsAlert.DeleteAllFailed }
+        when (asked) {
+            SettingsAlert.ConfirmDeleteAll -> viewModelScope.launch {
+                suspendRunCatching { deleteNights(nights.observeSummaries().first().map { it.id }) }
+                    .onFailure { alert.value = SettingsAlert.DeleteAllFailed }
+            }
+
+            is SettingsAlert.ConfirmLowerStorageLimit -> save { it.copy(storageLimitMegabytes = asked.megabytes) }
+
+            is SettingsAlert.ConfirmLowerDayLimit -> save { it.copy(maxDays = asked.days) }
+
+            SettingsAlert.DeleteAllFailed, SettingsAlert.SaveFailed, null -> Unit
         }
     }
 
@@ -87,3 +110,7 @@ public class SettingsViewModel(
         const val KEEP_ALIVE_MS = 5_000L
     }
 }
+
+/** The settings shown, once read. */
+private val SettingsUiState.stored: SleepPreferences?
+    get() = (content as? SettingsUiState.Content.Loaded)?.preferences

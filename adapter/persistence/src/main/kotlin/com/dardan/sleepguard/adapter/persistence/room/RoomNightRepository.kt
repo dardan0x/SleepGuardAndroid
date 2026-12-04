@@ -5,6 +5,8 @@ import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.core.domain.model.NightSummary
 import com.dardan.sleepguard.core.domain.port.NightNotFoundException
 import com.dardan.sleepguard.core.domain.port.NightRepository
+import com.dardan.sleepguard.core.domain.storage.NightFiles
+import java.time.Instant
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -26,5 +28,21 @@ internal class RoomNightRepository(private val dao: NightDao) : NightRepository 
     override suspend fun delete(ids: List<NightId>) {
         val missing = dao.deleteAllOrNone(ids.map { it.value })
         if (missing.isNotEmpty()) throw NightNotFoundException(NightId(missing.first()))
+    }
+
+    override suspend fun nightFiles(): List<NightFiles> = dao.nightClips()
+        .groupBy { it.nightId }
+        .map { (id, rows) ->
+            NightFiles(
+                NightId(id),
+                Instant.ofEpochMilli(rows.first().startEpochMs),
+                rows.mapNotNull {
+                    it.clipFileName
+                }.distinct()
+            )
+        }
+
+    override suspend fun clearClips(ids: List<NightId>) {
+        dao.clearClips(ids.map { it.value })
     }
 }

@@ -33,7 +33,7 @@ class SettingsScreenTest {
         onMaxDaysSelected = { calls += "days $it" },
         onOpenSystemSettings = { calls += "system settings" },
         onDeleteAllRequested = { calls += "delete all?" },
-        onDeleteAllConfirmed = { calls += "delete all" },
+        onAlertConfirmed = { calls += "confirmed" },
         onAlertDismissed = { calls += "dismissed" }
     )
 
@@ -111,6 +111,15 @@ class SettingsScreenTest {
         compose.onNodeWithText("Delete All Recordings?").assertIsDisplayed()
         compose.onNodeWithText("Delete All").performClick()
         compose.onNodeWithText("Cancel").performClick()
-        assertEquals(listOf("delete all", "dismissed"), calls)
+        assertEquals(listOf("confirmed", "dismissed"), calls)
+    }
+
+    @Test
+    fun `a lower limit asks before deleting old audio`() {
+        show(loaded().copy(alert = SettingsAlert.ConfirmLowerDayLimit(7)))
+        compose.onNodeWithText("Delete Old Audio?").assertIsDisplayed()
+        compose.onNodeWithText("Delete").performClick()
+        compose.onNodeWithText("Cancel").performClick()
+        assertEquals(listOf("confirmed", "dismissed"), calls)
     }
 }
