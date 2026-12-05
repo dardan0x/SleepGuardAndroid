@@ -39,8 +39,12 @@ class InterrupterScreensTest {
         onMelodySelected = { calls += "melody $it" },
         onSoundDone = { calls += "done" },
         onSave = { calls += "save" },
-        onCancel = { calls += "cancel" }
+        onCancel = { calls += "cancel" },
+        onRecord = { calls += "record" },
+        onDelete = { calls += "delete ${it.id}" },
+        recordPage = {}
     )
+    private val mine = Melody(100, "custom_100.m4a", customName = "Snore stopper")
 
     private fun show(content: @Composable () -> Unit) = compose.setContent {
         SleepGuardTheme(SleepGuardPalette) { content() }
@@ -56,7 +60,9 @@ class InterrupterScreensTest {
 
     @Test
     fun `the sheet shows the mode and the sound, and sends each choice`() {
-        show { InterrupterSettings(InterrupterDraft(SnoreInterrupterMode.FIVE_SECONDS, melodyId = 7), actions) }
+        show {
+            InterrupterSettings(InterrupterDraft(SnoreInterrupterMode.FIVE_SECONDS, melodyId = 7), emptyList(), actions)
+        }
         compose.onNodeWithText("5 seconds").assertIsSelected()
         compose.onNodeWithText("Sound enabled").performScrollTo().assertExists()
         compose.onNodeWithText("Always").performScrollTo().performClick()
@@ -68,7 +74,9 @@ class InterrupterScreensTest {
 
     @Test
     fun `off, the sheet says the sound is disabled`() {
-        show { InterrupterSettings(InterrupterDraft(SnoreInterrupterMode.NEVER, Melody.DEFAULT_ID), actions) }
+        show {
+            InterrupterSettings(InterrupterDraft(SnoreInterrupterMode.NEVER, Melody.DEFAULT_ID), emptyList(), actions)
+        }
         compose.onNodeWithText("Sound disabled").performScrollTo().assertExists()
     }
 
@@ -77,6 +85,7 @@ class InterrupterScreensTest {
         show {
             MelodyPicker(
                 InterrupterDraft(SnoreInterrupterMode.ALWAYS, 2, choosingSound = true, previewingId = 2),
+                emptyList(),
                 actions
             )
         }
@@ -85,6 +94,29 @@ class InterrupterScreensTest {
         compose.onNodeWithText("Funny Cartoon").performScrollTo().performClick()
         compose.onNodeWithContentDescription("Back").performClick()
         assertEquals(listOf("melody 11", "done"), calls)
+        compose.onNodeWithContentDescription("Delete").assertDoesNotExist()
+    }
+
+    @Test
+    fun `the picker offers Record first, then one's own recordings with Delete`() {
+        show {
+            MelodyPicker(
+                InterrupterDraft(SnoreInterrupterMode.ALWAYS, 100, choosingSound = true),
+                listOf(mine),
+                actions
+            )
+        }
+        compose.onNodeWithText("Snore stopper").assertIsSelected()
+        compose.onNodeWithText("Record yours").performClick()
+        compose.onNodeWithText("Snore stopper").performClick()
+        compose.onNodeWithContentDescription("Delete").performClick()
+        assertEquals(listOf("record", "melody 100", "delete 100"), calls)
+    }
+
+    @Test
+    fun `the sheet names one's own recording when it is the sound`() {
+        show { InterrupterSettings(InterrupterDraft(SnoreInterrupterMode.ALWAYS, 100), listOf(mine), actions) }
+        compose.onNodeWithText("Snore stopper").performScrollTo().assertExists()
     }
 
     private fun bedside(interrupter: InterrupterStatus) = show {
@@ -125,5 +157,11 @@ class InterrupterScreensTest {
         bedside(InterrupterStatus(muted = true))
         compose.onNodeWithText("Snore Interrupter is enabled").assertDoesNotExist()
         compose.onNodeWithText("Mute for session").assertDoesNotExist()
+    }
+
+    @Test
+    fun `while one's own recording plays, the bedside clock names it`() {
+        bedside(InterrupterStatus(playing = mine))
+        compose.onNodeWithText("Playing: Snore stopper").assertExists()
     }
 }

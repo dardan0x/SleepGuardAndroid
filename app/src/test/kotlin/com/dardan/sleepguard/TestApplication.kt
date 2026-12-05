@@ -1,19 +1,22 @@
 package com.dardan.sleepguard
 
+import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.testing.FakeAudioCapture
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
 import com.dardan.sleepguard.core.testing.FakeClipPlayer
 import com.dardan.sleepguard.core.testing.FakeClipWaveformSource
+import com.dardan.sleepguard.core.testing.FakeCustomMelodyStore
 import com.dardan.sleepguard.core.testing.FakeHealthStore
 import com.dardan.sleepguard.core.testing.FakeMelodyPlayer
+import com.dardan.sleepguard.core.testing.FakeMelodyRecorder
 import com.dardan.sleepguard.core.testing.FakeNightRepository
 import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 
 /**
  * Every port as an in-memory fake, charging; onboarding already finished unless [onboarded] is
- * false; a health store and melody players when this brand has them.
+ * false; a health store and the Snore Interrupter's sounds when this brand has them.
  */
 fun fakeInfrastructure(onboarded: Boolean = true): Infrastructure = Infrastructure(
     FakeNightRepository(),
@@ -25,7 +28,9 @@ fun fakeInfrastructure(onboarded: Boolean = true): Infrastructure = Infrastructu
     newClipPlayer = ::FakeClipPlayer,
     waveforms = FakeClipWaveformSource(),
     health = Brand.configuration.health?.let { FakeHealthStore() },
-    newMelodyPlayer = Brand.configuration.interrupter?.let { ::FakeMelodyPlayer }
+    sounds = Brand.configuration.interrupter?.let {
+        InterrupterSounds(::FakeMelodyPlayer, ::FakeMelodyRecorder, FakeCustomMelodyStore())
+    }
 )
 
 /**

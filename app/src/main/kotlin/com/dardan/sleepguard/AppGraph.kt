@@ -1,5 +1,6 @@
 package com.dardan.sleepguard
 
+import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
@@ -21,6 +22,7 @@ import com.dardan.sleepguard.feature.onboarding.OnboardingViewModel
 import com.dardan.sleepguard.feature.recording.BedsideClockViewModel
 import com.dardan.sleepguard.feature.recording.CountdownViewModel
 import com.dardan.sleepguard.feature.recording.PrestartViewModel
+import com.dardan.sleepguard.feature.recording.RecordMelodyViewModel
 import com.dardan.sleepguard.feature.recording.SessionSummaryViewModel
 import com.dardan.sleepguard.feature.settings.SettingsViewModel
 import com.dardan.sleepguard.feature.statistics.CalendarViewModel
@@ -70,7 +72,7 @@ class AppGraph(
             dispatcher = Dispatchers.Default,
             clock = clock,
             preferences = infrastructure.preferences,
-            newMelodyPlayer = infrastructure.newMelodyPlayer
+            sounds = infrastructure.sounds
         )
     }
 
@@ -125,7 +127,10 @@ class AppGraph(
     )
 
     fun prestartViewModel(): PrestartViewModel =
-        PrestartViewModel(infrastructure.isCharging, infrastructure.preferences, infrastructure.newMelodyPlayer)
+        PrestartViewModel(infrastructure.isCharging, infrastructure.preferences, infrastructure.sounds)
+
+    /** The prestart's Record page, where the brand has the Snore Interrupter's [sounds]. */
+    fun recordMelodyViewModel(sounds: InterrupterSounds): RecordMelodyViewModel = RecordMelodyViewModel(sounds)
 
     fun countdownViewModel(): CountdownViewModel = CountdownViewModel(nightRecorder, clock)
 

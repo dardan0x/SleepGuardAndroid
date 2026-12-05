@@ -46,7 +46,10 @@ class RecordingScreensTest {
                         onMelodySelected = { calls += "melody $it" },
                         onSoundDone = { calls += "sound done" },
                         onSave = { calls += "save" },
-                        onCancel = { calls += "cancel sheet" }
+                        onCancel = { calls += "cancel sheet" },
+                        onRecord = { calls += "record" },
+                        onDelete = { calls += "delete ${it.id}" },
+                        recordPage = {}
                     )
                 )
             )

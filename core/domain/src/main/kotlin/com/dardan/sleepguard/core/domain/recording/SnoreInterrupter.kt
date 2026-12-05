@@ -29,11 +29,18 @@ public class InterrupterSetup(
     public val clock: Clock
 ) {
     internal companion object {
-        /** Tonight's, from the stored preferences: none without a player (the brand's) or when it is off. */
-        fun tonight(stored: SleepPreferences, newPlayer: (() -> MelodyPlayer)?, clock: Clock): InterrupterSetup? =
-            newPlayer?.takeIf { stored.interrupterMode.isOn }?.let {
-                InterrupterSetup(it(), stored.interrupterMode, Melody.resolve(stored.melodyId, emptyList()), clock)
-            }
+        /**
+         * Tonight's, from the stored preferences and the [recordings] kept: none without a
+         * player (the brand's) or when it is off.
+         */
+        fun tonight(
+            stored: SleepPreferences,
+            newPlayer: (() -> MelodyPlayer)?,
+            recordings: List<Melody>,
+            clock: Clock
+        ): InterrupterSetup? = newPlayer?.takeIf { stored.interrupterMode.isOn }?.let {
+            InterrupterSetup(it(), stored.interrupterMode, Melody.resolve(stored.melodyId, recordings), clock)
+        }
     }
 }
 

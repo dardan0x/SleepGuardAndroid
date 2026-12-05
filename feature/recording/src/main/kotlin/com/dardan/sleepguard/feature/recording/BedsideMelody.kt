@@ -36,7 +36,7 @@ internal fun MelodyControls(status: InterrupterStatus, actions: BedsideActions) 
     val playing = status.playing
     Column(Modifier.padding(horizontal = Spacing.xl, vertical = Spacing.s)) {
         when {
-            playing != null -> PlayingCard(melodyName(playing.id), actions)
+            playing != null -> PlayingCard(melodyLabel(playing), actions)
             !status.muted -> EnabledBanner(actions.onMuteMelody)
         }
     }
@@ -70,7 +70,7 @@ private fun EnabledBanner(onMute: () -> Unit) {
 }
 
 @Composable
-private fun PlayingCard(name: Int, actions: BedsideActions) {
+private fun PlayingCard(name: String, actions: BedsideActions) {
     val palette = SleepGuardTheme.palette
     Column(
         Modifier.fillMaxWidth()
@@ -82,7 +82,7 @@ private fun PlayingCard(name: Int, actions: BedsideActions) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             DecorativeIcon(R.drawable.ic_interrupter_note, palette.accent, size = 16.dp)
             Text(
-                stringResource(R.string.interrupter_playing, stringResource(name)),
+                stringResource(R.string.interrupter_playing, name),
                 color = palette.textPrimary,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Medium,

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Recording one's own interrupter sound. The app declares it too: lint checks each module's manifest alone. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+</manifest>

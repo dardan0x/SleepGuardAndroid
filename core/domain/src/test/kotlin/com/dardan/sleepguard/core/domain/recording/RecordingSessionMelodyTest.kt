@@ -118,9 +118,11 @@ class RecordingSessionMelodyTest {
     fun `tonight's interrupter needs a player and a mode that is on`() {
         val clock = java.time.Clock.systemUTC()
         val on = SleepPreferences(interrupterMode = SnoreInterrupterMode.THIRTY_SECONDS, melodyId = 3)
-        val setup = InterrupterSetup.tonight(on, { player }, clock)
+        val setup = InterrupterSetup.tonight(on, { player }, emptyList(), clock)
         assertEquals(3, setup?.melody?.id)
-        assertNull(InterrupterSetup.tonight(on, null, clock))
-        assertNull(InterrupterSetup.tonight(SleepPreferences(), { player }, clock))
+        assertNull(InterrupterSetup.tonight(on, null, emptyList(), clock))
+        assertNull(InterrupterSetup.tonight(SleepPreferences(), { player }, emptyList(), clock))
+        val mine = Melody(100, "custom_100.m4a", customName = "Mine")
+        assertEquals(mine, InterrupterSetup.tonight(on.copy(melodyId = 100), { player }, listOf(mine), clock)?.melody)
     }
 }

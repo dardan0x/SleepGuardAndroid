@@ -9,24 +9,28 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 /**
- * Clips never leave the phone in a backup or a device transfer, and the rules
- * name the folder the clip store actually writes to (security-and-privacy.md).
+ * Clips and one's own interrupter recordings never leave the phone in a backup or a device
+ * transfer, and the rules name the folder the clip store actually writes to
+ * (security-and-privacy.md). The recordings' folder is `:adapter:melodies`' `RECORDINGS_FOLDER`,
+ * which this module can't see: `MelodyAdaptersTest` checks the name from that side.
  */
 @RunWith(RobolectricTestRunner::class)
 class BackupRulesTest {
     private val clipsExclusion = Exclusion(domain = "file", path = "${PersistenceAdapters.CLIPS_FOLDER}/")
+    private val recordingsExclusion = Exclusion(domain = "file", path = "melodies/")
+    private val excludedFolders = listOf(clipsExclusion, recordingsExclusion)
 
     @Test
-    fun `Android 12 and later exclude clips from cloud backup and device transfer`() {
+    fun `Android 12 and later exclude clips and recordings from cloud backup and device transfer`() {
         val excluded = exclusions(R.xml.data_extraction_rules)
 
-        assertEquals(listOf(clipsExclusion), excluded["cloud-backup"])
-        assertEquals(listOf(clipsExclusion), excluded["device-transfer"])
+        assertEquals(excludedFolders, excluded["cloud-backup"])
+        assertEquals(excludedFolders, excluded["device-transfer"])
     }
 
     @Test
-    fun `Android 11 excludes clips from backup`() {
-        assertEquals(listOf(clipsExclusion), exclusions(R.xml.backup_rules)["full-backup-content"])
+    fun `Android 11 excludes clips and recordings from backup`() {
+        assertEquals(excludedFolders, exclusions(R.xml.backup_rules)["full-backup-content"])
     }
 
     private data class Exclusion(val domain: String?, val path: String?)

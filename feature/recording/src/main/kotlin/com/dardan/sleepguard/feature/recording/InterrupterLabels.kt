@@ -1,6 +1,9 @@
 package com.dardan.sleepguard.feature.recording
 
 import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.dardan.sleepguard.core.domain.interrupter.Melody
 import com.dardan.sleepguard.core.domain.interrupter.SnoreInterrupterMode
 
 /** "Off", "Always", "5 seconds", … */
@@ -14,7 +17,11 @@ internal fun SnoreInterrupterMode.label(): Int = when (this) {
     SnoreInterrupterMode.SIXTY_SECONDS -> R.string.interrupter_mode_sixty_seconds
 }
 
-/** A built-in melody's translated name, by its id (SleepGuard's `Melody.name`); a stranger is "Melody". */
+/** A built-in's translated name, or the name one's own recording was kept under (SleepGuard's `Melody.name`). */
+@Composable
+internal fun melodyLabel(melody: Melody): String = melody.customName ?: stringResource(melodyName(melody.id))
+
+/** A built-in melody's translated name, by its id; a stranger is "Melody". */
 @StringRes
 internal fun melodyName(id: Int): Int = builtInNames.getOrNull(id - 1) ?: R.string.melody_default
 

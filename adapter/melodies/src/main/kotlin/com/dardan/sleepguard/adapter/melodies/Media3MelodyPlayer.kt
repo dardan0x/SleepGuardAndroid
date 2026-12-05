@@ -1,6 +1,7 @@
 package com.dardan.sleepguard.adapter.melodies
 
 import android.content.Context
+import android.net.Uri
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -10,6 +11,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import com.dardan.sleepguard.core.domain.interrupter.Melody
 import com.dardan.sleepguard.core.domain.port.MelodyPlaybackException
 import com.dardan.sleepguard.core.domain.port.MelodyPlayer
+import java.io.File
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CompletableDeferred
@@ -23,8 +25,12 @@ import kotlinx.coroutines.withContext
  * focus is ExoPlayer's: another app or a call taking it away ends the melody, as its file
  * running out does (a loop never runs out).
  */
-internal class Media3MelodyPlayer(private val context: Context, private val main: CoroutineDispatcher) :
-    MelodyPlayer {
+internal class Media3MelodyPlayer(
+    private val context: Context,
+    /** Where one's own recordings (and a take) are. */
+    private val recordings: File,
+    private val main: CoroutineDispatcher
+) : MelodyPlayer {
     private var player: ExoPlayer? = null
 
     @Volatile
@@ -47,11 +53,12 @@ internal class Media3MelodyPlayer(private val context: Context, private val main
     }
 
     override suspend fun start(melody: Melody, loops: Boolean): Unit = withContext(main) {
+        val uri = uri(melody)
         val player = player ?: build().also { player = it }
         ended.complete(Unit)
         ended = CompletableDeferred()
         player.repeatMode = if (loops) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
-        player.setMediaItem(MediaItem.fromUri(uri(melody)))
+        player.setMediaItem(MediaItem.fromUri(uri))
         player.prepare()
         awaitReady(player)
         player.playWhenReady = true
@@ -81,10 +88,12 @@ internal class Media3MelodyPlayer(private val context: Context, private val main
         .build()
         .also { it.addListener(listener) }
 
-    /** A built-in's file in this module's assets. (Recordings someone makes arrive with F14-T2.) */
-    private fun uri(melody: Melody): String {
-        if (melody.isCustom) throw MelodyPlaybackException("No recordings yet")
-        return "asset:///$FOLDER/${melody.filename}.mp3"
+    /** A built-in's file in this module's assets, or a recording's in [recordings]. */
+    private fun uri(melody: Melody): Uri {
+        if (!melody.isCustom) return Uri.parse("asset:///$FOLDER/${melody.filename}.mp3")
+        val file = File(recordings, melody.filename)
+        if (!file.exists()) throw MelodyPlaybackException("The recording is gone")
+        return Uri.fromFile(file)
     }
 
     private suspend fun awaitReady(player: ExoPlayer) = suspendCancellableCoroutine { continuation ->

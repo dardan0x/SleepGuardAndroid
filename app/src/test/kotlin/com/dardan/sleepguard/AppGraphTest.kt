@@ -32,6 +32,7 @@ class AppGraphTest {
         assertNotNull(graph.settingsViewModel())
         assertNotNull(graph.onboardingViewModel())
         assertNotNull(graph.prestartViewModel())
+        graph.infrastructure.sounds?.let { assertNotNull(graph.recordMelodyViewModel(it)) }
         assertNotNull(graph.countdownViewModel())
         assertNotNull(graph.bedsideClockViewModel())
         assertNotNull(graph.sessionSummaryViewModel(Sample.night()))
@@ -45,5 +46,12 @@ class AppGraphTest {
         val hasHealth = Brand.configuration.health != null
         assertEquals(hasHealth, OnboardingPage.HEALTH in graph.onboardingViewModel().uiState.value.pages)
         assertEquals(hasHealth, graph.settingsViewModel().uiState.value.hasHealth)
+    }
+
+    @Test
+    fun `the Snore Interrupter's row and sounds exist exactly when the brand has it`() {
+        val hasInterrupter = Brand.configuration.interrupter != null
+        assertEquals(hasInterrupter, graph.prestartViewModel().uiState.value.interrupter != null)
+        assertEquals(hasInterrupter, graph.infrastructure.sounds != null)
     }
 }

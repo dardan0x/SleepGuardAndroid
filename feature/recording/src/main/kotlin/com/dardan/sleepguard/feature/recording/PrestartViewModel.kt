@@ -3,45 +3,41 @@ package com.dardan.sleepguard.feature.recording
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dardan.sleepguard.core.domain.common.suspendRunCatching
+import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.interrupter.Melody
 import com.dardan.sleepguard.core.domain.interrupter.SnoreInterrupterMode
-import com.dardan.sleepguard.core.domain.port.MelodyPlaybackException
-import com.dardan.sleepguard.core.domain.port.MelodyPlayer
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.recording.RecordingDelay
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /**
  * Before a night: the start delay, then Start, which asks for the microphone (and the
  * notification) and checks the charger first, as the iOS prestart does. The app
  * starts the night when [PrestartUiState.startWithDelay] is set. The delay offered first is
  * the last one chosen, as on iOS. Where the brand has the Snore Interrupter, its sheet sets the
- * mode and the melody, previewing each melody chosen (one player per preview, freed after it).
+ * mode and the melody, previewing each melody chosen; its picker lists one's own recordings,
+ * deletes them, and opens the Record page ([RecordMelodyViewModel]).
  */
 public class PrestartViewModel(
     /** Plugged in or full: a night on battery may not last. */
     private val isCharging: () -> Boolean,
     // A plain read and write: the port itself.
     private val preferences: PreferencesStore,
-    /** Players for the sound picker's preview; `null` in a brand without the Snore Interrupter. */
-    private val newMelodyPlayer: (() -> MelodyPlayer)? = null
+    /** The Snore Interrupter's players and recordings; `null` in a brand without it. */
+    private val sounds: InterrupterSounds? = null
 ) : ViewModel() {
-    private val state = MutableStateFlow(PrestartUiState(interrupter = newMelodyPlayer?.let { InterrupterUiState() }))
+    private val state = MutableStateFlow(PrestartUiState(interrupter = sounds?.let { InterrupterUiState() }))
     public val uiState: StateFlow<PrestartUiState> = state.asStateFlow()
 
     /** A choice made before the stored delay was read wins. */
     private var chosen = false
 
-    /** The picker's preview playing now. */
-    private var preview: Job? = null
+    private val preview = sounds?.let { MelodyPreview(it.newPlayer, viewModelScope) }
 
     init {
         viewModelScope.launch {
@@ -51,6 +47,16 @@ public class PrestartViewModel(
                     delayMinutes = if (chosen) current.delayMinutes else stored.recordingDelayMinutes,
                     interrupter = current.interrupter?.copy(mode = stored.interrupterMode, melodyId = stored.melodyId)
                 )
+            }
+        }
+        sounds?.let { observeRecordings(it) }
+    }
+
+    private fun observeRecordings(sounds: InterrupterSounds) = viewModelScope.launch {
+        // Unreadable, the picker offers the built-ins.
+        suspendRunCatching {
+            sounds.recordings.observe().collect { kept ->
+                state.update { it.copy(interrupter = it.interrupter?.copy(recordings = kept)) }
             }
         }
     }
@@ -114,34 +120,45 @@ public class PrestartViewModel(
         editDraft { copy(choosingSound = true) }
     }
 
-    /** A melody tapped in the picker: chosen, and previewed from its start. */
+    /** A melody tapped in the picker: chosen, and previewed from its start (not heard, it stays chosen). */
     public fun onMelodySelected(id: Int) {
-        val player = newMelodyPlayer?.invoke() ?: return
-        preview?.cancel()
+        val interrupter = state.value.interrupter ?: return
         editDraft { copy(melodyId = id, previewingId = id) }
-        preview = viewModelScope.launch {
-            try {
-                player.start(Melody.resolve(id, emptyList()), loops = false)
-                player.awaitEnd()
-            } catch (_: MelodyPlaybackException) {
-                // Not heard; it stays chosen.
-            } finally {
-                withContext(NonCancellable) { player.release() }
-                editDraft { if (previewingId == id) copy(previewingId = null) else this }
-            }
+        preview?.play(Melody.resolve(id, interrupter.recordings)) {
+            editDraft { if (previewingId == id) copy(previewingId = null) else this }
         }
+    }
+
+    /** One's own recording deleted; chosen, the choice goes back to the default. */
+    public fun onMelodyDeleted(melody: Melody) {
+        val recordings = sounds?.recordings ?: return
+        preview?.stop()
+        editDraft { if (melodyId == melody.id) copy(melodyId = Melody.DEFAULT_ID) else this }
+        // Not deleted, it stays listed.
+        viewModelScope.launch { suspendRunCatching { recordings.delete(melody) } }
+    }
+
+    /** "Record yours": the Record page over the picker. */
+    public fun onRecordOpened() {
+        preview?.stop()
+        editDraft { copy(recordingSound = true) }
+    }
+
+    /** The Record page closed (Back, or a sound kept, which the picker now lists). */
+    public fun onRecordClosed() {
+        editDraft { copy(recordingSound = false) }
     }
 
     /** Back from the picker to the sheet, keeping the melody chosen. */
     public fun onSoundDone() {
-        preview?.cancel()
+        preview?.stop()
         editDraft { copy(choosingSound = false) }
     }
 
     public fun onInterrupterSaved() {
         val before = state.value.interrupter ?: return
         val draft = before.editing ?: return
-        preview?.cancel()
+        preview?.stop()
         showInterrupter(draft.mode, draft.melodyId)
         viewModelScope.launch {
             // The night reads the store: a choice that couldn't be stored shows as it was.
@@ -152,7 +169,7 @@ public class PrestartViewModel(
     }
 
     public fun onInterrupterCancelled() {
-        preview?.cancel()
+        preview?.stop()
         editInterrupter { null }
     }
 

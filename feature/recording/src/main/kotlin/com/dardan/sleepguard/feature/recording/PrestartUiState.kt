@@ -17,22 +17,26 @@ public data class PrestartUiState(
     val interrupter: InterrupterUiState? = null
 )
 
-/** The Snore Interrupter's stored choice, and its settings sheet while it is open. */
+/** The Snore Interrupter's stored choice, one's own recordings, and its settings sheet while it is open. */
 public data class InterrupterUiState(
     val mode: SnoreInterrupterMode = SnoreInterrupterMode.NEVER,
     val melodyId: Int = Melody.DEFAULT_ID,
+    /** One's own recordings, oldest first: the picker lists them before the built-ins. */
+    val recordings: List<Melody> = emptyList(),
     /** The open sheet's choices, kept on Save; `null` while it is closed. */
     val editing: InterrupterDraft? = null
 )
 
-/** The settings sheet's choices before Save, and the sound picker over it. */
+/** The settings sheet's choices before Save, and the sound picker and Record page over it. */
 public data class InterrupterDraft(
     val mode: SnoreInterrupterMode,
     val melodyId: Int,
     /** The sound picker is open. */
     val choosingSound: Boolean = false,
     /** The melody the picker is previewing now. */
-    val previewingId: Int? = null
+    val previewingId: Int? = null,
+    /** The Record page is open over the picker. */
+    val recordingSound: Boolean = false
 )
 
 public enum class PrestartAlert {

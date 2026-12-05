@@ -83,7 +83,7 @@ internal fun PrestartScreen(state: PrestartUiState, appName: String, actions: Pr
         }
     }
     state.alert?.let { PrestartAlertDialog(it, appName, actions) }
-    state.interrupter?.editing?.let { InterrupterSheet(it, actions.interrupter) }
+    state.interrupter?.let { now -> now.editing?.let { InterrupterSheet(it, now.recordings, actions.interrupter) } }
 }
 
 /** Moon tile, title and body copy. */

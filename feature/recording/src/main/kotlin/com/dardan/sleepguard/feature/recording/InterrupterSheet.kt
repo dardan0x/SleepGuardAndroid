@@ -35,9 +35,13 @@ import androidx.compose.ui.unit.sp
 import com.dardan.sleepguard.core.designsystem.Radii
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
+import com.dardan.sleepguard.core.domain.interrupter.Melody
 import com.dardan.sleepguard.core.domain.interrupter.SnoreInterrupterMode
 
-/** What the interrupter's sheet and its sound picker ask for; all go to the ViewModel. */
+/**
+ * What the interrupter's sheet and its sound picker ask for; all go to the ViewModel. [recordPage]
+ * is the Record page, with its own ViewModel, which the route supplies.
+ */
 internal class InterrupterActions(
     val onOpen: () -> Unit,
     val onModeSelected: (SnoreInterrupterMode) -> Unit,
@@ -45,24 +49,34 @@ internal class InterrupterActions(
     val onMelodySelected: (Int) -> Unit,
     val onSoundDone: () -> Unit,
     val onSave: () -> Unit,
-    val onCancel: () -> Unit
+    val onCancel: () -> Unit,
+    val onRecord: () -> Unit,
+    val onDelete: (Melody) -> Unit,
+    val recordPage: @Composable () -> Unit
 )
 
-/** The Snore Interrupter's settings, as SleepGuard's sheet; the sound picker takes its place while open. */
+/**
+ * The Snore Interrupter's settings, as SleepGuard's sheet; the sound picker takes its place while
+ * open, and the Record page the picker's. [recordings] are one's own.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun InterrupterSheet(draft: InterrupterDraft, actions: InterrupterActions) {
+internal fun InterrupterSheet(draft: InterrupterDraft, recordings: List<Melody>, actions: InterrupterActions) {
     ModalBottomSheet(
         onDismissRequest = actions.onCancel,
         containerColor = SleepGuardTheme.palette.bgPrimary
     ) {
-        if (draft.choosingSound) MelodyPicker(draft, actions) else InterrupterSettings(draft, actions)
+        when {
+            draft.recordingSound -> actions.recordPage()
+            draft.choosingSound -> MelodyPicker(draft, recordings, actions)
+            else -> InterrupterSettings(draft, recordings, actions)
+        }
     }
 }
 
 /** The sheet without its sheet: the mode, the sound, whether it plays, Save and Cancel. */
 @Composable
-internal fun InterrupterSettings(draft: InterrupterDraft, actions: InterrupterActions) {
+internal fun InterrupterSettings(draft: InterrupterDraft, recordings: List<Melody>, actions: InterrupterActions) {
     val palette = SleepGuardTheme.palette
     Column(Modifier.padding(horizontal = Spacing.l)) {
         Text(
@@ -86,7 +100,7 @@ internal fun InterrupterSettings(draft: InterrupterDraft, actions: InterrupterAc
                 textAlign = TextAlign.Center
             )
             ModeOptions(draft.mode, actions.onModeSelected)
-            SoundRow(draft.melodyId, actions.onSound)
+            SoundRow(melodyLabel(Melody.resolve(draft.melodyId, recordings)), actions.onSound)
             StatusBadge(draft.mode.isOn)
         }
         SaveButton(actions.onSave)
@@ -131,7 +145,7 @@ private fun ModeOptions(mode: SnoreInterrupterMode, onSelect: (SnoreInterrupterM
 
 /** The melody chosen; opens the picker. */
 @Composable
-private fun SoundRow(melodyId: Int, onClick: () -> Unit) {
+private fun SoundRow(name: String, onClick: () -> Unit) {
     val palette = SleepGuardTheme.palette
     Row(
         Modifier.fillMaxWidth()
@@ -146,7 +160,7 @@ private fun SoundRow(melodyId: Int, onClick: () -> Unit) {
         }
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.interrupter_sound), color = palette.textPrimary, fontSize = 17.sp)
-            Text(stringResource(melodyName(melodyId)), color = palette.textSecondary, fontSize = 13.sp)
+            Text(name, color = palette.textSecondary, fontSize = 13.sp)
         }
         DecorativeIcon(R.drawable.ic_interrupter_chevron, palette.textTertiary, size = 18.dp)
     }
@@ -167,27 +181,6 @@ private fun StatusBadge(isOn: Boolean) {
             stringResource(if (isOn) R.string.interrupter_sound_enabled else R.string.interrupter_sound_disabled),
             color = palette.accent,
             fontSize = 12.sp
-        )
-    }
-}
-
-/** SAVE, filled, as under SleepGuard's sheets. */
-@Composable
-internal fun SaveButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val palette = SleepGuardTheme.palette
-    Box(
-        modifier.fillMaxWidth()
-            .height(56.dp)
-            .background(palette.bgCard, CircleShape)
-            .clickable(role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            stringResource(R.string.interrupter_save),
-            color = palette.textPrimary,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 2.sp
         )
     }
 }
