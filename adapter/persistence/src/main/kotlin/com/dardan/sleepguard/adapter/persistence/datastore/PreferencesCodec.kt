@@ -30,6 +30,8 @@ internal object PreferencesCodec {
     val ENHANCED_SLEEP_TRACKING = booleanPreferencesKey("enhancedSleepTracking")
     val INTERRUPTER_MODE = stringPreferencesKey("snoreInterrupterMode")
     val MELODY_ID = intPreferencesKey("snoreInterrupterMelodyID")
+    val HAS_COMPLETED_PROFILE = booleanPreferencesKey("hasCompletedProfile")
+    val PROFILE_PROMPT_DISMISS_COUNT = intPreferencesKey("profilePromptDismissCount")
 
     private val fallback = SleepPreferences()
 
@@ -46,7 +48,9 @@ internal object PreferencesCodec {
         syncToHealth = stored[SYNC_TO_HEALTH] ?: fallback.syncToHealth,
         enhancedSleepTracking = stored[ENHANCED_SLEEP_TRACKING] ?: fallback.enhancedSleepTracking,
         interrupterMode = SnoreInterrupterMode.fromStored(stored[INTERRUPTER_MODE]),
-        melodyId = stored[MELODY_ID]?.takeIf { it > 0 } ?: fallback.melodyId
+        melodyId = stored[MELODY_ID]?.takeIf { it > 0 } ?: fallback.melodyId,
+        hasCompletedProfile = stored[HAS_COMPLETED_PROFILE] ?: fallback.hasCompletedProfile,
+        profilePromptDismissCount = stored[PROFILE_PROMPT_DISMISS_COUNT] ?: fallback.profilePromptDismissCount
     )
 
     fun write(preferences: SleepPreferences, into: MutablePreferences) {
@@ -62,6 +66,8 @@ internal object PreferencesCodec {
         into[ENHANCED_SLEEP_TRACKING] = preferences.enhancedSleepTracking
         into[INTERRUPTER_MODE] = preferences.interrupterMode.stored
         into[MELODY_ID] = preferences.melodyId
+        into[HAS_COMPLETED_PROFILE] = preferences.hasCompletedProfile
+        into[PROFILE_PROMPT_DISMISS_COUNT] = preferences.profilePromptDismissCount
     }
 
     /** SleepCore's raw values. */

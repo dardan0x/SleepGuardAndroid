@@ -13,6 +13,7 @@ import com.dardan.sleepguard.core.testing.FakeMelodyRecorder
 import com.dardan.sleepguard.core.testing.FakeNightReportWriter
 import com.dardan.sleepguard.core.testing.FakeNightRepository
 import com.dardan.sleepguard.core.testing.FakePreferencesStore
+import com.dardan.sleepguard.core.testing.FakeProfileStore
 import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 import com.dardan.sleepguard.platform.FileSharing
 import java.io.File
@@ -26,6 +27,7 @@ fun fakeInfrastructure(onboarded: Boolean = true): Infrastructure = Infrastructu
     FakeClipFileStore(),
     FakeRecordingCheckpointStore(),
     FakePreferencesStore(SleepPreferences(hasCompletedOnboarding = onboarded)),
+    FakeProfileStore(),
     newCapture = ::FakeAudioCapture,
     isCharging = { true },
     newClipPlayer = ::FakeClipPlayer,

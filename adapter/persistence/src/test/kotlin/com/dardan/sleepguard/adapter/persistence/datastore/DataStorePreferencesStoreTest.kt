@@ -66,7 +66,9 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
                 syncToHealth = true,
                 enhancedSleepTracking = true,
                 interrupterMode = SnoreInterrupterMode.FIFTEEN_SECONDS,
-                melodyId = 3
+                melodyId = 3,
+                hasCompletedProfile = true,
+                profilePromptDismissCount = 2
             )
         }
         val stored = dataStore.data.first()
@@ -78,5 +80,7 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
         assertEquals(true, stored[booleanPreferencesKey("enhancedSleepTracking")])
         assertEquals("fifteenSeconds", stored[stringPreferencesKey("snoreInterrupterMode")])
         assertEquals(3, stored[intPreferencesKey("snoreInterrupterMelodyID")])
+        assertEquals(true, stored[booleanPreferencesKey("hasCompletedProfile")])
+        assertEquals(2, stored[intPreferencesKey("profilePromptDismissCount")])
     }
 }

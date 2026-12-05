@@ -28,8 +28,8 @@ import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.domain.settings.StorageLimits
 
 /**
- * What Settings asks for. The app maps [onOpenSystemSettings] and [onOpenBatterySettings]; the rest
- * go to the ViewModel.
+ * What Settings asks for. The app maps [onOpenSystemSettings], [onOpenBatterySettings] and
+ * [onOpenProfile]; the rest go to the ViewModel.
  */
 internal class SettingsActions(
     val onSensitivitySelected: (DetectionSensitivity) -> Unit,
@@ -41,6 +41,7 @@ internal class SettingsActions(
     val onHealthSettingChanged: (HealthSetting, Boolean) -> Unit,
     val onOpenSystemSettings: () -> Unit,
     val onOpenBatterySettings: () -> Unit,
+    val onOpenProfile: () -> Unit,
     val onDeleteAllRequested: () -> Unit,
     val onAlertConfirmed: () -> Unit,
     val onAlertDismissed: () -> Unit
@@ -68,6 +69,9 @@ internal fun SettingsScreen(state: SettingsUiState, version: String, actions: Se
             ) {
                 PermissionsSection(state.access, actions)
                 DetectionSection(content.preferences, actions)
+                SettingsCard(stringResource(R.string.settings_section_profile)) {
+                    SettingsLinkRow(stringResource(R.string.settings_profile), actions.onOpenProfile)
+                }
                 StorageSection(content.preferences, actions)
                 DataSection(content.preferences.takeIf { state.hasHealth }, actions)
                 SettingsCard(stringResource(R.string.settings_section_about)) {

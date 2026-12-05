@@ -14,6 +14,7 @@ import com.dardan.sleepguard.core.domain.port.HealthStore
 import com.dardan.sleepguard.core.domain.port.NightReportWriter
 import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
+import com.dardan.sleepguard.core.domain.port.ProfileStore
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
 import com.dardan.sleepguard.platform.FileSharing
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,8 @@ class Infrastructure(
     val clips: ClipFileStore,
     val checkpoints: RecordingCheckpointStore,
     val preferences: PreferencesStore,
+    /** The person's profile, on this device only. */
+    val profiles: ProfileStore,
     /** A microphone for one night. */
     val newCapture: () -> AudioCapture,
     /** Plugged in or full. */
@@ -57,6 +60,7 @@ class Infrastructure(
                 clips = persistence.clips,
                 checkpoints = persistence.checkpoints,
                 preferences = persistence.preferences,
+                profiles = persistence.profile,
                 newCapture = audio::newCapture,
                 isCharging = battery::isCharging,
                 newClipPlayer = audio::newClipPlayer,

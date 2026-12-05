@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- iOS's SleepStrings (profile.*). -->
+    <string name="profile_close">Close</string>
+    <string name="profile_skip">Skip</string>
+    <string name="profile_continue">Continue</string>
+    <string name="profile_back">Back</string>
+    <string name="profile_save">Save Profile</string>
+    <string name="profile_privacy_notice">Everything here stays on your phone. Never uploaded.</string>
+
+    <string name="profile_step_you">You</string>
+    <string name="profile_step_goals">Your Goals</string>
+    <string name="profile_step_habits">Typical Habits</string>
+    <string name="profile_step_personal">Personal Touch</string>
+
+    <string name="profile_field_first_name">First Name</string>
+    <string name="profile_field_birth_year">Birth Year</string>
+    <string name="profile_field_biological_sex">Biological Sex</string>
+    <string name="profile_field_height">Height (cm)</string>
+    <string name="profile_field_weight">Weight (kg)</string>
+    <string name="profile_field_target_bedtime">Target Bedtime</string>
+    <string name="profile_field_target_sleep_hours">Target Sleep Hours</string>
+    <string name="profile_field_primary_goal">Primary Goal</string>
+    <string name="profile_field_caffeine">Caffeine</string>
+    <string name="profile_field_alcohol">Alcohol</string>
+    <string name="profile_field_exercise">Exercise</string>
+    <string name="profile_field_stress">Stress Level</string>
+    <string name="profile_field_screens">Screens Before Bed</string>
+    <string name="profile_field_hobbies">Hobbies</string>
+    <string name="profile_field_occupation">Occupation</string>
+
+    <string name="profile_sex_unspecified">Prefer not to say</string>
+    <string name="profile_sex_female">Female</string>
+    <string name="profile_sex_male">Male</string>
+    <string name="profile_goal_snore_less">Snore Less</string>
+    <string name="profile_goal_sleep_deeper">Sleep Deeper</string>
+    <string name="profile_goal_more_consistent">More Consistent</string>
+    <string name="profile_goal_wake_refreshed">Wake Refreshed</string>
+    <string name="profile_caffeine_none">None</string>
+    <string name="profile_caffeine_light">Light</string>
+    <string name="profile_caffeine_moderate">Moderate</string>
+    <string name="profile_caffeine_heavy">Heavy</string>
+    <string name="profile_alcohol_none">None</string>
+    <string name="profile_alcohol_occasional">Occasional</string>
+    <string name="profile_alcohol_regular">Regular</string>
+    <string name="profile_frequency_rarely">Rarely</string>
+    <string name="profile_frequency_sometimes">Sometimes</string>
+    <string name="profile_frequency_often">Often</string>
+    <string name="profile_stress_low">Low</string>
+    <string name="profile_stress_medium">Medium</string>
+    <string name="profile_stress_high">High</string>
+    <string name="profile_occupation_desk">Desk Job</string>
+    <string name="profile_occupation_active">Active</string>
+    <string name="profile_occupation_shift">Shift Work</string>
+    <string name="profile_occupation_other">Other</string>
+
+    <!-- The hours of sleep beside the slider: 7.5h. -->
+    <string name="profile_sleep_hours">%.1fh</string>
+    <string name="profile_bedtime_ok">OK</string>
+    <string name="profile_bedtime_cancel">Cancel</string>
+    <string name="profile_save_failed_title">Couldn\'t Save Profile</string>
+    <string name="profile_save_failed_message">Your profile couldn\'t be saved. Please try again.</string>
+    <string name="profile_ok">OK</string>
+</resources>

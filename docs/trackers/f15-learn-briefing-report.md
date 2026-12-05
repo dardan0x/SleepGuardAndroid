@@ -21,8 +21,8 @@ The rest of iOS's SleepGuard, in both brands. A night's PDF report and its clips
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
 | F15-T1 | Night report and sharing | Feature | Done | F14 | :core:domain, :adapter:*, :feature:nightdetail, :app | 2026-12-05 | 2026-12-05 |
-| F15-T2 | Profile and its prompt | Feature | In Progress | F15-T1 | :core:domain, :adapter:persistence, :feature:*, :app | 2026-12-05 | — |
-| F15-T3 | Morning briefing | Feature | Backlog | F15-T2 | :core:domain, :adapter:persistence, :feature:*, :app | — | — |
+| F15-T2 | Profile and its prompt | Feature | Done | F15-T1 | :core:domain, :adapter:persistence, :feature:*, :app | 2026-12-05 | 2026-12-05 |
+| F15-T3 | Morning briefing | Feature | In Progress | F15-T2 | :core:domain, :adapter:persistence, :feature:*, :app | 2026-12-05 | — |
 | F15-T4 | Learn tab | Feature | Backlog | F15-T1 | :feature:*, :app | — | — |
 
 ## Task Details
@@ -59,20 +59,33 @@ The rest of iOS's SleepGuard, in both brands. A night's PDF report and its clips
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/data-layer.md`, `presentation-layer.md` |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-05 |
+| Completed | 2026-12-05 |
+| Prompt Used | "go on" after the F15-T2 handover |
 
 **Acceptance Criteria:**
-- [ ] The profile as on iOS (fields, completion) stored on the device; SleepCore's `ProfilePrompt` ported with its tests
-- [ ] The profile editor sheet, from Settings and from the prompt card on Statistics (dismissals as on iOS)
-- [ ] Both brands; every brand variant assembles; `./gradlew check` green; emulator checked
+- [x] The profile as on iOS (fields, completion) stored on the device; SleepCore's `ProfilePrompt` ported with its tests
+- [x] The profile editor sheet, from Settings and from the prompt card on Statistics (dismissals as on iOS)
+- [x] Both brands; every brand variant assembles; `./gradlew check` green; emulator checked
+
+**Notes (T2):**
+- Domain: `profile/SleepProfile` (fields, `completion`, `age`, `hobbies`) and `ProfilePrompt`, with SleepCore's `SleepProfileTests` and `profilePromptRule`; `SleepPreferences.hasCompletedProfile` and `profilePromptDismissCount` (iOS keys). Port `ProfileStore` with `FakeProfileStore` and `ProfileStoreContract`.
+- `:adapter:persistence`: `DataStoreProfileStore` in its own DataStore file (`profile`), keys and values as iOS's JSON (the bedtime as minutes after midnight); excluded from cloud backup and device transfer, as the editor promises it stays on the phone (`BackupRulesTest` checks the path).
+- `:feature:profile` (new): iOS's four pages (You, Your Goals, Typical Habits, Personal Touch), Close and Skip, Continue/Save Profile and Back, privacy note and page dots; each change is stored as made; Save Profile sets `hasCompletedProfile`; a failed write is an alert. Shown as a sheet (`ProfileKey`, the app's bottom-sheet scene) from Settings' new PROFILE row and from Statistics' card.
+- Statistics: the "Make this yours" card above the dashboard when `ProfilePrompt` says so (full nights by `SaveRules`); its chance drawn once per ViewModel; Close counts the dismissal (a count that can't be stored brings the card back).
+- Verified on the emulator (API 36): SleepGuard: Settings → Profile; every page filled (keyboard and number pad, chips, the time picker, the slider), saved, kept after a restart. Lite: the card appeared (on the second launch, the draw), Set Up Profile opened the editor, Close dismissed it and stored the count.
+- Not verified: TalkBack on the real screen (labels checked in tests and the UI tree).
+- Open (owner): the profile is excluded from backup, so it doesn't move to a new phone; confirm or back it up.
+- Deviations from iOS: the bedtime is a time-picker dialog, not an inline wheel; pages change with the buttons, not by swiping; the card is closed with its X, not by swiping it up; no haptics.
 
 ### F15-T3 — Morning briefing
 
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/domain-layer.md`, `presentation-layer.md` |
-| Status | Backlog |
+| Status | In Progress |
+| Started | 2026-12-05 |
 
 **Acceptance Criteria:**
 - [ ] SleepCore's `Briefing`, `BriefingEngine`, `BriefingSchedule` and `LifestyleLog` ported with their tests
