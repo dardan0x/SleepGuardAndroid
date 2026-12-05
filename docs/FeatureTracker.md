@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F14 — Snore Interrupter |
-| Task | — (F14 done) |
-| Branch | `feature/f14-snore-interrupter` (pushed) |
-| Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f14-snore-interrupter` → `main` on GitHub; then plan F15 (Learn, morning briefing, report and sharing) from an up-to-date `main` |
+| Feature | F15 — Learn, morning briefing, report and sharing |
+| Task | F15-T1 — Night report and sharing |
+| Branch | `feature/f15/t1-report-sharing` (local, off `feature/f15-learn-briefing-report`) |
+| Step | `building` |
+| Next action | Port SleepCore's `NightReport` with its tests, then the PDF and sharing from the night detail |
 
 ---
 
@@ -24,21 +24,20 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 15 |
+| Features (tracked) | 16 |
 | Done | 15 |
-| In Progress | 0 |
+| In Progress | 1 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 23 |
+| Total Tasks | 27 |
 | Tasks Done | 23 |
-| Tasks In Progress | 0 |
+| Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 0 |
+| Tasks Backlog | 3 |
 | — | — |
-| **Progress** | **100%** |
+| **Progress** | **85%** |
 
-F15 is planned in `Roadmap.md`; it gets a tracker and enters the counts when it is planned.
 
 ## Features
 
@@ -59,6 +58,7 @@ F15 is planned in `Roadmap.md`; it gets a tracker and enters the counts when it 
 | F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
 | F13 | Health Connect | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f13-health-connect.md) |
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
+| F15 | Learn, morning briefing, report and sharing | P1 | In Progress | 0/4 | ░░░░░░░░░░ 0% | [tracker](trackers/f15-learn-briefing-report.md) |
 
 ## Activity Log
 
@@ -66,6 +66,9 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-05 | F15-T1 | Started | Branch `feature/f15/t1-report-sharing` |
+| 2026-12-05 | F15 | Started | Feature branch `feature/f15-learn-briefing-report`; four tasks (owner): T1 report and sharing, T2 profile, T3 morning briefing, T4 Learn. Both brands; Learn in a Custom Tab from a brand URL |
+| 2026-12-05 | F14 | Merged | Pull request #15 |
 | 2026-12-05 | F14-T2 | Completed | SleepCore's `CustomMelodies` ported; `MelodyRecorder` and `CustomMelodyStore` ports with fakes and a contract; microphone take as AAC (MediaCodec, MediaMuxer), recordings in `filesDir/melodies` (excluded from backup); picker's Record yours, recordings with Delete, the Record page; the night plays one's recording; `assemble check` green (646 tests); emulator: recorded, played back, kept, chosen, stored, deleted. F14 done, waiting for the GitHub merge |
 | 2026-12-05 | F14-T2 | Started | Branch `feature/f14/t2-custom-sound` |
 | 2026-12-05 | F14-T1 | Completed | SleepCore's `SnoreInterrupterMode` and `Melody` ported; `SnoreInterrupter` plays on detection's request with the microphone paused and reports every stop as a melody gap; `:adapter:melodies` (Media3, iOS's eleven sounds, SleepGuard only); prestart row, settings sheet, picker with preview; bedside banner, Stop and Mute; `assemble check` green (608 tests); emulator: settings saved, preview played, banner and Mute; Lite without it. Snore-triggered play not verified (no snore recording) |
@@ -129,6 +132,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
+| F15-T1 | F15 | 2026-12-05 | AI |
 
 ## Blocked
 
@@ -141,6 +145,9 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
+| F15-T2 | F15 | P1 | After T1 (one task at a time) |
+| F15-T3 | F15 | P1 | Needs T2's profile |
+| F15-T4 | F15 | P1 | Needs each brand's Learn URL (owner) |
 
 ## Completed (last 10)
 
