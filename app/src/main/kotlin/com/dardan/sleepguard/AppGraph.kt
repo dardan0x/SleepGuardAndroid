@@ -7,6 +7,7 @@ import com.dardan.sleepguard.core.domain.onboarding.OnboardingPage
 import com.dardan.sleepguard.core.domain.onboarding.OnboardingPages
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
 import com.dardan.sleepguard.core.domain.storage.StorageSweeper
+import com.dardan.sleepguard.core.domain.usecase.AddHealthStagesUseCase
 import com.dardan.sleepguard.core.domain.usecase.CommitNightUseCase
 import com.dardan.sleepguard.core.domain.usecase.DeleteNightsUseCase
 import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
@@ -47,7 +48,12 @@ class AppGraph(
 
     // Process scope: built once, on first use.
     val commitNight: CommitNightUseCase by lazy {
-        CommitNightUseCase(infrastructure.nights, infrastructure.checkpoints)
+        CommitNightUseCase(
+            infrastructure.nights,
+            infrastructure.checkpoints,
+            infrastructure.preferences,
+            infrastructure.health
+        )
     }
     private val deleteNights by lazy { DeleteNightsUseCase(infrastructure.nights, infrastructure.clips) }
     private val discardRecording by lazy { DiscardRecordingUseCase(infrastructure.checkpoints, infrastructure.clips) }
@@ -80,11 +86,15 @@ class AppGraph(
         StorageSweeper(sweep, infrastructure.preferences, infrastructure.nights, nightRecorder.state)
     }
     private val loadNightDetail by lazy { LoadNightDetailUseCase(infrastructure.nights) }
+    private val addHealthStages by lazy {
+        AddHealthStagesUseCase(infrastructure.nights, infrastructure.preferences, infrastructure.health)
+    }
 
     // Screen scope: one ViewModel per back-stack entry, kept for the entry's life.
     fun historyViewModel(): HistoryViewModel = HistoryViewModel(infrastructure.nights, deleteNights)
 
-    fun nightDetailViewModel(id: NightId): NightDetailViewModel = NightDetailViewModel(id, loadNightDetail)
+    fun nightDetailViewModel(id: NightId): NightDetailViewModel =
+        NightDetailViewModel(id, loadNightDetail, addHealthStages)
 
     /** A new player for each sheet; the ViewModel frees it. */
     fun playerViewModel(night: NightId, event: NightEventId): PlayerViewModel =
@@ -100,16 +110,17 @@ class AppGraph(
         LastSevenNightsViewModel(infrastructure.nights, clock.zone)
 
     fun settingsViewModel(): SettingsViewModel =
-        SettingsViewModel(infrastructure.preferences, infrastructure.nights, deleteNights)
+        SettingsViewModel(infrastructure.preferences, infrastructure.nights, deleteNights, infrastructure.health)
 
-    /** No Health page until Health Connect arrives (F13); Notifications where it is a permission. */
+    /** Health where the brand has Health Connect; Notifications where it is a permission. */
     fun onboardingViewModel(): OnboardingViewModel = OnboardingViewModel(
         OnboardingPages(
-            hasHealth = false,
+            hasHealth = infrastructure.health != null,
             hasNotifications = OnboardingPage.NOTIFICATIONS in NightPermissions.onboarding,
             hasBattery = true
         ),
-        infrastructure.preferences
+        infrastructure.preferences,
+        infrastructure.health
     )
 
     fun prestartViewModel(): PrestartViewModel =

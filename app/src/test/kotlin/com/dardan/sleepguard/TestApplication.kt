@@ -5,11 +5,15 @@ import com.dardan.sleepguard.core.testing.FakeAudioCapture
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
 import com.dardan.sleepguard.core.testing.FakeClipPlayer
 import com.dardan.sleepguard.core.testing.FakeClipWaveformSource
+import com.dardan.sleepguard.core.testing.FakeHealthStore
 import com.dardan.sleepguard.core.testing.FakeNightRepository
 import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 
-/** Every port as an in-memory fake, charging; onboarding already finished unless [onboarded] is false. */
+/**
+ * Every port as an in-memory fake, charging; onboarding already finished unless [onboarded] is
+ * false; a health store when this brand has one.
+ */
 fun fakeInfrastructure(onboarded: Boolean = true): Infrastructure = Infrastructure(
     FakeNightRepository(),
     FakeClipFileStore(),
@@ -18,7 +22,8 @@ fun fakeInfrastructure(onboarded: Boolean = true): Infrastructure = Infrastructu
     newCapture = ::FakeAudioCapture,
     isCharging = { true },
     newClipPlayer = ::FakeClipPlayer,
-    waveforms = FakeClipWaveformSource()
+    waveforms = FakeClipWaveformSource(),
+    health = Brand.configuration.health?.let { FakeHealthStore() }
 )
 
 /**

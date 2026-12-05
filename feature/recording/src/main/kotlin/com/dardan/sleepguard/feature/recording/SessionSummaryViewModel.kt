@@ -50,7 +50,8 @@ public class SessionSummaryViewModel(
         viewModelScope.launch {
             val saved = suspendRunCatching { commitNight(current.night) }.getOrNull()
             when (saved) {
-                CommitNightUseCase.Result.SAVED -> recorder.finish()
+                // Health Connect not taking the night doesn't stop it being saved, as on iOS: no alert.
+                CommitNightUseCase.Result.SAVED, CommitNightUseCase.Result.SAVED_NOT_IN_HEALTH -> recorder.finish()
 
                 CommitNightUseCase.Result.TOO_SHORT -> state.update {
                     it.copy(busy = false, alert = SummaryAlert.TOO_SHORT)

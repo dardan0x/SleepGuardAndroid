@@ -31,6 +31,12 @@
 
     <!-- Android's pages (no iOS text). -->
     <string name="onboarding_later">Maybe later</string>
+    <string name="onboarding_health_title">See your sleep\ninside and out 🏥⌚</string>
+    <string name="onboarding_health_body">Connect to Health Connect to unlock sleep stage breakdowns — deep, light, REM, and awake. Paired with your smartwatch, your sleep picture gets even sharper.</string>
+    <string name="onboarding_health_badge">All health data stays on your device</string>
+    <string name="onboarding_health_button">Connect to Health Connect</string>
+    <string name="onboarding_health_granted">Health Connect connected</string>
+    <string name="onboarding_health_skip">Skip for now</string>
     <string name="onboarding_notifications_title">Can we leave\na note? 🔔</string>
     <string name="onboarding_notifications_body">A quiet notification keeps the recording\ngoing all night — and lets you stop it.</string>
     <string name="onboarding_notifications_button">Allow notifications</string>

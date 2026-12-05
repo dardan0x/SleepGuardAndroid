@@ -38,6 +38,7 @@ internal class SettingsActions(
     val onStorageLimitSelected: (Int) -> Unit,
     val onLimitDaysChanged: (Boolean) -> Unit,
     val onMaxDaysSelected: (Int) -> Unit,
+    val onHealthSettingChanged: (HealthSetting, Boolean) -> Unit,
     val onOpenSystemSettings: () -> Unit,
     val onOpenBatterySettings: () -> Unit,
     val onDeleteAllRequested: () -> Unit,
@@ -68,7 +69,7 @@ internal fun SettingsScreen(state: SettingsUiState, version: String, actions: Se
                 PermissionsSection(state.access, actions)
                 DetectionSection(content.preferences, actions)
                 StorageSection(content.preferences, actions)
-                DataSection(actions)
+                DataSection(content.preferences.takeIf { state.hasHealth }, actions)
                 SettingsCard(stringResource(R.string.settings_section_about)) {
                     SettingsRow(stringResource(R.string.settings_version)) {
                         Text(version, color = SleepGuardTheme.palette.textTertiary, fontSize = 16.sp)
@@ -134,10 +135,23 @@ private fun StorageSection(preferences: SleepPreferences, actions: SettingsActio
     }
 }
 
+/** Delete all, after the Health switches when the app has Health Connect ([health] not `null`), as on iOS. */
 @Composable
-private fun DataSection(actions: SettingsActions) {
+private fun DataSection(health: SleepPreferences?, actions: SettingsActions) {
     val palette = SleepGuardTheme.palette
     SettingsCard(stringResource(R.string.settings_section_data)) {
+        if (health != null) {
+            SettingsToggleRow(
+                stringResource(R.string.settings_sync_health),
+                health.syncToHealth,
+                onChange = { actions.onHealthSettingChanged(HealthSetting.SYNC, it) }
+            )
+            SettingsToggleRow(
+                stringResource(R.string.settings_enhanced_sleep_tracking),
+                health.enhancedSleepTracking,
+                onChange = { actions.onHealthSettingChanged(HealthSetting.ENHANCED_TRACKING, it) }
+            )
+        }
         SettingsRow(
             stringResource(R.string.settings_delete_all),
             Modifier.clickable(role = Role.Button, onClick = actions.onDeleteAllRequested),

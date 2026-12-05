@@ -21,6 +21,40 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 
+/** Health Connect: the night's sleep stages in, the night out. Asks, or says it's connected; "skip" moves on. */
+@Composable
+internal fun HealthPage(permission: OnboardingPermission, onRequest: () -> Unit, onSkip: () -> Unit) {
+    val palette = SleepGuardTheme.palette
+    val granted = permission == OnboardingPermission.GRANTED
+    OnboardingPageFrame(
+        visual = {
+            Box(Modifier.size(160.dp).background(palette.scoreGreen.copy(alpha = 0.15f), CircleShape))
+            Icon(
+                painterResource(if (granted) R.drawable.ic_onboarding_granted else R.drawable.ic_onboarding_health),
+                null,
+                Modifier.size(72.dp),
+                tint = palette.scoreGreen
+            )
+        },
+        text = {
+            OnboardingTitle(stringResource(R.string.onboarding_health_title))
+            OnboardingBody(stringResource(R.string.onboarding_health_body))
+            OnboardingBadge(stringResource(R.string.onboarding_health_badge), palette.textSecondary, palette.bgElevated)
+        },
+        buttons = {
+            OnboardingPrimaryButton(
+                title = stringResource(
+                    if (granted) R.string.onboarding_health_granted else R.string.onboarding_health_button
+                ),
+                onClick = onRequest,
+                color = palette.scoreGreen.takeIf { granted } ?: palette.accent,
+                busy = permission == OnboardingPermission.REQUESTING
+            )
+            OnboardingSecondaryButton(stringResource(R.string.onboarding_health_skip), onSkip)
+        }
+    )
+}
+
 /** The microphone: needed to hear snoring. Asks, or says it's ready; "not now" moves on. */
 @Composable
 internal fun MicrophonePage(permission: OnboardingPermission, onRequest: () -> Unit, onSkip: () -> Unit) {

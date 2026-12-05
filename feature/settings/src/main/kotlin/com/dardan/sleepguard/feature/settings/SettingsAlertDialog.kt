@@ -43,6 +43,12 @@ internal fun SettingsAlertDialog(alert: SettingsAlert, actions: SettingsActions)
             stringResource(R.string.settings_save_failed_message),
             actions.onAlertDismissed
         )
+
+        SettingsAlert.HealthUnavailable -> Failure(
+            stringResource(R.string.settings_health_unavailable_title),
+            stringResource(R.string.settings_health_unavailable_message),
+            actions.onAlertDismissed
+        )
     }
 }
 

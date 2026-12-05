@@ -167,7 +167,7 @@ Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in
 - **Permissions** are requested in context, with the reason. The app works, without recording, when the microphone is denied.
 - **Nothing leaves the device:**
   - no `INTERNET` permission until a feature needs one;
-  - only the launcher Activity is exported;
+  - only the launcher Activity is exported, plus Health Connect's privacy screen in the brands that have it (ADR 0015);
   - clips are shared via `FileProvider`, started by the user;
   - no audio, paths or health data in logs;
   - R8 in release builds;
@@ -253,6 +253,6 @@ Local notes (`docs/architecture/`): `INDEX.md` for orientation, then:
 | `testing-strategy.md`, `coding-standards.md` | Tests and code quality |
 | `android-platform-integration.md`, `security-and-privacy.md` | Platform and privacy |
 | `brands.md`, `feature-template.md`, `rules.md` | Brands, building a feature, the review checklist |
-| `decision-records/` | ADRs 0001–0011 |
+| `decision-records/` | ADRs 0001–0016 |
 
 Research behind the decisions: `docs/RESEARCH.md`.

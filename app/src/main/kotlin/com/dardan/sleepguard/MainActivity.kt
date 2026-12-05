@@ -139,6 +139,7 @@ class MainActivity : ComponentActivity() {
                     viewModel { graph.onboardingViewModel() },
                     appName = stringResource(R.string.app_name),
                     permissions = NightPermissions.onboarding,
+                    healthAccess = graph.brand.health?.requestAccess,
                     onOpenBatterySettings = ::openBatterySettings,
                     onFinished = onFinished
                 )

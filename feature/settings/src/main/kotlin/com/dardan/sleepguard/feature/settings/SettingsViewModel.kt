@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dardan.sleepguard.core.domain.common.suspendRunCatching
 import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
+import com.dardan.sleepguard.core.domain.port.HealthStore
 import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
@@ -20,6 +21,7 @@ import kotlinx.coroutines.launch
  * The user's settings, live from the store: each change is written at once and shows when
  * the store has it. Deleting all recordings, or making a storage limit stricter (turning it
  * on or lowering it: the sweep then deletes old audio), asks first; a failure is an alert.
+ * A Health switch turns on only once Health Connect allows the app, as on iOS.
  */
 public class SettingsViewModel(
     // A plain read and write: the port itself (domain-layer.md).
@@ -27,18 +29,21 @@ public class SettingsViewModel(
     // Only for the ids of every night to delete.
     private val nights: NightRepository,
     // Records and clips: two ports, so a use case.
-    private val deleteNights: DeleteNightsUseCase
+    private val deleteNights: DeleteNightsUseCase,
+    /** `null` in an app without a health store: no Health switches. */
+    private val health: HealthStore?
 ) : ViewModel() {
     private val access = MutableStateFlow<SettingsAccess?>(null)
     private val alert = MutableStateFlow<SettingsAlert?>(null)
+    private val askingHealth = MutableStateFlow<HealthSetting?>(null)
 
     public val uiState: StateFlow<SettingsUiState> =
-        combine(preferences.observe(), access, alert) { stored, access, alert ->
-            SettingsUiState(SettingsUiState.Content.Loaded(stored), access, alert)
+        combine(preferences.observe(), access, alert, askingHealth) { stored, access, alert, asking ->
+            SettingsUiState(SettingsUiState.Content.Loaded(stored), access, alert, health != null, asking)
         }.stateIn(
             viewModelScope,
             SharingStarted.WhileSubscribed(KEEP_ALIVE_MS),
-            SettingsUiState(SettingsUiState.Content.Loading)
+            SettingsUiState(SettingsUiState.Content.Loading, hasHealth = health != null)
         )
 
     public fun onSensitivitySelected(sensitivity: DetectionSensitivity): Unit = save {
@@ -81,6 +86,32 @@ public class SettingsViewModel(
         }
     }
 
+    /** A Health switch: off at once; on when Health Connect allows the app, after asking it if needed. */
+    public fun onHealthSettingChanged(setting: HealthSetting, on: Boolean) {
+        val store = health ?: return
+        when {
+            !on -> save { it.with(setting, false) }
+
+            !store.isAvailable() -> alert.value = SettingsAlert.HealthUnavailable
+
+            else -> viewModelScope.launch {
+                // Unreachable reads as not allowed: Health Connect's screen asks.
+                if (suspendRunCatching { store.canWrite() }.getOrDefault(false)) {
+                    save { it.with(setting, true) }
+                } else {
+                    askingHealth.value = setting
+                }
+            }
+        }
+    }
+
+    /** Health Connect's screen answered; the switch that asked stays off unless writing sleep is allowed. */
+    public fun onHealthAccessResult(granted: Boolean) {
+        val setting = askingHealth.value ?: return
+        askingHealth.value = null
+        if (granted) save { it.with(setting, true) }
+    }
+
     /** The screen checked what the system allows (it can change in the system's settings). */
     public fun onAccessChecked(access: SettingsAccess) {
         this.access.value = access
@@ -106,7 +137,7 @@ public class SettingsViewModel(
 
             is SettingsAlert.ConfirmDayLimit -> save { it.copy(limitDays = true, maxDays = asked.days) }
 
-            SettingsAlert.DeleteAllFailed, SettingsAlert.SaveFailed, null -> Unit
+            SettingsAlert.DeleteAllFailed, SettingsAlert.SaveFailed, SettingsAlert.HealthUnavailable, null -> Unit
         }
     }
 
@@ -125,6 +156,11 @@ public class SettingsViewModel(
         /** Keeps the settings observed across a configuration change (presentation-layer.md). */
         const val KEEP_ALIVE_MS = 5_000L
     }
+}
+
+private fun SleepPreferences.with(setting: HealthSetting, on: Boolean): SleepPreferences = when (setting) {
+    HealthSetting.SYNC -> copy(syncToHealth = on)
+    HealthSetting.ENHANCED_TRACKING -> copy(enhancedSleepTracking = on)
 }
 
 /** The settings shown, once read. */

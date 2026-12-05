@@ -18,6 +18,43 @@
     <string name="nightdetail_kind_sleep_talking">Sleep talking</string>
     <string name="nightdetail_kind_coughing">Coughing</string>
     <string name="nightdetail_kind_noise">Noise</string>
+    <!-- Sleep stages (iOS's SleepStagesCard and its sheet) -->
+    <string name="stages_label">SLEEP STAGES</string>
+    <string name="stages_chart">Sleep stages</string>
+    <string name="stages_info_title">About Sleep Stages</string>
+    <string name="stages_collapse">Collapse</string>
+    <string name="stages_expand">Expand</string>
+    <string name="stages_close">Close</string>
+    <string name="stages_awake">Awake</string>
+    <string name="stages_rem">REM</string>
+    <string name="stages_light">Light</string>
+    <string name="stages_deep">Deep</string>
+    <string name="stages_light_sleep">Light Sleep</string>
+    <string name="stages_deep_sleep">Deep Sleep</string>
+    <string name="stages_legend_item">%1$s: %2$s</string>
+    <string name="stages_chart_item">%1$s %2$d%%</string>
+    <string name="stages_percent">%1$d%%</string>
+    <string name="stages_percent_time">%1$d%% · %2$s</string>
+    <string name="stages_your_stages">Your Stages</string>
+    <string name="stages_status_good">Good</string>
+    <string name="stages_status_low">Low</string>
+    <string name="stages_status_high">High</string>
+    <string name="stages_recommended">Recommended: %1$s</string>
+    <string name="stages_recommended_awake">≤ 8%</string>
+    <string name="stages_recommended_rem">≥ 18%</string>
+    <string name="stages_recommended_light">45–55%</string>
+    <string name="stages_recommended_deep">≥ 15%</string>
+    <string name="stages_awake_description">Time spent awake during the night. Brief awakenings are normal.</string>
+    <string name="stages_rem_description">Rapid Eye Movement sleep. Important for memory, learning, and mood.</string>
+    <string name="stages_light_description">Light sleep transitions you between wakefulness and deeper stages.</string>
+    <string name="stages_deep_description">Deep sleep restores the body, supports immune function, and aids recovery.</string>
+    <string name="stages_score_impact">Score Impact</string>
+    <string name="stages_score_formula">Sleep stages can affect your score by up to 15 points. Targets: Deep ≥ 15%, REM ≥ 18%, Awake ≤ 8%.</string>
+    <plurals name="stages_penalty">
+        <item quantity="one">This session\'s stage penalty: -%1$d point</item>
+        <item quantity="other">This session\'s stage penalty: -%1$d points</item>
+    </plurals>
+    <string name="stages_no_penalty">This session has no stage penalty — great sleep architecture!</string>
     <!-- Player sheet -->
     <string name="player_title_snoring">Snoring Player</string>
     <string name="player_title_sleep_talking">Sleep Talking Player</string>

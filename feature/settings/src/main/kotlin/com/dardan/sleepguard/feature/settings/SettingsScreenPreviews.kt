@@ -9,12 +9,13 @@ import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 
-private val noActions = SettingsActions({}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+private val noActions = SettingsActions({}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {}, {}, {}, {})
 
 private val loaded =
     SettingsUiState(
         SettingsUiState.Content.Loaded(SleepPreferences()),
-        access = SettingsAccess(microphone = true, batteryUnrestricted = true)
+        access = SettingsAccess(microphone = true, batteryUnrestricted = true),
+        hasHealth = true
     )
 
 @Composable

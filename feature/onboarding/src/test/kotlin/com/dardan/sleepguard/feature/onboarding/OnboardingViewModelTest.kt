@@ -2,6 +2,7 @@ package com.dardan.sleepguard.feature.onboarding
 
 import com.dardan.sleepguard.core.domain.onboarding.OnboardingPage
 import com.dardan.sleepguard.core.domain.onboarding.OnboardingPages
+import com.dardan.sleepguard.core.testing.FakeHealthStore
 import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.MainDispatcherRule
 import java.io.IOException
@@ -24,7 +25,9 @@ class OnboardingViewModelTest {
     private val preferences = FakePreferencesStore()
 
     // Lazy: built inside the test, after the rule has replaced Dispatchers.Main.
-    private val viewModel by lazy { OnboardingViewModel(OnboardingPages(hasHealth = false), preferences) }
+    private val viewModel by lazy {
+        OnboardingViewModel(OnboardingPages(hasHealth = false), preferences, health = null)
+    }
 
     private val state get() = viewModel.uiState.value
 
@@ -116,7 +119,11 @@ class OnboardingViewModelTest {
 
     @Test
     fun `Android's pages come between the microphone and the start`() {
-        val all = OnboardingViewModel(OnboardingPages(false, hasNotifications = true, hasBattery = true), preferences)
+        val all = OnboardingViewModel(
+            OnboardingPages(false, hasNotifications = true, hasBattery = true),
+            preferences,
+            health = null
+        )
         all.onPageShown(OnboardingPage.MICROPHONE)
         all.onNext()
         assertEquals(OnboardingPage.NOTIFICATIONS, all.uiState.value.page)
@@ -124,5 +131,50 @@ class OnboardingViewModelTest {
         assertEquals(OnboardingPage.BATTERY, all.uiState.value.page)
         all.onSkip()
         assertEquals(OnboardingPage.START, all.uiState.value.page)
+    }
+
+    private val health = FakeHealthStore()
+    private val withHealth by lazy { OnboardingViewModel(OnboardingPages(hasHealth = true), preferences, health) }
+
+    @Test
+    fun `Health Connect granted turns on writing nights and reading stages, then moves on`() =
+        runTest(main.dispatcher) {
+            withHealth.onPageShown(OnboardingPage.HEALTH)
+            withHealth.onRequestPermission()
+            assertEquals(OnboardingPermission.REQUESTING, withHealth.uiState.value.permission(OnboardingPage.HEALTH))
+
+            withHealth.onPermissionResult(granted = true)
+            runCurrent()
+            assertTrue(preferences.current.value.syncToHealth)
+            assertTrue(preferences.current.value.enhancedSleepTracking)
+            advanceTimeBy(801)
+            assertEquals(OnboardingPage.MICROPHONE, withHealth.uiState.value.page)
+        }
+
+    @Test
+    fun `Health Connect refused moves on and turns nothing on`() = runTest(main.dispatcher) {
+        withHealth.onPageShown(OnboardingPage.HEALTH)
+        withHealth.onRequestPermission()
+        withHealth.onPermissionResult(granted = false)
+        runCurrent()
+        assertEquals(OnboardingPage.MICROPHONE, withHealth.uiState.value.page)
+        assertFalse(preferences.current.value.syncToHealth)
+    }
+
+    @Test
+    fun `on a phone without Health Connect, its button moves on without asking`() {
+        health.available = false
+        withHealth.onPageShown(OnboardingPage.HEALTH)
+        withHealth.onRequestPermission()
+        assertEquals(OnboardingPage.MICROPHONE, withHealth.uiState.value.page)
+        assertEquals(OnboardingPermission.NOT_ASKED, withHealth.uiState.value.permission(OnboardingPage.HEALTH))
+    }
+
+    @Test
+    fun `access already given in Health Connect shows as granted when the screen resumes`() = runTest(main.dispatcher) {
+        health.writable = true
+        withHealth.onCheckHealth()
+        runCurrent()
+        assertEquals(OnboardingPermission.GRANTED, withHealth.uiState.value.permission(OnboardingPage.HEALTH))
     }
 }
