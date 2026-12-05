@@ -5,7 +5,10 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
+import com.dardan.sleepguard.core.domain.interrupter.SnoreInterrupterMode
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.testing.PreferencesStoreContract
@@ -46,6 +49,8 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
             it[PreferencesCodec.STORAGE_LIMIT_MB] = 0
             it[PreferencesCodec.MAX_DAYS] = -1
             it[PreferencesCodec.RECORDING_DELAY] = 20
+            it[PreferencesCodec.INTERRUPTER_MODE] = "loud"
+            it[PreferencesCodec.MELODY_ID] = 0
         }
         assertEquals(SleepPreferences(), createStore().observe().first())
     }
@@ -59,7 +64,9 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
                 recordingDelayMinutes = 30,
                 hasCompletedOnboarding = true,
                 syncToHealth = true,
-                enhancedSleepTracking = true
+                enhancedSleepTracking = true,
+                interrupterMode = SnoreInterrupterMode.FIFTEEN_SECONDS,
+                melodyId = 3
             )
         }
         val stored = dataStore.data.first()
@@ -69,5 +76,7 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
         assertEquals(true, stored[PreferencesCodec.HAS_COMPLETED_ONBOARDING])
         assertEquals(true, stored[booleanPreferencesKey("syncToHealthKit")])
         assertEquals(true, stored[booleanPreferencesKey("enhancedSleepTracking")])
+        assertEquals("fifteenSeconds", stored[stringPreferencesKey("snoreInterrupterMode")])
+        assertEquals(3, stored[intPreferencesKey("snoreInterrupterMelodyID")])
     }
 }

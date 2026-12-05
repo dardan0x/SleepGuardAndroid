@@ -62,4 +62,38 @@
     </plurals>
     <string name="recording_save_failed_title">Couldn\'t Save</string>
     <string name="recording_save_failed_message">The night couldn\'t be saved. Try again.</string>
+    <!-- Snore Interrupter (SleepGuard's strings) -->
+    <string name="interrupter_title">Snore Interrupter</string>
+    <string name="interrupter_row_helper">Plays a sound when snoring is detected during your session.</string>
+    <string name="interrupter_mode_never">Off</string>
+    <string name="interrupter_mode_always">Always</string>
+    <string name="interrupter_mode_five_seconds">5 seconds</string>
+    <string name="interrupter_mode_fifteen_seconds">15 seconds</string>
+    <string name="interrupter_mode_thirty_seconds">30 seconds</string>
+    <string name="interrupter_mode_sixty_seconds">60 seconds</string>
+    <string name="interrupter_sheet_description">We\'ll play a tune for this duration when snoring is detected.</string>
+    <string name="interrupter_sheet_subtitle">Always plays from the start.</string>
+    <string name="interrupter_sound">Interrupter sound</string>
+    <string name="interrupter_sound_enabled">Sound enabled</string>
+    <string name="interrupter_sound_disabled">Sound disabled</string>
+    <string name="interrupter_save">SAVE</string>
+    <string name="interrupter_cancel">Cancel</string>
+    <string name="interrupter_back">Back</string>
+    <string name="interrupter_previewing">Playing</string>
+    <string name="interrupter_bedside_enabled">Snore Interrupter is enabled</string>
+    <string name="interrupter_mute">Mute for session</string>
+    <string name="interrupter_playing">Playing: %1$s</string>
+    <string name="interrupter_stop">Stop</string>
+    <string name="melody_funny_alarm">Funny Alarm</string>
+    <string name="melody_clapping">Clapping</string>
+    <string name="melody_snare_clap">Snare Clap</string>
+    <string name="melody_bird_chittering">Bird Chittering</string>
+    <string name="melody_cute_cat_meow">Cute Cat Meow</string>
+    <string name="melody_attention_chime">Attention Chime</string>
+    <string name="melody_baby_stop_female">Baby Stop - Female Voice</string>
+    <string name="melody_baby_stop_male">Baby Stop - Male Voice</string>
+    <string name="melody_acoustic_guitar">Acoustic Guitar</string>
+    <string name="melody_squeaky_toy">Squeaky Toy</string>
+    <string name="melody_funny_cartoon">Funny Cartoon</string>
+    <string name="melody_default">Melody</string>
 </resources>

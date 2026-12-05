@@ -9,6 +9,7 @@ import com.dardan.sleepguard.core.domain.port.ClipFileStore
 import com.dardan.sleepguard.core.domain.port.ClipPlayer
 import com.dardan.sleepguard.core.domain.port.ClipWaveformSource
 import com.dardan.sleepguard.core.domain.port.HealthStore
+import com.dardan.sleepguard.core.domain.port.MelodyPlayer
 import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
@@ -28,7 +29,9 @@ class Infrastructure(
     val newClipPlayer: () -> ClipPlayer,
     val waveforms: ClipWaveformSource,
     /** Health Connect; `null` in a brand without it. */
-    val health: HealthStore?
+    val health: HealthStore?,
+    /** A Snore Interrupter player, for a night or a picker; `null` in a brand without it. */
+    val newMelodyPlayer: (() -> MelodyPlayer)?
 ) {
     companion object {
         fun production(context: Context, brand: BrandConfiguration): Infrastructure {
@@ -50,7 +53,8 @@ class Infrastructure(
                 isCharging = battery::isCharging,
                 newClipPlayer = audio::newClipPlayer,
                 waveforms = audio.waveforms,
-                health = brand.health?.store?.invoke(context)
+                health = brand.health?.store?.invoke(context),
+                newMelodyPlayer = brand.interrupter?.invoke(context)
             )
         }
     }

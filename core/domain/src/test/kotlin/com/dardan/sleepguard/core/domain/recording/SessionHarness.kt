@@ -6,7 +6,10 @@ import com.dardan.sleepguard.core.domain.model.SoundCategory
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
 import com.dardan.sleepguard.core.testing.FakeAudioCapture
 import com.dardan.sleepguard.core.testing.Sample
+import java.time.Clock
 import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
 import java.util.Locale
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
@@ -35,16 +38,27 @@ internal class SessionHarness(
     scope: TestScope,
     sensitivity: DetectionSensitivity = DetectionSensitivity.MEDIUM,
     sleepTalking: Boolean = false,
-    checkpoints: RecordingCheckpointStore? = null
+    checkpoints: RecordingCheckpointStore? = null,
+    interrupter: ((Clock) -> InterrupterSetup)? = null
 ) {
     val capture = FakeAudioCapture()
+
+    /** The time of the latest sample: when the night's melody stops, by its clock. */
+    val clock = object : Clock() {
+        override fun getZone(): ZoneId = ZoneOffset.UTC
+
+        override fun withZone(zone: ZoneId?): Clock = this
+
+        override fun instant(): Instant = at(SAMPLE_MILLIS * tick)
+    }
     val session = RecordingSession(
         capture,
         scope.backgroundScope,
         StandardTestDispatcher(scope.testScheduler),
         Sample.start,
-        RecordingSession.Settings(sensitivity, sleepTalking),
-        checkpoints
+        RecordingSettings(sensitivity, sleepTalking),
+        checkpoints,
+        interrupterSetup = interrupter?.invoke(clock)
     )
     private var tick = 0
     private var stopped: RecordingDraft? = null

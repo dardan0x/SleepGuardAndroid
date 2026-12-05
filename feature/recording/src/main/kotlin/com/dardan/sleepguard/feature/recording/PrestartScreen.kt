@@ -46,10 +46,14 @@ internal class PrestartActions(
     val onStartAnyway: () -> Unit,
     val onOpenSettings: () -> Unit,
     val onOpenBatterySettings: () -> Unit,
-    val onAlertDismissed: () -> Unit
+    val onAlertDismissed: () -> Unit,
+    val interrupter: InterrupterActions
 )
 
-/** Before a night: what to expect, the tips, the start delay, then Start and Cancel at the bottom. */
+/**
+ * Before a night: what to expect, the tips, the start delay, the Snore Interrupter where the brand
+ * has it, then Start and Cancel at the bottom.
+ */
 @Composable
 internal fun PrestartScreen(state: PrestartUiState, appName: String, actions: PrestartActions) {
     val palette = SleepGuardTheme.palette
@@ -61,6 +65,7 @@ internal fun PrestartScreen(state: PrestartUiState, appName: String, actions: Pr
             PrestartHeader()
             PrestartTips(state.batteryRestricted, actions.onOpenBatterySettings)
             DelayOptions(state.delayMinutes, actions.onDelaySelected)
+            state.interrupter?.let { InterrupterRow(it.mode, actions.interrupter.onOpen) }
         }
         Column(
             Modifier.padding(horizontal = Spacing.xl).navigationBarsPadding(),
@@ -78,6 +83,7 @@ internal fun PrestartScreen(state: PrestartUiState, appName: String, actions: Pr
         }
     }
     state.alert?.let { PrestartAlertDialog(it, appName, actions) }
+    state.interrupter?.editing?.let { InterrupterSheet(it, actions.interrupter) }
 }
 
 /** Moon tile, title and body copy. */

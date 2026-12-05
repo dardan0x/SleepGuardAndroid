@@ -1,12 +1,14 @@
 package com.dardan.sleepguard.core.domain.settings
 
 import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
+import com.dardan.sleepguard.core.domain.interrupter.Melody
+import com.dardan.sleepguard.core.domain.interrupter.SnoreInterrupterMode
 import com.dardan.sleepguard.core.domain.recording.RecordingDelay
 
 /**
  * The user's settings that the app has a feature for, with their defaults in one place
  * (SleepCore's `SleepPreferences`, plus SleepGuard's `enhancedSleepTracking`; its other fields
- * arrive with their features: the Snore Interrupter in F14, the briefing and profile in F15).
+ * arrive with their features: the briefing and profile in F15).
  */
 public data class SleepPreferences(
     val sensitivity: DetectionSensitivity = DetectionSensitivity.MEDIUM,
@@ -22,7 +24,11 @@ public data class SleepPreferences(
     /** Write each saved night to the health store (brands that have one). */
     val syncToHealth: Boolean = false,
     /** Read a wearable's sleep stages from the health store into the night (brands that have one). */
-    val enhancedSleepTracking: Boolean = false
+    val enhancedSleepTracking: Boolean = false,
+    /** How long the Snore Interrupter plays (brands that have it). */
+    val interrupterMode: SnoreInterrupterMode = SnoreInterrupterMode.NEVER,
+    /** The Snore Interrupter's melody; [Melody.resolve] reads it, so a deleted one falls back. */
+    val melodyId: Int = Melody.DEFAULT_ID
 ) {
     init {
         require(recordingDelayMinutes in RecordingDelay.options) { "A delay is one of the options" }

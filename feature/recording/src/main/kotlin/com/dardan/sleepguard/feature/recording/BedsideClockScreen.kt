@@ -41,7 +41,9 @@ public fun BedsideClockRoute(viewModel: BedsideClockViewModel) {
             onStop = viewModel::onStop,
             onKeepRecording = viewModel::onKeepRecording,
             onStopAnyway = viewModel::onStopAnyway,
-            onFailureAcknowledged = viewModel::onFailureAcknowledged
+            onFailureAcknowledged = viewModel::onFailureAcknowledged,
+            onStopMelody = viewModel::onStopMelody,
+            onMuteMelody = viewModel::onMuteMelody
         ),
         minimumMinutes = viewModel.minimumMinutes
     )
@@ -51,10 +53,15 @@ internal class BedsideActions(
     val onStop: () -> Unit,
     val onKeepRecording: () -> Unit,
     val onStopAnyway: () -> Unit,
-    val onFailureAcknowledged: () -> Unit
+    val onFailureAcknowledged: () -> Unit,
+    val onStopMelody: () -> Unit,
+    val onMuteMelody: () -> Unit
 )
 
-/** The screen left on the nightstand: events so far, a dim clock, how long it has recorded, the snoring tier, Stop. */
+/**
+ * The screen left on the nightstand: events so far, the Snore Interrupter's banner or controls, a
+ * dim clock, how long it has recorded, the snoring tier, Stop.
+ */
 @Composable
 internal fun BedsideClockScreen(
     state: BedsideUiState,
@@ -70,6 +77,7 @@ internal fun BedsideClockScreen(
             Spacer(Modifier.weight(1f))
             EventsBadge(state.eventCount)
         }
+        state.interrupter?.let { MelodyControls(it, actions) }
         Spacer(Modifier.weight(1f))
         ClockFace(state.time, zone)
         Spacer(Modifier.weight(1f))

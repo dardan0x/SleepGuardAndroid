@@ -57,7 +57,16 @@ public fun PrestartRoute(
             onStartAnyway = viewModel::onStartAnyway,
             onOpenSettings = onOpenSettings,
             onOpenBatterySettings = onOpenBatterySettings,
-            onAlertDismissed = viewModel::onAlertDismissed
+            onAlertDismissed = viewModel::onAlertDismissed,
+            interrupter = InterrupterActions(
+                onOpen = viewModel::onInterrupterOpened,
+                onModeSelected = viewModel::onInterrupterModeSelected,
+                onSound = viewModel::onSoundOpened,
+                onMelodySelected = viewModel::onMelodySelected,
+                onSoundDone = viewModel::onSoundDone,
+                onSave = viewModel::onInterrupterSaved,
+                onCancel = viewModel::onInterrupterCancelled
+            )
         )
     )
 }
