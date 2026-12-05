@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the app may hand to the share sheet: the night report (cache) and events' clips. Nothing else. -->
+<paths>
+    <cache-path name="reports" path="reports/" />
+    <files-path name="clips" path="clips/" />
+</paths>

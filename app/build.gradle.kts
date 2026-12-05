@@ -48,6 +48,7 @@ dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.adapter.persistence)
     implementation(projects.adapter.audio)
+    implementation(projects.adapter.report)
     // A capability: only the brands that have Health Connect link it (brands.md).
     "sleepguardImplementation"(projects.adapter.health)
     // The Snore Interrupter: its player and sound files, only in the brands that have it.

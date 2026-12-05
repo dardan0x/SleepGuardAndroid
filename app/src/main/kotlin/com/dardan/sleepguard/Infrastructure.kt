@@ -4,15 +4,18 @@ import android.content.Context
 import android.os.BatteryManager
 import com.dardan.sleepguard.adapter.audio.AudioAdapters
 import com.dardan.sleepguard.adapter.persistence.PersistenceAdapters
+import com.dardan.sleepguard.adapter.report.ReportAdapters
 import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.port.AudioCapture
 import com.dardan.sleepguard.core.domain.port.ClipFileStore
 import com.dardan.sleepguard.core.domain.port.ClipPlayer
 import com.dardan.sleepguard.core.domain.port.ClipWaveformSource
 import com.dardan.sleepguard.core.domain.port.HealthStore
+import com.dardan.sleepguard.core.domain.port.NightReportWriter
 import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
+import com.dardan.sleepguard.platform.FileSharing
 import kotlinx.coroutines.Dispatchers
 
 /** The ports the app runs on, and what it asks the device: adapters in production, fakes in tests. */
@@ -31,7 +34,11 @@ class Infrastructure(
     /** Health Connect; `null` in a brand without it. */
     val health: HealthStore?,
     /** The Snore Interrupter's players, recorder and recordings; `null` in a brand without it. */
-    val sounds: InterrupterSounds?
+    val sounds: InterrupterSounds?,
+    /** A night's PDF report. */
+    val reports: NightReportWriter,
+    /** Reports and clips to the share sheet, from the folders the adapters write. */
+    val sharing: FileSharing
 ) {
     companion object {
         fun production(context: Context, brand: BrandConfiguration): Infrastructure {
@@ -43,6 +50,7 @@ class Infrastructure(
                 cpuDispatcher = Dispatchers.Default,
                 microphoneStandIn = MicrophoneStandIn.file(context)
             )
+            val report = ReportAdapters(context, ioDispatcher = Dispatchers.IO)
             val battery = context.getSystemService(BatteryManager::class.java)
             return Infrastructure(
                 nights = persistence.nights,
@@ -54,7 +62,9 @@ class Infrastructure(
                 newClipPlayer = audio::newClipPlayer,
                 waveforms = audio.waveforms,
                 health = brand.health?.store?.invoke(context),
-                sounds = brand.interrupter?.invoke(context)
+                sounds = brand.interrupter?.invoke(context),
+                reports = report.writer,
+                sharing = FileSharing(reports = report.reportsDirectory, clips = persistence.clipsDirectory)
             )
         }
     }

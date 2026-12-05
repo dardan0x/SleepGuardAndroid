@@ -97,7 +97,7 @@ class AppGraph(
     fun historyViewModel(): HistoryViewModel = HistoryViewModel(infrastructure.nights, deleteNights)
 
     fun nightDetailViewModel(id: NightId): NightDetailViewModel =
-        NightDetailViewModel(id, loadNightDetail, addHealthStages)
+        NightDetailViewModel(id, loadNightDetail, addHealthStages, infrastructure.reports, infrastructure.clips)
 
     /** A new player for each sheet; the ViewModel frees it. */
     fun playerViewModel(night: NightId, event: NightEventId): PlayerViewModel =

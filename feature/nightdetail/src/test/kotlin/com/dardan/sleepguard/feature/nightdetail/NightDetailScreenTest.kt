@@ -57,10 +57,21 @@ class NightDetailScreenTest {
     private var retries = 0
     private val filters = mutableListOf<EventFilter>()
     private val played = mutableListOf<NightEventId>()
+    private val calls = mutableListOf<String>()
 
     private fun show(state: NightDetailUiState) = compose.setContent {
         SleepGuardTheme(SleepGuardPalette) {
-            NightDetailScreen(state, { backs++ }, { retries++ }, { filters += it }, { played += it }, ZoneOffset.UTC)
+            NightDetailScreen(
+                state,
+                { backs++ },
+                { retries++ },
+                { filters += it },
+                { played += it },
+                ZoneOffset.UTC,
+                onExportReport = { calls += "report" },
+                onShareClip = { calls += "share ${it.value}" },
+                onAlertDismissed = { calls += "dismiss" }
+            )
         }
     }
 
@@ -118,5 +129,44 @@ class NightDetailScreenTest {
         compose.onNodeWithText("Back").performClick()
 
         assertEquals(1, backs)
+    }
+
+    @Test
+    fun `a loaded night offers Export PDF report`() {
+        show(loaded)
+        compose.onNodeWithContentDescription("Export PDF report").performClick()
+        assertEquals(listOf("report"), calls)
+    }
+
+    @Test
+    fun `while the report is made, the button shows it is generating`() {
+        show(loaded.copy(isMakingReport = true))
+        compose.onNodeWithContentDescription("Generating report").assertExists()
+        compose.onNodeWithContentDescription("Export PDF report").assertDoesNotExist()
+    }
+
+    @Test
+    fun `a row without a clip has no Share`() {
+        show(loaded)
+        val snoring = "Snoring, 11:30\u202FPM, 2:30"
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasContentDescription(snoring))
+        compose.onNodeWithContentDescription(snoring).assertIsDisplayed()
+        compose.onNodeWithContentDescription("Share").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Share sends the row's clip`() {
+        show(loaded.copy(clips = mapOf(NightEventId("a") to "a.m4a")))
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasContentDescription("Share"))
+        compose.onNodeWithContentDescription("Share").performClick()
+        assertEquals(listOf("share a"), calls)
+    }
+
+    @Test
+    fun `a report that failed says so, and OK dismisses it`() {
+        show(loaded.copy(alert = NightDetailAlert.REPORT_FAILED))
+        compose.onNodeWithText("Couldn't Create Report").assertExists()
+        compose.onNodeWithText("OK").performClick()
+        assertEquals(listOf("dismiss"), calls)
     }
 }

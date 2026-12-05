@@ -106,6 +106,7 @@ class MainActivity : ComponentActivity() {
                             onStartNight = { startNight(graph, it) },
                             onOpenSettings = ::openAppSettings,
                             onOpenBatterySettings = ::openBatterySettings,
+                            onShare = { graph.infrastructure.sharing.share(this, it) },
                             modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
                         )
                     }
