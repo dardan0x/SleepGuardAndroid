@@ -3,7 +3,9 @@ package com.dardan.sleepguard
 import androidx.compose.ui.graphics.Color
 import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
 
-/** SleepGuard Lite: SleepGuard's palette with a teal identity (the iOS Lite brand's colours); no Health Connect. */
+/** SleepGuard Lite: SleepGuard's palette with a teal identity (the iOS Lite brand's colours); no Health
+ * Connect, no Snore Interrupter.
+ */
 object Brand {
     val configuration: BrandConfiguration = BrandConfiguration(
         palette = SleepGuardPalette.copy(
@@ -13,6 +15,7 @@ object Brand {
             border = Color(0xFF2A4A47),
             accent = Color(0xFF2EC4B6)
         ),
-        health = null
+        health = null,
+        interrupter = null
     )
 }

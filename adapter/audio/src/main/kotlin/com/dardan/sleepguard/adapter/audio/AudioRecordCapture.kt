@@ -58,6 +58,14 @@ internal class AudioRecordCapture(
 
     override suspend fun discardClip(): Unit = withContext(ioDispatcher) { clips.discard() }
 
+    override suspend fun pause() {
+        listening?.pause()
+    }
+
+    override suspend fun resume() {
+        listening?.resume()
+    }
+
     override suspend fun stop(): Unit = withContext(ioDispatcher) {
         listening?.stop()
         listening = null

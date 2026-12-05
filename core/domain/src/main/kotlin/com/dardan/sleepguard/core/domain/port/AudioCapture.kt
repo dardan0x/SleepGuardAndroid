@@ -45,6 +45,16 @@ public interface AudioCapture {
     public suspend fun discardClip()
 
     /**
+     * Stops hearing the microphone without stopping capture: no samples and nothing written
+     * to the open clip until [resume]. The Snore Interrupter's melody plays meanwhile, so the
+     * app doesn't hear itself.
+     */
+    public suspend fun pause()
+
+    /** Hears the microphone again after [pause], with nothing left over from before it. */
+    public suspend fun resume()
+
+    /**
      * Stops listening and completes the flow [start] returned. A clip still open
      * stays open for [closeClip] or [discardClip]: the night's last event is
      * finalized after the microphone stops.

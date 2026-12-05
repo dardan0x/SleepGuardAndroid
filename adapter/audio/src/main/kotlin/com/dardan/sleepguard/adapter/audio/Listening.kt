@@ -23,7 +23,8 @@ import kotlinx.coroutines.launch
  *
  * A call silences the microphone rather than stopping it ([MicrophoneSource]): the
  * silenced span becomes [CaptureEvent.Interrupted] … [CaptureEvent.Resumed], with no
- * samples in between.
+ * samples in between. A pause (the Snore Interrupter's melody) drops what is read until
+ * [resume], which starts the classifier afresh, so nothing heard before it counts after.
  */
 internal class Listening(
     private val source: PcmSource,
@@ -43,6 +44,13 @@ internal class Listening(
 
     @Volatile
     private var silenced = false
+
+    @Volatile
+    private var paused = false
+
+    /** Set by [resume]: the read loop clears the classifier's window before the next buffer. */
+    @Volatile
+    private var resumed = false
 
     /** Throws [AudioCaptureException] when the source doesn't start (another app holds the microphone). */
     fun start() {
@@ -66,6 +74,16 @@ internal class Listening(
         events.close()
     }
 
+    fun pause() {
+        paused = true
+    }
+
+    fun resume() {
+        confidences = YamnetClasses.Confidences(snore = 0f, speech = 0f)
+        resumed = true
+        paused = false
+    }
+
     @Synchronized
     private fun silence(isSilenced: Boolean) {
         if (isSilenced == silenced) return
@@ -85,7 +103,11 @@ internal class Listening(
                 if (isActive) silence(true)
                 return
             }
-            if (read == 0 || silenced) continue
+            if (read == 0 || silenced || paused) continue
+            if (resumed) {
+                resumed = false
+                window.clear()
+            }
             AudioFormat16k.toFloats(pcm, read, samples)
             clips.write(pcm, read)
             window.add(samples, read)?.let(::classify)

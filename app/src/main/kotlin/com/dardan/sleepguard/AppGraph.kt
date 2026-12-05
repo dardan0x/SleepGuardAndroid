@@ -69,7 +69,8 @@ class AppGraph(
             discardRecording = discardRecording,
             dispatcher = Dispatchers.Default,
             clock = clock,
-            preferences = infrastructure.preferences
+            preferences = infrastructure.preferences,
+            newMelodyPlayer = infrastructure.newMelodyPlayer
         )
     }
 
@@ -124,7 +125,7 @@ class AppGraph(
     )
 
     fun prestartViewModel(): PrestartViewModel =
-        PrestartViewModel(infrastructure.isCharging, infrastructure.preferences)
+        PrestartViewModel(infrastructure.isCharging, infrastructure.preferences, infrastructure.newMelodyPlayer)
 
     fun countdownViewModel(): CountdownViewModel = CountdownViewModel(nightRecorder, clock)
 

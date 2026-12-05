@@ -12,7 +12,8 @@ import kotlinx.coroutines.flow.receiveAsFlow
 
 /**
  * An [AudioCapture] a test drives: it sends samples and interruptions, and checks
- * which clips were started, closed, compressed and discarded. A clip is
+ * which clips were started, closed, compressed and discarded, and when it paused. Samples a
+ * test sends while paused still arrive, as the few in flight do from the microphone. A clip is
  * `<event id>.wav` raw and `<event id>.m4a` compressed, as the audio adapter names them.
  */
 public class FakeAudioCapture : AudioCapture {
@@ -26,6 +27,10 @@ public class FakeAudioCapture : AudioCapture {
         public data class CompressClip(val name: String) : Call
 
         public data object DiscardClip : Call
+
+        public data object Pause : Call
+
+        public data object Resume : Call
 
         public data object Stop : Call
     }
@@ -80,6 +85,14 @@ public class FakeAudioCapture : AudioCapture {
     override suspend fun discardClip() {
         calls += Call.DiscardClip
         openClip = null
+    }
+
+    override suspend fun pause() {
+        calls += Call.Pause
+    }
+
+    override suspend fun resume() {
+        calls += Call.Resume
     }
 
     override suspend fun stop() {

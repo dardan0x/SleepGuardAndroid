@@ -2,7 +2,7 @@
 
 > Updated by the AI after every task. This is the source of truth for project state.
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 ---
 
@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F14 — Snore Interrupter |
-| Task | F14-T1 — The interrupter in the night |
-| Branch | `feature/f14/t1-interrupter` (local, off `feature/f14-snore-interrupter`) |
+| Task | F14-T2 — Recording one's own sound |
+| Branch | `feature/f14/t2-custom-sound` (local, off `feature/f14-snore-interrupter`) |
 | Step | `building` |
-| Next action | Port `SnoreInterrupterMode` and `Melody`; the preferences; the player port, fake and adapter; the session's melody loop; the prestart sheet and bedside indicator (tracker criteria) |
+| Next action | Read iOS's `CustomMelodies`, `CustomMelodyStorage` and the Record sheet; port the rules with their tests, then storage, the Record sheet and custom sounds in the picker and the night |
 
 ---
 
@@ -31,12 +31,12 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 23 |
-| Tasks Done | 21 |
+| Tasks Done | 22 |
 | Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 1 |
+| Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **91%** |
+| **Progress** | **96%** |
 
 F14–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -58,7 +58,7 @@ F14–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F11 | Settings and storage limits | P1 | Done | 3/3 | ██████████ 100% | [tracker](trackers/f11-settings-storage.md) |
 | F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
 | F13 | Health Connect | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f13-health-connect.md) |
-| F14 | Snore Interrupter | P1 | In Progress | 0/2 | ░░░░░░░░░░ 0% | [tracker](trackers/f14-snore-interrupter.md) |
+| F14 | Snore Interrupter | P1 | In Progress | 1/2 | █████░░░░░ 50% | [tracker](trackers/f14-snore-interrupter.md) |
 
 ## Activity Log
 
@@ -66,6 +66,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-05 | F14-T2 | Started | Branch `feature/f14/t2-custom-sound` |
+| 2026-12-05 | F14-T1 | Completed | SleepCore's `SnoreInterrupterMode` and `Melody` ported; `SnoreInterrupter` plays on detection's request with the microphone paused and reports every stop as a melody gap; `:adapter:melodies` (Media3, iOS's eleven sounds, SleepGuard only); prestart row, settings sheet, picker with preview; bedside banner, Stop and Mute; `assemble check` green (608 tests); emulator: settings saved, preview played, banner and Mute; Lite without it. Snore-triggered play not verified (no snore recording) |
 | 2026-12-05 | F14 | Started | Feature branch `feature/f14-snore-interrupter`; two tasks (owner): T1 the interrupter in the night, T2 one's own sound. SleepGuard only; full iOS parity; iOS's eleven sound files copied |
 | 2026-12-05 | F13 | Merged | Pull request #14 |
 | 2026-12-04 | F13-T2 | Completed | SleepCore's `SleepStageBreakdown` ported; `HealthStore.stages` (other apps' sessions, matched from a day early, cut to the night); `AddHealthStagesUseCase` (Enhanced Sleep Tracking, nights without stages, saved rescored); the night detail's stages card and sheet; `assemble check` green (575 tests); emulator: a test app's watch stages shown, a restless night rescored 64 → 49. F13 done, waiting for the GitHub merge |
@@ -126,7 +128,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F14-T1 | F14 | 2026-12-05 | AI |
+| F14-T2 | F14 | 2026-12-05 | AI |
 
 ## Blocked
 
@@ -139,12 +141,12 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F14-T2 | F14 | P1 | Recording one's own sound, after F14-T1 |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F14-T1 | The interrupter in the night | 2026-12-05 | 1 sitting |
 | F13-T2 | Sleep stages in, and the stages card | 2026-12-04 | 1 sitting |
 | F13-T1 | Nights out to Health Connect | 2026-12-04 | 1 sitting |
 | F12-T2 | Notifications and battery guidance | 2026-12-04 | 1 sitting |

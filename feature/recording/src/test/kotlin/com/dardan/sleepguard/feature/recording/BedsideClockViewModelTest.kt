@@ -1,13 +1,20 @@
 package com.dardan.sleepguard.feature.recording
 
+import com.dardan.sleepguard.core.domain.interrupter.Melody
+import com.dardan.sleepguard.core.domain.interrupter.SnoreInterrupterMode
 import com.dardan.sleepguard.core.domain.recording.AudioCaptureException
+import com.dardan.sleepguard.core.domain.recording.CaptureSample
+import com.dardan.sleepguard.core.domain.recording.InterrupterStatus
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
+import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.testing.MainDispatcherRule
+import com.dardan.sleepguard.core.testing.Sample
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -83,5 +90,36 @@ class BedsideClockViewModelTest {
 
         viewModel.onFailureAcknowledged()
         assertEquals(NightRecorder.State.Idle, harness.recorder.state.value)
+    }
+
+    @Test
+    fun `with the interrupter on, the clock shows it, and its Stop and Mute reach the night`() =
+        runTest(main.dispatcher) {
+            val harness = RecorderHarness(this)
+            harness.preferences.current.value = SleepPreferences(interrupterMode = SnoreInterrupterMode.ALWAYS)
+            harness.begin()
+            val viewModel = BedsideClockViewModel(harness.recorder, harness.clock)
+            backgroundScope.launch { viewModel.uiState.collect {} }
+            runCurrent()
+            assertEquals(InterrupterStatus(), viewModel.uiState.value.interrupter)
+
+            for (millis in 0L..400L step 50) {
+                harness.capture.send(CaptureSample(Sample.at(millis.milliseconds), -35f, -35f, 0f, 0.6f, 0f))
+            }
+            runCurrent()
+            assertEquals(Melody.DEFAULT_ID, viewModel.uiState.value.interrupter?.playing?.id)
+
+            viewModel.onStopMelody()
+            runCurrent()
+            assertNull(harness.melodies.playing)
+            viewModel.onMuteMelody()
+            runCurrent()
+            assertEquals(InterrupterStatus(muted = true), viewModel.uiState.value.interrupter)
+        }
+
+    @Test
+    fun `with the interrupter off, the clock has none`() = runTest(main.dispatcher) {
+        val (_, viewModel) = recording()
+        assertNull(viewModel.uiState.value.interrupter)
     }
 }

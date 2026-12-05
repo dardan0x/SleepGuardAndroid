@@ -33,6 +33,15 @@ class ClassifierWindowTest {
     }
 
     @Test
+    fun `cleared, it waits to fill again with only what came after`() {
+        val window = ClassifierWindow(size = 4, hop = 4)
+        window.add(floatArrayOf(1f, 2f, 3f), 3)
+        window.clear()
+        assertNull(window.add(floatArrayOf(5f, 6f, 7f), 3))
+        assertContentEquals(floatArrayOf(5f, 6f, 7f, 8f), window.add(floatArrayOf(8f), 1))
+    }
+
+    @Test
     fun `half a second of 16 kHz audio between windows of 0_975 s`() {
         val window = ClassifierWindow()
         val buffer = FloatArray(AudioFormat16k.BUFFER_FRAMES)
