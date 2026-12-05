@@ -84,6 +84,14 @@
     <string name="interrupter_mute">Mute for session</string>
     <string name="interrupter_playing">Playing: %1$s</string>
     <string name="interrupter_stop">Stop</string>
+    <string name="interrupter_record_yours">Record yours</string>
+    <string name="interrupter_record_title">Record sound</string>
+    <string name="interrupter_record_play">Play</string>
+    <string name="interrupter_record_again">Re-record</string>
+    <string name="interrupter_record_not_recorded">The microphone couldn\'t record. Try again.</string>
+    <string name="interrupter_record_not_saved">The sound couldn\'t be saved. Try again.</string>
+    <string name="interrupter_delete">Delete</string>
+    <string name="melody_custom_name">My Sound %1$d</string>
     <string name="melody_funny_alarm">Funny Alarm</string>
     <string name="melody_clapping">Clapping</string>
     <string name="melody_snare_clap">Snare Clap</string>

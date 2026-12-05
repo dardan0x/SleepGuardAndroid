@@ -1,8 +1,8 @@
 package com.dardan.sleepguard.core.domain.recording
 
+import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.port.AudioCapture
-import com.dardan.sleepguard.core.domain.port.MelodyPlayer
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
 import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
@@ -32,8 +32,8 @@ public class NightRecorder(
     private val dispatcher: CoroutineDispatcher,
     private val clock: Clock,
     private val preferences: PreferencesStore,
-    /** A player for one night's Snore Interrupter; `null` in a brand without it. */
-    private val newMelodyPlayer: (() -> MelodyPlayer)? = null
+    /** The Snore Interrupter's player and recordings; `null` in a brand without it. */
+    sounds: InterrupterSounds? = null
 ) {
     public sealed interface State {
         public data object Idle : State
@@ -55,7 +55,7 @@ public class NightRecorder(
 
     public enum class Phase { STARTING, LISTENING, FAILED, STOPPING }
 
-    private val sessions = NightSessions(newCapture, checkpoints, dispatcher, clock, preferences, newMelodyPlayer)
+    private val sessions = NightSessions(newCapture, checkpoints, dispatcher, clock, preferences, sounds)
     private val current = MutableStateFlow<State>(State.Idle)
     private var commands = Channel<RecorderCommand>(Channel.UNLIMITED)
 

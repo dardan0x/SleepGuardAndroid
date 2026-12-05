@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 12 and later. Clips stay on this phone: never in cloud backup or device
      transfer. The database is backed up, so the history survives a new phone
-     (docs/architecture/security-and-privacy.md). "clips/" is PersistenceAdapters.CLIPS_FOLDER. -->
+     (docs/architecture/security-and-privacy.md). "clips/" is PersistenceAdapters.CLIPS_FOLDER.
+     "melodies/" is :adapter:melodies' RECORDINGS_FOLDER: one's own Snore Interrupter
+     recordings, audio too. The app has one set of rules, so they live here. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="clips/" />
+        <exclude domain="file" path="melodies/" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="clips/" />
+        <exclude domain="file" path="melodies/" />
     </device-transfer>
 </data-extraction-rules>

@@ -45,4 +45,15 @@ class MelodyTest {
         assertEquals(Melody.DEFAULT_ID, Melody.resolve(101, listOf(mine)).id)
         assertEquals(Melody.DEFAULT_ID, Melody.resolve(0, emptyList()).id)
     }
+
+    @Test
+    fun `custom rules`() {
+        val a = Melody(id = 100, filename = CustomMelodies.filename(100), customName = "A")
+        val b = Melody(id = 104, filename = CustomMelodies.filename(104), customName = "B")
+        assertEquals("custom_100.m4a", a.filename)
+        assertEquals(100, CustomMelodies.nextId(stored = 0, existing = emptyList()))
+        assertEquals(102, CustomMelodies.nextId(stored = 102, existing = listOf(a)))
+        assertEquals(105, CustomMelodies.nextId(stored = 0, existing = listOf(a, b)))
+        assertEquals(3, CustomMelodies.nameNumber(existing = listOf(a, b)))
+    }
 }

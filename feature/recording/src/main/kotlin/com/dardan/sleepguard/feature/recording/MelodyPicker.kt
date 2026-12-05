@@ -2,6 +2,7 @@ package com.dardan.sleepguard.feature.recording
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,9 +34,12 @@ import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
 import com.dardan.sleepguard.core.domain.interrupter.Melody
 
-/** Choosing the sound: tapping one chooses and previews it; Back or SAVE return to the sheet keeping it. */
+/**
+ * Choosing the sound: record your own, then your recordings (each with Delete), then the
+ * built-ins. Tapping one chooses and previews it; Back or SAVE return to the sheet keeping it.
+ */
 @Composable
-internal fun MelodyPicker(draft: InterrupterDraft, actions: InterrupterActions) {
+internal fun MelodyPicker(draft: InterrupterDraft, recordings: List<Melody>, actions: InterrupterActions) {
     val palette = SleepGuardTheme.palette
     Column(Modifier.padding(horizontal = Spacing.m)) {
         IconButton(onClick = actions.onSoundDone) {
@@ -52,12 +56,14 @@ internal fun MelodyPicker(draft: InterrupterDraft, actions: InterrupterActions) 
                 .selectableGroup(),
             verticalArrangement = Arrangement.spacedBy(Spacing.s)
         ) {
-            for (melody in Melody.builtIn) {
+            RecordRow(actions.onRecord)
+            for (melody in recordings + Melody.builtIn) {
                 MelodyRow(
-                    melody.id,
+                    melody,
                     isSelected = melody.id == draft.melodyId,
                     isPreviewing = melody.id == draft.previewingId,
-                    onClick = { actions.onMelodySelected(melody.id) }
+                    onClick = { actions.onMelodySelected(melody.id) },
+                    onDelete = { actions.onDelete(melody) }
                 )
             }
         }
@@ -65,9 +71,42 @@ internal fun MelodyPicker(draft: InterrupterDraft, actions: InterrupterActions) 
     }
 }
 
-/** One melody: the selection ring and check, and a speaker while it previews. */
+/** The first row: record your own sound. */
 @Composable
-private fun MelodyRow(id: Int, isSelected: Boolean, isPreviewing: Boolean, onClick: () -> Unit) {
+private fun RecordRow(onClick: () -> Unit) {
+    val palette = SleepGuardTheme.palette
+    Row(
+        Modifier.fillMaxWidth()
+            .background(palette.bgCard, Radii.small)
+            .border(1.5.dp, palette.accent.copy(alpha = 0.3f), Radii.small)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(Spacing.m),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(Modifier.size(36.dp).background(palette.accent.copy(alpha = 0.15f), CircleShape), Alignment.Center) {
+            DecorativeIcon(R.drawable.ic_interrupter_mic, palette.accent, size = 18.dp)
+        }
+        Text(
+            stringResource(R.string.interrupter_record_yours),
+            color = palette.accent,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.weight(1f)
+        )
+        DecorativeIcon(R.drawable.ic_interrupter_chevron, palette.textTertiary, size = 18.dp)
+    }
+}
+
+/** One melody: the selection ring and check, a speaker while it previews, and Delete for one's own. */
+@Composable
+private fun MelodyRow(
+    melody: Melody,
+    isSelected: Boolean,
+    isPreviewing: Boolean,
+    onClick: () -> Unit,
+    onDelete: () -> Unit
+) {
     val palette = SleepGuardTheme.palette
     val playing = stringResource(R.string.interrupter_previewing)
     Row(
@@ -95,12 +134,22 @@ private fun MelodyRow(id: Int, isSelected: Boolean, isPreviewing: Boolean, onCli
             )
         }
         Text(
-            stringResource(melodyName(id)),
+            melodyLabel(melody),
             color = palette.textPrimary,
             fontSize = 17.sp,
             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
             modifier = Modifier.weight(1f)
         )
+        if (melody.isCustom) {
+            IconButton(onClick = onDelete) {
+                Icon(
+                    painterResource(R.drawable.ic_interrupter_delete),
+                    contentDescription = stringResource(R.string.interrupter_delete),
+                    tint = palette.textTertiary,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+        }
         if (isSelected) {
             Box(Modifier.size(24.dp).background(palette.accent, CircleShape), Alignment.Center) {
                 DecorativeIcon(R.drawable.ic_interrupter_check, palette.textPrimary, size = 14.dp)

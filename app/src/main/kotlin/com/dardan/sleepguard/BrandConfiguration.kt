@@ -3,8 +3,8 @@ package com.dardan.sleepguard
 import android.content.Context
 import androidx.activity.result.contract.ActivityResultContract
 import com.dardan.sleepguard.core.designsystem.Palette
+import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.port.HealthStore
-import com.dardan.sleepguard.core.domain.port.MelodyPlayer
 
 /**
  * What differs between brands at runtime, read only here in `:app` (brands.md).
@@ -16,10 +16,11 @@ data class BrandConfiguration(
     /** Health Connect; `null` in a brand without it, which doesn't link `:adapter:health`. */
     val health: HealthCapability?,
     /**
-     * The Snore Interrupter: melody players, made from the app's context; `null` in a brand
-     * without it, which doesn't link `:adapter:melodies` (nor ship its sound files).
+     * The Snore Interrupter: its players, recorder and recordings, built once from the app's
+     * context; `null` in a brand without it, which doesn't link `:adapter:melodies` (nor ship
+     * its sound files).
      */
-    val interrupter: ((Context) -> () -> MelodyPlayer)?
+    val interrupter: ((Context) -> InterrupterSounds)?
 )
 
 /**

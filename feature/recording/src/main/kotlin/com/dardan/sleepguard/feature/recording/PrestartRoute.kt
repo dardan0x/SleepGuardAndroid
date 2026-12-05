@@ -14,13 +14,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 /**
  * The prestart, connected to its ViewModel and the system's permission prompt for
  * [permissions] (the app's: the microphone, and the notification where it is one). Whether
- * the system may stop the app in the background is checked on each resume. The app starts
+ * the system may stop the app in the background is checked on each resume. Where the brand has
+ * the Snore Interrupter, [recordMelody] runs its Record page. The app starts
  * the night ([onStartNight] with the delay), closes the screen ([onCancel]) and opens the
  * app's settings ([onOpenSettings]) or the battery settings ([onOpenBatterySettings]).
  */
 @Composable
 public fun PrestartRoute(
     viewModel: PrestartViewModel,
+    recordMelody: RecordMelodyViewModel?,
     appName: String,
     permissions: List<String>,
     onStartNight: (delayMinutes: Int) -> Unit,
@@ -65,7 +67,10 @@ public fun PrestartRoute(
                 onMelodySelected = viewModel::onMelodySelected,
                 onSoundDone = viewModel::onSoundDone,
                 onSave = viewModel::onInterrupterSaved,
-                onCancel = viewModel::onInterrupterCancelled
+                onCancel = viewModel::onInterrupterCancelled,
+                onRecord = viewModel::onRecordOpened,
+                onDelete = viewModel::onMelodyDeleted,
+                recordPage = { recordMelody?.let { RecordMelodyRoute(it, onClosed = viewModel::onRecordClosed) } }
             )
         )
     )

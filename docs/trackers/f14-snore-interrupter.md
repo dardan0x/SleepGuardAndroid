@@ -4,13 +4,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In Progress |
+| **Status** | Done |
 | **Priority** | P1 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
 | **Started** | 2026-12-05 |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Completed** | 2026-12-05 |
+| **Feature Doc** | [f14-snore-interrupter.md](../features/f14-snore-interrupter.md) |
 
 ## Summary
 
@@ -21,7 +21,7 @@ The Snore Interrupter, as on iOS: when snoring is sustained, a sound plays to nu
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
 | F14-T1 | The interrupter in the night | Feature | Done | F13-T2 | :core:domain, :adapter:audio, :adapter:persistence, :adapter:melodies, :feature:recording, :app | 2026-12-05 | 2026-12-05 |
-| F14-T2 | Recording one's own sound | Feature | In Progress | F14-T1 | :core:domain, :adapter:audio, :feature:recording, :app | 2026-12-05 | — |
+| F14-T2 | Recording one's own sound | Feature | Done | F14-T1 | :core:domain, :adapter:melodies, :adapter:persistence, :feature:recording, :app | 2026-12-05 | 2026-12-05 |
 
 ## Task Details
 
@@ -58,15 +58,26 @@ The Snore Interrupter, as on iOS: when snoring is sustained, a sound plays to nu
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/android-platform-integration.md`, `data-layer.md` (files) |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-05 |
-| Completed | — |
+| Completed | 2026-12-05 |
+| Prompt Used | Owner: "go on" after the F14-T2 handover |
 
 **Acceptance Criteria:**
-- [ ] SleepCore's `CustomMelodies` rules ported with their tests; recordings stored app-private, named, listed and deletable
-- [ ] The picker's Record sheet (up to 10 s, stops by itself, name, save), as on iOS; a recorded sound plays in the night
-- [ ] Every brand variant assembles; `./gradlew check` green
-- [ ] Emulator: a recorded sound is chosen and plays
+- [x] SleepCore's `CustomMelodies` rules ported with their tests; recordings stored app-private, named, listed and deletable
+- [x] The picker's Record sheet (up to 10 s, stops by itself, name, save), as on iOS; a recorded sound plays in the night
+- [x] Every brand variant assembles; `./gradlew check` green
+- [x] Emulator: a recorded sound is chosen and plays (recorded, played back, kept, chosen, stored, deleted; in a night only through tests, see notes)
+
+**Notes (T2):**
+- Domain: `CustomMelodies` (limit 10 s, ids from 100, `custom_<id>.m4a`, "My Sound N" number) with SleepCore's expected values; `MelodyTake` (a take not yet kept, played back as a melody); ports `MelodyRecorder` (a cold flow of the take's length, ending at the limit or when cancelled) and `CustomMelodyStore` (observe, keep, delete) with fakes and a contract (SleepGuardShared's `MelodyFilesTests`), run by the fake and the file adapter. `InterrupterSounds` bundles the player factory, the recorder factory and the store for the brand capability; the night resolves the stored id against the recordings (unreadable: the default melody).
+- `:adapter:melodies`: `AudioRecordMelodyRecorder` (44.1 kHz mono from the microphone) encodes AAC into MPEG-4 with `MediaCodec` and `MediaMuxer` (`AacTakeWriter`); `MediaRecorder` was avoided because its API 30 constructor is deprecated and warnings are errors. `FileCustomMelodyStore` keeps the files and `melodies.json` (iOS's keys) in `filesDir/melodies`; an unreadable list is empty, as on iOS. The player plays recordings from that folder.
+- Screens: the picker's "Record yours" row, recordings before the built-ins with Delete (deleting the chosen one chooses the default); the Record page (`RecordMelodyViewModel`, own route, asks for the microphone) with the time, Record/Stop, Play, SAVE and Re-record, and a message when recording or saving fails. The sheet and the bedside clock name a recording by its name.
+- Backup: `melodies/` is excluded from cloud backup and device transfer with the clips (one's own voice stays on the phone). The rules live in `:adapter:persistence`, the app's one set; a test on each side checks the folder name.
+- Verified on the emulator (API 36), sleepguard: Record page; a 2.4 s take recorded (valid AAC in MPEG-4, 44.1 kHz mono, checked with `afinfo`), played back, kept as "My Sound 1" (`custom_100.m4a`, `melodies.json` with `nextID` 101); chosen and previewed; the sheet named it; SAVE stored melody id 100; Delete removed the file and the entry and chose Attention Chime. The emulator microphone runs with `-no-audio`, so the take was silence: not heard by ear.
+- Not verified: a recording played by detected snoring in a night (same gap as T1); covered by `NightRecorderTest`.
+- Deviations from iOS: the Record page replaces the picker inside the sheet (iOS stacks a second sheet); its name is "My Sound N" with no rename, as on iOS.
+- Owner accepted the handover (2026-12-05): recordings excluded from backup, MediaCodec/MediaMuxer in place of `MediaRecorder`, the Record page inside the sheet.
 
 **Notes:**
 - iOS sources: SleepGuardShared `SleepCore/Interrupter/`, `SleepMelodies/`, `SleepAudioKit/Melodies/MelodyPlayback.swift`, `SleepGuardContentKit/Interrupter/`; SleepGuard `Services/SnoreInterrupterPlayer.swift`, `Services/CustomMelodyStorage.swift`, `Features/SleepSession/Views/`.
