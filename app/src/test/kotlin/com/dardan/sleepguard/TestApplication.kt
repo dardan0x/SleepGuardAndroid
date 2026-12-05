@@ -10,9 +10,12 @@ import com.dardan.sleepguard.core.testing.FakeCustomMelodyStore
 import com.dardan.sleepguard.core.testing.FakeHealthStore
 import com.dardan.sleepguard.core.testing.FakeMelodyPlayer
 import com.dardan.sleepguard.core.testing.FakeMelodyRecorder
+import com.dardan.sleepguard.core.testing.FakeNightReportWriter
 import com.dardan.sleepguard.core.testing.FakeNightRepository
 import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
+import com.dardan.sleepguard.platform.FileSharing
+import java.io.File
 
 /**
  * Every port as an in-memory fake, charging; onboarding already finished unless [onboarded] is
@@ -30,7 +33,9 @@ fun fakeInfrastructure(onboarded: Boolean = true): Infrastructure = Infrastructu
     health = Brand.configuration.health?.let { FakeHealthStore() },
     sounds = Brand.configuration.interrupter?.let {
         InterrupterSounds(::FakeMelodyPlayer, ::FakeMelodyRecorder, FakeCustomMelodyStore())
-    }
+    },
+    reports = FakeNightReportWriter(),
+    sharing = FileSharing(reports = File("reports"), clips = File("clips"))
 )
 
 /**

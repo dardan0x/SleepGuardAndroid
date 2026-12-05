@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F15 — Learn, morning briefing, report and sharing |
-| Task | F15-T1 — Night report and sharing |
-| Branch | `feature/f15/t1-report-sharing` (local, off `feature/f15-learn-briefing-report`) |
+| Task | F15-T2 — Profile and its prompt |
+| Branch | `feature/f15/t2-profile` (local, off `feature/f15-learn-briefing-report`) |
 | Step | `building` |
-| Next action | Port SleepCore's `NightReport` with its tests, then the PDF and sharing from the night detail |
+| Next action | Read iOS's profile (SleepCore `ProfilePrompt`, Personalization feature), port the rule with its tests, then storage, the editor sheet and Statistics' prompt card |
 
 ---
 
@@ -31,12 +31,12 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 27 |
-| Tasks Done | 23 |
+| Tasks Done | 24 |
 | Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 3 |
+| Tasks Backlog | 2 |
 | — | — |
-| **Progress** | **85%** |
+| **Progress** | **89%** |
 
 
 ## Features
@@ -58,7 +58,7 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
 | F13 | Health Connect | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f13-health-connect.md) |
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
-| F15 | Learn, morning briefing, report and sharing | P1 | In Progress | 0/4 | ░░░░░░░░░░ 0% | [tracker](trackers/f15-learn-briefing-report.md) |
+| F15 | Learn, morning briefing, report and sharing | P1 | In Progress | 1/4 | ██▌░░░░░░░ 25% | [tracker](trackers/f15-learn-briefing-report.md) |
 
 ## Activity Log
 
@@ -66,6 +66,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-05 | F15-T2 | Started | Branch `feature/f15/t2-profile` |
+| 2026-12-05 | F15-T1 | Completed | SleepCore's `NightReport` ported; `NightReportWriter` port and fake; `:adapter:report` (PdfDocument, iOS's layout, US Letter, `cache/reports`); night detail's Export PDF report and Share on rows whose clip is on disk; `FileSharing` through a non-exported `FileProvider`; both brands; `assemble check` green (673 tests); emulator: reports in both brands and a clip reached the share sheet. Sleep-talking card moves to page 2 when page 1 overflows (deviation) |
 | 2026-12-05 | F15-T1 | Started | Branch `feature/f15/t1-report-sharing` |
 | 2026-12-05 | F15 | Started | Feature branch `feature/f15-learn-briefing-report`; four tasks (owner): T1 report and sharing, T2 profile, T3 morning briefing, T4 Learn. Both brands; Learn in a Custom Tab from a brand URL |
 | 2026-12-05 | F14 | Merged | Pull request #15 |
@@ -132,7 +134,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F15-T1 | F15 | 2026-12-05 | AI |
+| F15-T2 | F15 | 2026-12-05 | AI |
 
 ## Blocked
 
@@ -145,8 +147,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F15-T2 | F15 | P1 | After T1 (one task at a time) |
-| F15-T3 | F15 | P1 | Needs T2's profile |
+| F15-T3 | F15 | P1 | After T2 (needs its profile) |
 | F15-T4 | F15 | P1 | Needs each brand's Learn URL (owner) |
 
 ## Completed (last 10)

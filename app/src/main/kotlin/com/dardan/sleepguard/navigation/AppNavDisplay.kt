@@ -22,6 +22,7 @@ import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.feature.history.HistoryRoute
 import com.dardan.sleepguard.feature.nightdetail.NightDetailRoute
 import com.dardan.sleepguard.feature.nightdetail.PlayerRoute
+import com.dardan.sleepguard.feature.nightdetail.ShareRequest
 import com.dardan.sleepguard.feature.recording.PrestartRoute
 import com.dardan.sleepguard.feature.settings.SettingsRoute
 import com.dardan.sleepguard.feature.statistics.CalendarRoute
@@ -43,6 +44,7 @@ fun AppNavDisplay(
     onStartNight: (delayMinutes: Int) -> Unit,
     onOpenSettings: () -> Unit,
     onOpenBatterySettings: () -> Unit,
+    onShare: (ShareRequest) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val provider = entryProvider<NavKey> {
@@ -103,7 +105,8 @@ fun AppNavDisplay(
             NightDetailRoute(
                 viewModel { graph.nightDetailViewModel(NightId(key.nightId)) },
                 onBack = navigator::back,
-                onPlayEvent = { navigator.push(PlayerKey(key.nightId, it.value)) }
+                onPlayEvent = { navigator.push(PlayerKey(key.nightId, it.value)) },
+                onShare = onShare
             )
         }
         entry<PlayerKey>(metadata = BottomSheetSceneStrategy.bottomSheet()) { key ->

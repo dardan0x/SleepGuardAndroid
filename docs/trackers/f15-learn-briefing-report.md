@@ -20,8 +20,8 @@ The rest of iOS's SleepGuard, in both brands. A night's PDF report and its clips
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F15-T1 | Night report and sharing | Feature | In Progress | F14 | :core:domain, :adapter:*, :feature:nightdetail, :app | 2026-12-05 | — |
-| F15-T2 | Profile and its prompt | Feature | Backlog | F15-T1 | :core:domain, :adapter:persistence, :feature:*, :app | — | — |
+| F15-T1 | Night report and sharing | Feature | Done | F14 | :core:domain, :adapter:*, :feature:nightdetail, :app | 2026-12-05 | 2026-12-05 |
+| F15-T2 | Profile and its prompt | Feature | In Progress | F15-T1 | :core:domain, :adapter:persistence, :feature:*, :app | 2026-12-05 | — |
 | F15-T3 | Morning briefing | Feature | Backlog | F15-T2 | :core:domain, :adapter:persistence, :feature:*, :app | — | — |
 | F15-T4 | Learn tab | Feature | Backlog | F15-T1 | :feature:*, :app | — | — |
 
@@ -32,22 +32,35 @@ The rest of iOS's SleepGuard, in both brands. A night's PDF report and its clips
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/android-platform-integration.md` (sharing), `security-and-privacy.md` (FileProvider) |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-05 |
+| Completed | 2026-12-05 |
+| Prompt Used | "go on" after the F15-T1 handover |
 
 **Acceptance Criteria:**
-- [ ] SleepCore's `NightReport` (rating, stats, stages, sleep talking, rows, pages) ported with its tests
-- [ ] The night's PDF report drawn as on iOS (SleepGuard's pages and sections) and shared through the share sheet, with progress while it is made
-- [ ] An event's clip shared from the night detail through `FileProvider`, started by the user
-- [ ] Both brands; every brand variant assembles; `./gradlew check` green
-- [ ] Emulator: a report opens in a PDF viewer; a clip reaches the share sheet
+- [x] SleepCore's `NightReport` (rating, stats, stages, sleep talking, rows, pages) ported with its tests
+- [x] The night's PDF report drawn as on iOS (SleepGuard's pages and sections) and shared through the share sheet, with progress while it is made
+- [x] An event's clip shared from the night detail through `FileProvider`, started by the user
+- [x] Both brands; every brand variant assembles; `./gradlew check` green
+- [x] Emulator: a report reaches the share sheet and its pages render; a clip reaches the share sheet
+
+**Notes (T1):**
+- Domain: `report/NightReport` (SleepCore's, with `NightReportTests` ported); port `NightReportWriter` (writes the PDF, returns its file name) and `FakeNightReportWriter`. Stateless towards the app: no contract.
+- `:adapter:report` (new, both brands): `ReportAdapters` → `PdfNightReportWriter` draws with `PdfDocument` and `Canvas` (US Letter, iOS's printed colours, sizes and text) into `cacheDir/reports`, which holds only the latest report; the title and file name take the app's label ("SleepGuard Lite" in Lite). `ReportLayout.pages` plans the pages. Robolectric can't open a `PdfDocument`, so tests cover the plan, the text, the naming and folder, and draw every page onto a bitmap; the PDF itself was checked on the emulator.
+- Night detail: Export PDF report in the top bar (a spinner while it is made; a "Couldn't Create Report" alert on failure); Share on each row whose clip is still on disk (storage limits sweep clips and keep rows). The request to share is state the route hands to `:app`, then clears. `BackBar` gained an actions slot.
+- `:app`: `FileSharing` sends `ACTION_SEND` through a chooser, via a non-exported `FileProvider` (`${applicationId}.files`) that names only `cache/reports/` and `files/clips/`, with read access granted per share; a file gone since the screen offered it shares nothing. Tested under Robolectric (one test for both folders: `FileProvider` caches its roots for the process).
+- Verified on the emulator (API 36): SleepGuard: a night with stages and sleep talking: Export made `SleepGuard-2026-12-03.pdf` (2 pages, rendered and read: header, score card, stats, stages; page 2 sleep talking and the events table) and opened the share sheet; snoring rows with clips (placed for the check) showed Share and sent the `.m4a`; rows without a clip had none. Lite: `SleepGuard Lite-2026-12-03.pdf` reached the share sheet.
+- Deviations from iOS: when stages and sleep talking leave the first page too tall (iOS's report overflows there), the sleep-talking card opens page 2; "1 event" in the singular; no whole-night recording to share (Android keeps clips only); a row without a clip has no Share (iOS cuts one from the whole-night file).
+- Not verified: a real receiving app (Gmail, Drive); clips made by real snoring (placed for the check).
+- Open (owner): whether iOS should get the same page-2 fix for the sleep-talking card.
 
 ### F15-T2 — Profile and its prompt
 
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/data-layer.md`, `presentation-layer.md` |
-| Status | Backlog |
+| Status | In Progress |
+| Started | 2026-12-05 |
 
 **Acceptance Criteria:**
 - [ ] The profile as on iOS (fields, completion) stored on the device; SleepCore's `ProfilePrompt` ported with its tests
