@@ -49,14 +49,20 @@ private fun Frame(content: @Composable () -> Unit) {
     }
 }
 
-private val noActions = StatisticsActions({}, {}, {}, {})
+private val noActions = StatisticsActions({}, {}, {}, {}, {}, {})
 
 @Preview(heightDp = 900)
 @Composable
 private fun DashboardPreview() = Frame {
     val dashboard = checkNotNull(NightDashboard.make(nights, now, zone))
     StatisticsScreen(
-        StatisticsUiState.Loaded(dashboard, dashboard.week(now, zone), NightDay.days(dashboard.recent, zone), zone),
+        StatisticsUiState.Loaded(
+            dashboard,
+            dashboard.week(now, zone),
+            NightDay.days(dashboard.recent, zone),
+            zone,
+            showsProfilePrompt = true
+        ),
         noActions
     )
 }

@@ -16,7 +16,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
  * Settings, connected to its ViewModel. The microphone permission and background battery use
  * are checked each time the screen resumes (the user may have changed them in the system's
  * settings). [version] is the app's; [onOpenSystemSettings] and [onOpenBatterySettings] go out
- * to the app, which opens the app's system settings or the battery-optimisation list.
+ * to the app, which opens the app's system settings or the battery-optimisation list;
+ * [onOpenProfile] opens the profile editor.
  * [healthAccess] is Health Connect's screen asking for access (`null` in an app without it).
  */
 @Composable
@@ -25,7 +26,8 @@ public fun SettingsRoute(
     version: String,
     healthAccess: ActivityResultContract<Unit, Boolean>?,
     onOpenSystemSettings: () -> Unit,
-    onOpenBatterySettings: () -> Unit
+    onOpenBatterySettings: () -> Unit,
+    onOpenProfile: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val requestHealth = healthAccess?.let { rememberLauncherForActivityResult(it, viewModel::onHealthAccessResult) }
@@ -57,6 +59,7 @@ public fun SettingsRoute(
             onHealthSettingChanged = viewModel::onHealthSettingChanged,
             onOpenSystemSettings = onOpenSystemSettings,
             onOpenBatterySettings = onOpenBatterySettings,
+            onOpenProfile = onOpenProfile,
             onDeleteAllRequested = viewModel::onDeleteAllRequested,
             onAlertConfirmed = viewModel::onAlertConfirmed,
             onAlertDismissed = viewModel::onAlertDismissed

@@ -10,17 +10,28 @@ import com.dardan.sleepguard.core.domain.model.NightId
  * which navigates; the screens never do.
  */
 
-/** The dashboard. */
+/** The dashboard. [onOpenProfile] opens the profile editor from the prompt card. */
 @Composable
 public fun StatisticsRoute(
     viewModel: StatisticsViewModel,
     onShowTrends: () -> Unit,
     onShowCalendar: () -> Unit,
     onShowLastSevenNights: () -> Unit,
-    onStartRecording: () -> Unit
+    onStartRecording: () -> Unit,
+    onOpenProfile: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    StatisticsScreen(state, StatisticsActions(onShowTrends, onShowCalendar, onShowLastSevenNights, onStartRecording))
+    StatisticsScreen(
+        state,
+        StatisticsActions(
+            onShowTrends,
+            onShowCalendar,
+            onShowLastSevenNights,
+            onStartRecording,
+            onOpenProfile,
+            viewModel::onProfilePromptDismissed
+        )
+    )
 }
 
 @Composable

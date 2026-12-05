@@ -6,6 +6,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import com.dardan.sleepguard.adapter.persistence.datastore.DataStorePreferencesStore
+import com.dardan.sleepguard.adapter.persistence.datastore.DataStoreProfileStore
 import com.dardan.sleepguard.adapter.persistence.files.FileCheckpointStore
 import com.dardan.sleepguard.adapter.persistence.files.FileClipStore
 import com.dardan.sleepguard.adapter.persistence.room.NightDatabase
@@ -13,6 +14,7 @@ import com.dardan.sleepguard.adapter.persistence.room.RoomNightRepository
 import com.dardan.sleepguard.core.domain.port.ClipFileStore
 import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
+import com.dardan.sleepguard.core.domain.port.ProfileStore
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
 import java.io.File
 import kotlinx.coroutines.CoroutineDispatcher
@@ -24,7 +26,7 @@ import kotlinx.coroutines.SupervisorJob
  * instance. The composition root in `:app` creates one instance for the process;
  * every implementation type stays internal (data-layer.md).
  */
-public class PersistenceAdapters(context: Context, ioDispatcher: CoroutineDispatcher) {
+public class PersistenceAdapters(context: Context, private val ioDispatcher: CoroutineDispatcher) {
     private val appContext = context.applicationContext
 
     private val database: NightDatabase by lazy {
@@ -49,13 +51,15 @@ public class PersistenceAdapters(context: Context, ioDispatcher: CoroutineDispat
      * The user's settings. DataStore's file work runs in a scope of its own on [ioDispatcher],
      * which lives as long as this instance: the process (one DataStore per file is allowed).
      */
-    public val preferences: PreferencesStore by lazy {
-        DataStorePreferencesStore(
-            PreferenceDataStoreFactory.create(scope = CoroutineScope(SupervisorJob() + ioDispatcher)) {
-                appContext.preferencesDataStoreFile(PREFERENCES_FILE)
-            }
-        )
-    }
+    public val preferences: PreferencesStore by lazy { DataStorePreferencesStore(dataStore(PREFERENCES_FILE)) }
+
+    /** The person's profile, in a file of its own that never leaves the phone (excluded from backup). */
+    public val profile: ProfileStore by lazy { DataStoreProfileStore(dataStore(PROFILE_FILE)) }
+
+    private fun dataStore(name: String) =
+        PreferenceDataStoreFactory.create(scope = CoroutineScope(SupervisorJob() + ioDispatcher)) {
+            appContext.preferencesDataStoreFile(name)
+        }
 
     internal companion object {
         const val DATABASE_NAME = "sleepguard.db"
@@ -63,6 +67,9 @@ public class PersistenceAdapters(context: Context, ioDispatcher: CoroutineDispat
 
         /** Backed up, like the database: settings come back with the history on a new phone. */
         const val PREFERENCES_FILE = "settings"
+
+        /** `files/datastore/profile.preferences_pb`, excluded by this module's backup rules (`res/xml/`). */
+        const val PROFILE_FILE = "profile"
 
         /**
          * App-private, and excluded from cloud backup and device transfer by this

@@ -34,6 +34,7 @@ class SettingsScreenTest {
         onHealthSettingChanged = { setting, on -> calls += "health $setting $on" },
         onOpenSystemSettings = { calls += "system settings" },
         onOpenBatterySettings = { calls += "battery settings" },
+        onOpenProfile = { calls += "profile" },
         onDeleteAllRequested = { calls += "delete all?" },
         onAlertConfirmed = { calls += "confirmed" },
         onAlertDismissed = { calls += "dismissed" }
@@ -65,6 +66,14 @@ class SettingsScreenTest {
         compose.onNodeWithText("500 MB").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("30 days").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("1.2.3").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun `the Profile row opens the profile editor`() {
+        show(loaded())
+        compose.onNodeWithText("PROFILE").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Profile").performScrollTo().performClick()
+        assertEquals(listOf("profile"), calls)
     }
 
     @Test

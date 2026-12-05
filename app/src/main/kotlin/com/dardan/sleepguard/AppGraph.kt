@@ -19,6 +19,7 @@ import com.dardan.sleepguard.feature.history.HistoryViewModel
 import com.dardan.sleepguard.feature.nightdetail.NightDetailViewModel
 import com.dardan.sleepguard.feature.nightdetail.PlayerViewModel
 import com.dardan.sleepguard.feature.onboarding.OnboardingViewModel
+import com.dardan.sleepguard.feature.profile.ProfileEditorViewModel
 import com.dardan.sleepguard.feature.recording.BedsideClockViewModel
 import com.dardan.sleepguard.feature.recording.CountdownViewModel
 import com.dardan.sleepguard.feature.recording.PrestartViewModel
@@ -31,6 +32,7 @@ import com.dardan.sleepguard.feature.statistics.StatisticsViewModel
 import com.dardan.sleepguard.feature.statistics.TrendsViewModel
 import com.dardan.sleepguard.platform.NightPermissions
 import java.time.Clock
+import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -103,7 +105,13 @@ class AppGraph(
     fun playerViewModel(night: NightId, event: NightEventId): PlayerViewModel =
         PlayerViewModel(night, event, infrastructure.nights, infrastructure.newClipPlayer(), infrastructure.waveforms)
 
-    fun statisticsViewModel(): StatisticsViewModel = StatisticsViewModel(infrastructure.nights, clock)
+    fun statisticsViewModel(): StatisticsViewModel = StatisticsViewModel(
+        infrastructure.nights,
+        clock,
+        infrastructure.profiles,
+        infrastructure.preferences,
+        Random.Default
+    )
 
     fun trendsViewModel(): TrendsViewModel = TrendsViewModel(infrastructure.nights, clock)
 
@@ -114,6 +122,9 @@ class AppGraph(
 
     fun settingsViewModel(): SettingsViewModel =
         SettingsViewModel(infrastructure.preferences, infrastructure.nights, deleteNights, infrastructure.health)
+
+    fun profileEditorViewModel(): ProfileEditorViewModel =
+        ProfileEditorViewModel(infrastructure.profiles, infrastructure.preferences)
 
     /** Health where the brand has Health Connect; Notifications where it is a permission. */
     fun onboardingViewModel(): OnboardingViewModel = OnboardingViewModel(

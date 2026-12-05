@@ -23,6 +23,7 @@ import com.dardan.sleepguard.feature.history.HistoryRoute
 import com.dardan.sleepguard.feature.nightdetail.NightDetailRoute
 import com.dardan.sleepguard.feature.nightdetail.PlayerRoute
 import com.dardan.sleepguard.feature.nightdetail.ShareRequest
+import com.dardan.sleepguard.feature.profile.ProfileEditorRoute
 import com.dardan.sleepguard.feature.recording.PrestartRoute
 import com.dardan.sleepguard.feature.settings.SettingsRoute
 import com.dardan.sleepguard.feature.statistics.CalendarRoute
@@ -54,7 +55,8 @@ fun AppNavDisplay(
                 onShowTrends = { navigator.push(TrendsKey) },
                 onShowCalendar = { navigator.push(CalendarKey) },
                 onShowLastSevenNights = { navigator.push(LastSevenNightsKey) },
-                onStartRecording = { navigator.push(PrestartKey) }
+                onStartRecording = { navigator.push(PrestartKey) },
+                onOpenProfile = { navigator.push(ProfileKey) }
             )
         }
         entry<PrestartKey> {
@@ -98,8 +100,12 @@ fun AppNavDisplay(
                 version = BuildConfig.VERSION_NAME,
                 healthAccess = graph.brand.health?.requestAccess,
                 onOpenSystemSettings = onOpenSettings,
-                onOpenBatterySettings = onOpenBatterySettings
+                onOpenBatterySettings = onOpenBatterySettings,
+                onOpenProfile = { navigator.push(ProfileKey) }
             )
+        }
+        entry<ProfileKey>(metadata = BottomSheetSceneStrategy.bottomSheet()) {
+            ProfileEditorRoute(viewModel { graph.profileEditorViewModel() }, onClose = navigator::back)
         }
         entry<NightDetailKey> { key ->
             NightDetailRoute(

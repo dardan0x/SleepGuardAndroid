@@ -3,14 +3,17 @@
      transfer. The database is backed up, so the history survives a new phone
      (docs/architecture/security-and-privacy.md). "clips/" is PersistenceAdapters.CLIPS_FOLDER.
      "melodies/" is :adapter:melodies' RECORDINGS_FOLDER: one's own Snore Interrupter
-     recordings, audio too. The app has one set of rules, so they live here. -->
+     recordings, audio too. The profile (PersistenceAdapters.PROFILE_FILE) stays on this phone, as the
+     editor promises. The app has one set of rules, so they live here. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="file" path="clips/" />
         <exclude domain="file" path="melodies/" />
+        <exclude domain="file" path="datastore/profile.preferences_pb" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="file" path="clips/" />
         <exclude domain="file" path="melodies/" />
+        <exclude domain="file" path="datastore/profile.preferences_pb" />
     </device-transfer>
 </data-extraction-rules>
