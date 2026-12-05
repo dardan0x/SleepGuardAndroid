@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dardan.sleepguard.core.domain.detection.AudioLevels
 import com.dardan.sleepguard.core.domain.detection.DetectionState
+import com.dardan.sleepguard.core.domain.recording.InterrupterStatus
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
 import com.dardan.sleepguard.core.domain.recording.NightRecorder.Phase
 import com.dardan.sleepguard.core.domain.rules.SaveRules
@@ -18,7 +19,8 @@ import kotlinx.coroutines.flow.stateIn
 
 /**
  * The bedside clock's decisions over the live night, as the iOS app's: Stop before the
- * [SaveRules] minimum asks first; a microphone that never started is reported once.
+ * [SaveRules] minimum asks first; a microphone that never started is reported once; the
+ * Snore Interrupter's melody can be stopped, or muted for the night.
  */
 public class BedsideClockViewModel(
     private val recorder: NightRecorder,
@@ -55,6 +57,14 @@ public class BedsideClockViewModel(
         recorder.stop(keep = false)
     }
 
+    public fun onStopMelody() {
+        recorder.stopMelody()
+    }
+
+    public fun onMuteMelody() {
+        recorder.muteMelody()
+    }
+
     public fun onFailureAcknowledged() {
         recorder.acknowledgeFailure()
     }
@@ -74,7 +84,8 @@ public class BedsideClockViewModel(
             db = snapshot?.db ?: AudioLevels.FLOOR_DB,
             snoreState = snapshot?.snoreState ?: DetectionState.NONE,
             canStop = recording?.phase == Phase.LISTENING,
-            alert = alert
+            alert = alert,
+            interrupter = recording?.interrupter
         )
     }
 }
@@ -87,7 +98,9 @@ public data class BedsideUiState(
     val db: Float,
     val snoreState: DetectionState,
     val canStop: Boolean,
-    val alert: BedsideAlert? = null
+    val alert: BedsideAlert? = null,
+    /** The Snore Interrupter: the banner while it may play, Stop and Mute while it plays; `null` without one. */
+    val interrupter: InterrupterStatus? = null
 )
 
 public enum class BedsideAlert {

@@ -58,6 +58,7 @@ fun AppNavDisplay(
         entry<PrestartKey> {
             PrestartRoute(
                 viewModel { graph.prestartViewModel() },
+                recordMelody = graph.infrastructure.sounds?.let { viewModel { graph.recordMelodyViewModel(it) } },
                 appName = stringResource(R.string.app_name),
                 permissions = NightPermissions.night,
                 onStartNight = {

@@ -5,11 +5,8 @@ import com.dardan.sleepguard.core.domain.detection.DetectedSnoreEvent
 import com.dardan.sleepguard.core.domain.detection.DetectionEngine
 import com.dardan.sleepguard.core.domain.detection.DetectionEngine.Message
 import com.dardan.sleepguard.core.domain.detection.DetectionOutput
-import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
-import com.dardan.sleepguard.core.domain.detection.DetectionStateMachine
 import com.dardan.sleepguard.core.domain.detection.LiveSampleClassifier
 import com.dardan.sleepguard.core.domain.detection.SampleDecimator
-import com.dardan.sleepguard.core.domain.detection.SnoreClassifier
 import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.core.domain.port.AudioCapture
@@ -32,7 +29,8 @@ import kotlinx.coroutines.withContext
  * `RecordingSession`). Readings are decimated to 20 Hz, classified and sent, timestamped,
  * into [DetectionEngine]'s one ordered channel, a call as a capture pause and resume.
  * Each batch of outputs comes back here and is performed in order: clips through
- * [AudioCapture], events into the draft. Compression and checkpoints run beside detection.
+ * [AudioCapture], events into the draft, the melody through [SnoreInterrupter]. Compression
+ * and checkpoints run beside detection.
  *
  * Confinement replaces the iOS actor: everything runs in [scope] on [dispatcher], one
  * coroutine at a time, so the state needs no lock. Cancelling [scope] abandons the night.
@@ -42,23 +40,12 @@ public class RecordingSession(
     scope: CoroutineScope,
     dispatcher: CoroutineDispatcher,
     start: Instant,
-    settings: Settings = Settings(),
+    settings: RecordingSettings = RecordingSettings(),
     checkpoints: RecordingCheckpointStore? = null,
-    id: NightId = NightId.random()
+    id: NightId = NightId.random(),
+    /** The Snore Interrupter, when the brand has it and it is on; [stop] releases its player. */
+    interrupterSetup: InterrupterSetup? = null
 ) {
-    /** Detection settings for the night ([NightRecorder] takes them from the stored preferences). */
-    public data class Settings(
-        val sensitivity: DetectionSensitivity = DetectionSensitivity.MEDIUM,
-        val detectSleepTalking: Boolean = true
-    ) {
-        internal val detection: DetectionStateMachine.Settings
-            get() = DetectionStateMachine.Settings(
-                minEventDuration = sensitivity.minEventDuration,
-                highConfidenceGate = SnoreClassifier.preset(sensitivity).highConfidenceGate,
-                detectSleepTalking = detectSleepTalking
-            )
-    }
-
     private val serial = dispatcher.limitedParallelism(1)
     private val night = CoroutineScope(scope.coroutineContext + SupervisorJob(scope.coroutineContext[Job]) + serial)
     private var draft = RecordingDraft(id = id, start = start)
@@ -68,6 +55,10 @@ public class RecordingSession(
     private val messages = DetectionEngine.channel()
     private val writer = checkpoints?.let { CheckpointWriter(it, night) }
     private val clips = EventClips(capture, night)
+
+    /** The Snore Interrupter, for the bedside clock's status, Stop and Mute; `null` without one. */
+    public val interrupter: SnoreInterrupter? =
+        interrupterSetup?.let { SnoreInterrupter(it, capture, night, messages::send) }
     private val latest = MutableStateFlow<LiveSnapshot?>(null)
     private var engineJob: Job? = null
     private var samplesJob: Job? = null
@@ -91,6 +82,8 @@ public class RecordingSession(
      */
     public suspend fun stop(end: Instant, endReason: Night.EndReason = Night.EndReason.STOPPED): RecordingDraft =
         withContext(serial) {
+            // Its stop is reported before the night is finalized, and the microphone is resumed first.
+            interrupter?.release()
             capture.stop()
             samplesJob?.join()
             messages.send(Message.Finalize(end))
@@ -138,6 +131,8 @@ public class RecordingSession(
     internal suspend fun currentDraft(): RecordingDraft = withContext(serial) { draft }
 
     private suspend fun ingestNow(sample: CaptureSample) {
+        // The microphone is paused for the melody: a sample still in flight is stale (as on iOS).
+        if (interrupter?.isPlaying == true) return
         lastSampleTime = sample.time
         draft = draft.addingLevel(sample.db)
         val input = classifier.input(sample.reading, isMelodyPlaying = false)
@@ -149,6 +144,7 @@ public class RecordingSession(
     }
 
     private suspend fun perform(batch: DetectionEngine.Batch): List<Message> {
+        val feedback = mutableListOf<Message>()
         for (output in batch.outputs) {
             when (output) {
                 is DetectionOutput.SnoreEventStarted -> clips.start(output.id)
@@ -159,7 +155,15 @@ public class RecordingSession(
 
                 DetectionOutput.EventClipClosed -> clips.closeForMelody()
 
-                // The melody's requests wait for the Snore Interrupter (F14); the rest change only the draft.
+                DetectionOutput.MelodyRequested -> if (interrupter?.play() ==
+                    true
+                ) {
+                    feedback += Message.MelodyDidStart(batch.time)
+                }
+
+                // Its stop reaches detection as a message, as every stop does.
+                DetectionOutput.MelodyStopRequested -> interrupter?.stop()
+
                 else -> draft = draft.applying(output)
             }
         }
@@ -167,8 +171,7 @@ public class RecordingSession(
             it is DetectionOutput.SnoreEventFinalized || it is DetectionOutput.SpeechEventFinalized
         }
         if (savesAnEvent) writer?.offer(draft.night(batch.time))
-        // No melody plays before the Snore Interrupter, so there is no feedback.
-        return emptyList()
+        return feedback
     }
 
     /** A kept snore event: its clip is compressed beside detection, then the event points at the result. */

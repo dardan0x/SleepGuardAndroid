@@ -1,9 +1,13 @@
 package com.dardan.sleepguard.feature.recording
 
+import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
 import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
 import com.dardan.sleepguard.core.testing.FakeAudioCapture
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
+import com.dardan.sleepguard.core.testing.FakeCustomMelodyStore
+import com.dardan.sleepguard.core.testing.FakeMelodyPlayer
+import com.dardan.sleepguard.core.testing.FakeMelodyRecorder
 import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 import com.dardan.sleepguard.core.testing.Sample
@@ -34,13 +38,16 @@ internal class RecorderHarness(private val scope: TestScope) {
     val clips = FakeClipFileStore()
     val preferences = FakePreferencesStore()
     val discard = DiscardRecordingUseCase(checkpoints, clips)
+    val melodies = FakeMelodyPlayer()
+    val recordings = FakeCustomMelodyStore()
     val recorder = NightRecorder(
         newCapture = { capture },
         checkpoints = checkpoints,
         discardRecording = discard,
         dispatcher = StandardTestDispatcher(scope.testScheduler),
         clock = clock,
-        preferences = preferences
+        preferences = preferences,
+        sounds = InterrupterSounds({ melodies }, ::FakeMelodyRecorder, recordings)
     )
 
     /** What the app does on Start: the night, then the service running it. */

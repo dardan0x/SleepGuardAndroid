@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.BatteryManager
 import com.dardan.sleepguard.adapter.audio.AudioAdapters
 import com.dardan.sleepguard.adapter.persistence.PersistenceAdapters
+import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.port.AudioCapture
 import com.dardan.sleepguard.core.domain.port.ClipFileStore
 import com.dardan.sleepguard.core.domain.port.ClipPlayer
@@ -28,7 +29,9 @@ class Infrastructure(
     val newClipPlayer: () -> ClipPlayer,
     val waveforms: ClipWaveformSource,
     /** Health Connect; `null` in a brand without it. */
-    val health: HealthStore?
+    val health: HealthStore?,
+    /** The Snore Interrupter's players, recorder and recordings; `null` in a brand without it. */
+    val sounds: InterrupterSounds?
 ) {
     companion object {
         fun production(context: Context, brand: BrandConfiguration): Infrastructure {
@@ -50,7 +53,8 @@ class Infrastructure(
                 isCharging = battery::isCharging,
                 newClipPlayer = audio::newClipPlayer,
                 waveforms = audio.waveforms,
-                health = brand.health?.store?.invoke(context)
+                health = brand.health?.store?.invoke(context),
+                sounds = brand.interrupter?.invoke(context)
             )
         }
     }

@@ -1,5 +1,8 @@
 package com.dardan.sleepguard.core.domain.recording
 
+import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
+import com.dardan.sleepguard.core.domain.interrupter.Melody
+import com.dardan.sleepguard.core.domain.interrupter.SnoreInterrupterMode
 import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.model.SoundCategory
 import com.dardan.sleepguard.core.domain.recording.NightRecorder.Phase
@@ -8,6 +11,9 @@ import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
 import com.dardan.sleepguard.core.testing.FakeAudioCapture
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
+import com.dardan.sleepguard.core.testing.FakeCustomMelodyStore
+import com.dardan.sleepguard.core.testing.FakeMelodyPlayer
+import com.dardan.sleepguard.core.testing.FakeMelodyRecorder
 import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.FakeRecordingCheckpointStore
 import com.dardan.sleepguard.core.testing.Sample
@@ -46,18 +52,27 @@ class NightRecorderTest {
         val checkpoints = FakeRecordingCheckpointStore()
         val clips = FakeClipFileStore()
         val preferences = FakePreferencesStore()
+        val melodies = FakeMelodyPlayer()
+        val recordings = FakeCustomMelodyStore()
         val recorder = NightRecorder(
             newCapture = { capture },
             checkpoints = checkpoints,
             discardRecording = DiscardRecordingUseCase(checkpoints, clips),
             dispatcher = StandardTestDispatcher(scope.testScheduler),
             clock = SchedulerClock(scope),
-            preferences = preferences
+            preferences = preferences,
+            sounds = InterrupterSounds({ melodies }, ::FakeMelodyRecorder, recordings)
         )
 
         /** A few readings, 50 ms apart from the night's start: the decimator holds the first back. */
         fun feed(db: Float) {
             for (millis in 0L..200L step 50) capture.send(reading(millis, db))
+            scope.runCurrent()
+        }
+
+        /** Sustained snoring from the night's start. */
+        fun snore() {
+            for (millis in 0L..400L step 50) capture.send(reading(millis, -35f, snore = 0.6f))
             scope.runCurrent()
         }
 
@@ -83,6 +98,68 @@ class NightRecorderTest {
         assertEquals(Night.EndReason.STOPPED, finished.night.endReason)
         assertEquals(FakeAudioCapture.Call.Stop, harness.capture.calls.last())
     }
+
+    @Test
+    fun `with the interrupter on, the night shows its melody, and Stop and Mute reach it`() = runTest {
+        val harness = Harness(this)
+        harness.preferences.current.value = SleepPreferences(interrupterMode = SnoreInterrupterMode.ALWAYS)
+        harness.recorder.begin(delayMinutes = 0)
+        harness.runInService()
+        runCurrent()
+        assertEquals(InterrupterStatus(), recording(harness).interrupter)
+
+        harness.snore()
+        assertEquals(Melody.DEFAULT_ID, recording(harness).interrupter?.playing?.id)
+        harness.recorder.stopMelody()
+        runCurrent()
+        assertEquals(InterrupterStatus(), recording(harness).interrupter)
+
+        harness.recorder.muteMelody()
+        runCurrent()
+        assertEquals(InterrupterStatus(muted = true), recording(harness).interrupter)
+    }
+
+    @Test
+    fun `the night plays one's own recording when it is the one chosen`() = runTest {
+        val harness = Harness(this)
+        val mine = Melody(100, "custom_100.m4a", customName = "My Sound 1")
+        harness.recordings.recordings.value = listOf(mine)
+        harness.preferences.current.value =
+            SleepPreferences(interrupterMode = SnoreInterrupterMode.ALWAYS, melodyId = mine.id)
+        harness.recorder.begin(delayMinutes = 0)
+        harness.runInService()
+        runCurrent()
+        harness.snore()
+
+        assertEquals(mine, harness.melodies.starts.single().first)
+    }
+
+    @Test
+    fun `recordings that can't be read still leave the default melody`() = runTest {
+        val harness = Harness(this)
+        harness.recordings.failure = java.io.IOException("unreadable")
+        harness.preferences.current.value =
+            SleepPreferences(interrupterMode = SnoreInterrupterMode.ALWAYS, melodyId = 100)
+        harness.recorder.begin(delayMinutes = 0)
+        harness.runInService()
+        runCurrent()
+        harness.snore()
+
+        assertEquals(Melody.DEFAULT_ID, harness.melodies.starts.single().first.id)
+    }
+
+    @Test
+    fun `with the interrupter off, the night has none`() = runTest {
+        val harness = Harness(this)
+        harness.recorder.begin(delayMinutes = 0)
+        harness.runInService()
+        harness.snore()
+
+        assertNull(recording(harness).interrupter)
+        assertEquals(emptyList(), harness.melodies.starts)
+    }
+
+    private fun recording(harness: Harness) = assertIs<State.Recording>(harness.recorder.state.value)
 
     @Test
     fun `the delay waits until its target, then records from then`() = runTest {

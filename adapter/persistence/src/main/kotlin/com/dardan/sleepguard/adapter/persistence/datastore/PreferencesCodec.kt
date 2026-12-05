@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
+import com.dardan.sleepguard.core.domain.interrupter.SnoreInterrupterMode
 import com.dardan.sleepguard.core.domain.recording.RecordingDelay
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 
@@ -13,7 +14,8 @@ import com.dardan.sleepguard.core.domain.settings.SleepPreferences
  * [SleepPreferences] in DataStore: the keys and stored values are SleepSettings'
  * `PreferencesDefaults` (iOS; `enhancedSleepTracking` is SleepGuard's `UserPreferences`),
  * and so is what reads as a default: a missing key, an unknown sensitivity, a limit that
- * isn't positive, a delay that isn't one of the options.
+ * isn't positive, a delay that isn't one of the options, a mode that isn't one, a melody id that
+ * isn't positive.
  */
 internal object PreferencesCodec {
     val SENSITIVITY = stringPreferencesKey("detectionSensitivity")
@@ -26,6 +28,8 @@ internal object PreferencesCodec {
     val HAS_COMPLETED_ONBOARDING = booleanPreferencesKey("hasCompletedOnboarding")
     val SYNC_TO_HEALTH = booleanPreferencesKey("syncToHealthKit")
     val ENHANCED_SLEEP_TRACKING = booleanPreferencesKey("enhancedSleepTracking")
+    val INTERRUPTER_MODE = stringPreferencesKey("snoreInterrupterMode")
+    val MELODY_ID = intPreferencesKey("snoreInterrupterMelodyID")
 
     private val fallback = SleepPreferences()
 
@@ -40,7 +44,9 @@ internal object PreferencesCodec {
         recordingDelayMinutes = RecordingDelay.valid(stored[RECORDING_DELAY] ?: fallback.recordingDelayMinutes),
         hasCompletedOnboarding = stored[HAS_COMPLETED_ONBOARDING] ?: fallback.hasCompletedOnboarding,
         syncToHealth = stored[SYNC_TO_HEALTH] ?: fallback.syncToHealth,
-        enhancedSleepTracking = stored[ENHANCED_SLEEP_TRACKING] ?: fallback.enhancedSleepTracking
+        enhancedSleepTracking = stored[ENHANCED_SLEEP_TRACKING] ?: fallback.enhancedSleepTracking,
+        interrupterMode = SnoreInterrupterMode.fromStored(stored[INTERRUPTER_MODE]),
+        melodyId = stored[MELODY_ID]?.takeIf { it > 0 } ?: fallback.melodyId
     )
 
     fun write(preferences: SleepPreferences, into: MutablePreferences) {
@@ -54,6 +60,8 @@ internal object PreferencesCodec {
         into[HAS_COMPLETED_ONBOARDING] = preferences.hasCompletedOnboarding
         into[SYNC_TO_HEALTH] = preferences.syncToHealth
         into[ENHANCED_SLEEP_TRACKING] = preferences.enhancedSleepTracking
+        into[INTERRUPTER_MODE] = preferences.interrupterMode.stored
+        into[MELODY_ID] = preferences.melodyId
     }
 
     /** SleepCore's raw values. */

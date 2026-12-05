@@ -27,6 +27,13 @@ internal class ClassifierWindow(private val size: Int = YAMNET_INPUT, private va
         return FloatArray(size) { ring[(next + it) % size] }
     }
 
+    /** Forgets what it heard: the next window comes once it has filled again. */
+    fun clear() {
+        next = 0
+        filled = 0
+        sinceLast = 0
+    }
+
     companion object {
         /** YAMNet's input: 15600 samples at 16 kHz. */
         const val YAMNET_INPUT = 15_600

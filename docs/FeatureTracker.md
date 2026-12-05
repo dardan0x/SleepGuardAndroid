@@ -2,7 +2,7 @@
 
 > Updated by the AI after every task. This is the source of truth for project state.
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 ---
 
@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F13 — Health Connect |
-| Task | — (F13 done: T1, T2) |
-| Branch | `feature/f13-health-connect` (pushed) |
+| Feature | F14 — Snore Interrupter |
+| Task | — (F14 done) |
+| Branch | `feature/f14-snore-interrupter` (pushed) |
 | Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges F13's pull request into `main` on GitHub; then plan F14 (Snore Interrupter) |
+| Next action | Owner opens and merges the pull request `feature/f14-snore-interrupter` → `main` on GitHub; then plan F15 (Learn, morning briefing, report and sharing) from an up-to-date `main` |
 
 ---
 
@@ -24,21 +24,21 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 14 |
-| Done | 14 |
+| Features (tracked) | 15 |
+| Done | 15 |
 | In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 21 |
-| Tasks Done | 21 |
+| Total Tasks | 23 |
+| Tasks Done | 23 |
 | Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
 | **Progress** | **100%** |
 
-F14–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
+F15 is planned in `Roadmap.md`; it gets a tracker and enters the counts when it is planned.
 
 ## Features
 
@@ -58,6 +58,7 @@ F14–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F11 | Settings and storage limits | P1 | Done | 3/3 | ██████████ 100% | [tracker](trackers/f11-settings-storage.md) |
 | F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
 | F13 | Health Connect | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f13-health-connect.md) |
+| F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
 
 ## Activity Log
 
@@ -65,6 +66,11 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-05 | F14-T2 | Completed | SleepCore's `CustomMelodies` ported; `MelodyRecorder` and `CustomMelodyStore` ports with fakes and a contract; microphone take as AAC (MediaCodec, MediaMuxer), recordings in `filesDir/melodies` (excluded from backup); picker's Record yours, recordings with Delete, the Record page; the night plays one's recording; `assemble check` green (646 tests); emulator: recorded, played back, kept, chosen, stored, deleted. F14 done, waiting for the GitHub merge |
+| 2026-12-05 | F14-T2 | Started | Branch `feature/f14/t2-custom-sound` |
+| 2026-12-05 | F14-T1 | Completed | SleepCore's `SnoreInterrupterMode` and `Melody` ported; `SnoreInterrupter` plays on detection's request with the microphone paused and reports every stop as a melody gap; `:adapter:melodies` (Media3, iOS's eleven sounds, SleepGuard only); prestart row, settings sheet, picker with preview; bedside banner, Stop and Mute; `assemble check` green (608 tests); emulator: settings saved, preview played, banner and Mute; Lite without it. Snore-triggered play not verified (no snore recording) |
+| 2026-12-05 | F14 | Started | Feature branch `feature/f14-snore-interrupter`; two tasks (owner): T1 the interrupter in the night, T2 one's own sound. SleepGuard only; full iOS parity; iOS's eleven sound files copied |
+| 2026-12-05 | F13 | Merged | Pull request #14 |
 | 2026-12-04 | F13-T2 | Completed | SleepCore's `SleepStageBreakdown` ported; `HealthStore.stages` (other apps' sessions, matched from a day early, cut to the night); `AddHealthStagesUseCase` (Enhanced Sleep Tracking, nights without stages, saved rescored); the night detail's stages card and sheet; `assemble check` green (575 tests); emulator: a test app's watch stages shown, a restless night rescored 64 → 49. F13 done, waiting for the GitHub merge |
 | 2026-12-04 | F13-T2 | Started | Branch `feature/f13/t2-health-stages` |
 | 2026-12-04 | F13-T1 | Completed | Nights written to Health Connect after the save; `:adapter:health` (SleepGuard only); onboarding's Health page and Settings' two switches; privacy screen (ADR 0015); screen ViewModels exempt from detekt's function count (ADR 0016, owner); `assemble check` green (549 tests); emulator: grant, privacy screen, sessions in Health Connect, Lite without Health |
@@ -135,12 +141,13 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | F14 | P1 | Plan F14 after F13's pull request is merged |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F14-T2 | Recording one's own sound | 2026-12-05 | 1 sitting |
+| F14-T1 | The interrupter in the night | 2026-12-05 | 1 sitting |
 | F13-T2 | Sleep stages in, and the stages card | 2026-12-04 | 1 sitting |
 | F13-T1 | Nights out to Health Connect | 2026-12-04 | 1 sitting |
 | F12-T2 | Notifications and battery guidance | 2026-12-04 | 1 sitting |

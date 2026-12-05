@@ -38,7 +38,19 @@ class RecordingScreensTest {
                     onStartAnyway = { calls += "anyway" },
                     onOpenSettings = { calls += "settings" },
                     onOpenBatterySettings = { calls += "battery" },
-                    onAlertDismissed = { calls += "dismiss" }
+                    onAlertDismissed = { calls += "dismiss" },
+                    interrupter = InterrupterActions(
+                        onOpen = { calls += "interrupter" },
+                        onModeSelected = { calls += "mode $it" },
+                        onSound = { calls += "sound" },
+                        onMelodySelected = { calls += "melody $it" },
+                        onSoundDone = { calls += "sound done" },
+                        onSave = { calls += "save" },
+                        onCancel = { calls += "cancel sheet" },
+                        onRecord = { calls += "record" },
+                        onDelete = { calls += "delete ${it.id}" },
+                        recordPage = {}
+                    )
                 )
             )
         }
@@ -78,7 +90,14 @@ class RecordingScreensTest {
         SleepGuardTheme(SleepGuardPalette) {
             BedsideClockScreen(
                 state,
-                BedsideActions({ calls += "stop" }, { calls += "keep" }, { calls += "anyway" }, { calls += "ok" }),
+                BedsideActions(
+                    { calls += "stop" },
+                    { calls += "keep" },
+                    { calls += "anyway" },
+                    { calls += "ok" },
+                    { calls += "stop melody" },
+                    { calls += "mute" }
+                ),
                 minimumMinutes = 30,
                 zone = ZoneOffset.UTC
             )
