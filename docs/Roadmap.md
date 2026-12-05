@@ -35,7 +35,7 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 | F11 | Settings and storage limits | Done | DataStore preferences, the Settings tab, delete all data, storage sweep ([tracker](trackers/f11-settings-storage.md)) |
 | F12 | Onboarding and permissions | Done | Microphone, notifications, battery guidance ([tracker](trackers/f12-onboarding.md)) |
 | F13 | Health Connect | Done | Sleep stages in, nights out; a brand capability ([tracker](trackers/f13-health-connect.md)) |
-| F14 | Snore Interrupter | Planned | Melody on snoring, capture paused while it plays; a brand capability |
+| F14 | Snore Interrupter | In Progress | Melody on snoring, capture paused while it plays; a brand capability ([tracker](trackers/f14-snore-interrupter.md)) |
 | F15 | Learn, morning briefing, report and sharing | Planned | Custom Tabs, briefing engine, PDF report, clip sharing |
 
 ## Dependencies between features

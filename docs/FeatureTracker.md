@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F13 — Health Connect |
-| Task | — (F13 done: T1, T2) |
-| Branch | `feature/f13-health-connect` (pushed) |
-| Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges F13's pull request into `main` on GitHub; then plan F14 (Snore Interrupter) |
+| Feature | F14 — Snore Interrupter |
+| Task | F14-T1 — The interrupter in the night |
+| Branch | `feature/f14/t1-interrupter` (local, off `feature/f14-snore-interrupter`) |
+| Step | `building` |
+| Next action | Port `SnoreInterrupterMode` and `Melody`; the preferences; the player port, fake and adapter; the session's melody loop; the prestart sheet and bedside indicator (tracker criteria) |
 
 ---
 
@@ -24,19 +24,19 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 14 |
+| Features (tracked) | 15 |
 | Done | 14 |
-| In Progress | 0 |
+| In Progress | 1 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 21 |
+| Total Tasks | 23 |
 | Tasks Done | 21 |
-| Tasks In Progress | 0 |
+| Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 0 |
+| Tasks Backlog | 1 |
 | — | — |
-| **Progress** | **100%** |
+| **Progress** | **91%** |
 
 F14–F15 are planned in `Roadmap.md`; they get trackers and enter the counts when each is planned.
 
@@ -58,6 +58,7 @@ F14–F15 are planned in `Roadmap.md`; they get trackers and enter the counts wh
 | F11 | Settings and storage limits | P1 | Done | 3/3 | ██████████ 100% | [tracker](trackers/f11-settings-storage.md) |
 | F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
 | F13 | Health Connect | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f13-health-connect.md) |
+| F14 | Snore Interrupter | P1 | In Progress | 0/2 | ░░░░░░░░░░ 0% | [tracker](trackers/f14-snore-interrupter.md) |
 
 ## Activity Log
 
@@ -65,6 +66,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-05 | F14 | Started | Feature branch `feature/f14-snore-interrupter`; two tasks (owner): T1 the interrupter in the night, T2 one's own sound. SleepGuard only; full iOS parity; iOS's eleven sound files copied |
+| 2026-12-05 | F13 | Merged | Pull request #14 |
 | 2026-12-04 | F13-T2 | Completed | SleepCore's `SleepStageBreakdown` ported; `HealthStore.stages` (other apps' sessions, matched from a day early, cut to the night); `AddHealthStagesUseCase` (Enhanced Sleep Tracking, nights without stages, saved rescored); the night detail's stages card and sheet; `assemble check` green (575 tests); emulator: a test app's watch stages shown, a restless night rescored 64 → 49. F13 done, waiting for the GitHub merge |
 | 2026-12-04 | F13-T2 | Started | Branch `feature/f13/t2-health-stages` |
 | 2026-12-04 | F13-T1 | Completed | Nights written to Health Connect after the save; `:adapter:health` (SleepGuard only); onboarding's Health page and Settings' two switches; privacy screen (ADR 0015); screen ViewModels exempt from detekt's function count (ADR 0016, owner); `assemble check` green (549 tests); emulator: grant, privacy screen, sessions in Health Connect, Lite without Health |
@@ -123,6 +126,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
+| F14-T1 | F14 | 2026-12-05 | AI |
 
 ## Blocked
 
@@ -135,7 +139,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| — | F14 | P1 | Plan F14 after F13's pull request is merged |
+| F14-T2 | F14 | P1 | Recording one's own sound, after F14-T1 |
 
 ## Completed (last 10)
 
