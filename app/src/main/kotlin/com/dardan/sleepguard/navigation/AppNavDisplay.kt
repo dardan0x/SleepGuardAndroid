@@ -47,6 +47,8 @@ fun AppNavDisplay(
     onOpenSettings: () -> Unit,
     onOpenBatterySettings: () -> Unit,
     onShare: (ShareRequest) -> Unit,
+    /** The Learn tab's page (remote config); `null`: "No content available." */
+    learnUrl: String?,
     onOpenLearn: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -96,7 +98,7 @@ fun AppNavDisplay(
         entry<HistoryKey> {
             HistoryRoute(viewModel { graph.historyViewModel() }, onOpenNight = navigator::openNight)
         }
-        entry<LearnKey> { LearnScreen(graph.brand.learnUrl, onOpen = onOpenLearn) }
+        entry<LearnKey> { LearnScreen(learnUrl, onOpen = onOpenLearn) }
         entry<SettingsKey> {
             SettingsRoute(
                 viewModel { graph.settingsViewModel() },

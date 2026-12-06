@@ -12,16 +12,16 @@ import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.cappedTextSize
 
 /**
- * The bottom bar: one item per tab; its label names it, so the icon is decorative. The labels grow
+ * The bottom bar: one item per tab shown, in order; its label names it, so the icon is decorative. The labels grow
  * with the text size up to [MAX_LABEL_SCALE], all alike, so each stays on one line in its quarter
  * of the bar (iOS's tab labels don't grow at all).
  */
 @Composable
-fun AppTabBar(selected: Tab, onSelect: (Tab) -> Unit) {
+fun AppTabBar(tabs: List<Tab>, selected: Tab, onSelect: (Tab) -> Unit) {
     val palette = SleepGuardTheme.palette
     val labelSize = cappedTextSize(LABEL_SIZE, MAX_LABEL_SCALE)
     NavigationBar(containerColor = palette.bgCard) {
-        Tab.entries.forEach { tab ->
+        tabs.forEach { tab ->
             NavigationBarItem(
                 selected = tab == selected,
                 onClick = { onSelect(tab) },

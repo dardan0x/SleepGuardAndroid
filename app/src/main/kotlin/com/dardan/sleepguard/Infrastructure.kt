@@ -4,8 +4,11 @@ import android.content.Context
 import android.os.BatteryManager
 import com.dardan.sleepguard.adapter.audio.AudioAdapters
 import com.dardan.sleepguard.adapter.persistence.PersistenceAdapters
+import com.dardan.sleepguard.adapter.remoteconfig.RemoteConfigAdapters
 import com.dardan.sleepguard.adapter.report.ReportAdapters
+import com.dardan.sleepguard.core.domain.config.AppConfig
 import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
+import com.dardan.sleepguard.core.domain.port.AppConfigSource
 import com.dardan.sleepguard.core.domain.port.AudioCapture
 import com.dardan.sleepguard.core.domain.port.ClipFileStore
 import com.dardan.sleepguard.core.domain.port.ClipPlayer
@@ -18,6 +21,8 @@ import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.port.ProfileStore
 import com.dardan.sleepguard.core.domain.port.RecordingCheckpointStore
 import com.dardan.sleepguard.platform.FileSharing
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.hours
 import kotlinx.coroutines.Dispatchers
 
 /** The ports the app runs on, and what it asks the device: adapters in production, fakes in tests. */
@@ -44,7 +49,9 @@ class Infrastructure(
     /** A night's PDF report. */
     val reports: NightReportWriter,
     /** Reports and clips to the share sheet, from the folders the adapters write. */
-    val sharing: FileSharing
+    val sharing: FileSharing,
+    /** Remote configuration (ADR 0017): Firebase where the brand has its file, else the built-in values. */
+    val config: AppConfigSource
 ) {
     companion object {
         fun production(context: Context, brand: BrandConfiguration): Infrastructure {
@@ -72,7 +79,13 @@ class Infrastructure(
                 health = brand.health?.store?.invoke(context),
                 sounds = brand.interrupter?.invoke(context),
                 reports = report.writer,
-                sharing = FileSharing(reports = report.reportsDirectory, clips = persistence.clipsDirectory)
+                sharing = FileSharing(reports = report.reportsDirectory, clips = persistence.clipsDirectory),
+                config = RemoteConfigAdapters(
+                    context,
+                    defaults = AppConfig.defaults(brand.learn),
+                    // iOS: every foreground fetches in debug builds, at most hourly in release.
+                    minimumFetchInterval = if (BuildConfig.DEBUG) Duration.ZERO else 1.hours
+                ).config
             )
         }
     }

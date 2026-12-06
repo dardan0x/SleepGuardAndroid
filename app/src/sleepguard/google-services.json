@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "635798921044",
+    "project_id": "sleepguard-a7ca0",
+    "storage_bucket": "sleepguard-a7ca0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:635798921044:android:aebbdad6cf0c23f29ef2c1",
+        "android_client_info": {
+          "package_name": "com.dardan.sleepguard"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjG7rnNbSS0UiixltBQz6kemmB2PHsC8c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

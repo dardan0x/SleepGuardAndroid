@@ -2,6 +2,7 @@ package com.dardan.sleepguard
 
 import androidx.compose.ui.graphics.Color
 import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
+import com.dardan.sleepguard.core.domain.config.LearnTab
 
 /** SleepGuard Lite: SleepGuard's palette with a teal identity (the iOS Lite brand's colours); no Health
  * Connect, no Snore Interrupter.
@@ -17,6 +18,6 @@ object Brand {
         ),
         health = null,
         interrupter = null,
-        learnUrl = null
+        learn = LearnTab(isVisible = true, url = null)
     )
 }

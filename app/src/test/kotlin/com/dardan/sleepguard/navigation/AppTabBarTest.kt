@@ -28,7 +28,7 @@ class AppTabBarTest {
     @Test
     fun `with the largest text every label stays whole, and all share one size`() {
         RuntimeEnvironment.setFontScale(2f)
-        compose.setContent { SleepGuardTheme(SleepGuardPalette) { AppTabBar(Tab.STATISTICS) {} } }
+        compose.setContent { SleepGuardTheme(SleepGuardPalette) { AppTabBar(Tab.entries, Tab.STATISTICS) {} } }
 
         val layouts = listOf("Statistics", "Sessions", "Learn", "Settings").map { label ->
             val layout = mutableListOf<TextLayoutResult>()

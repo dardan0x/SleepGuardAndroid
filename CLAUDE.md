@@ -16,7 +16,7 @@ Don't assume. Don't hide confusion. Surface trade-offs.
 
 ## Stack
 
-Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in Kotlin · JDK 21 (required by `gradle/gradle-daemon-jvm.properties`; bytecode target 17) · Jetpack Compose (BOM 2026.12.00) · Material 3 · Lifecycle 2.11 · Navigation 3 · Room 3 (KSP) · Coroutines and Flow · JUnit 4, Robolectric, Turbine · Spotless + ktlint, detekt 2 (alpha, ADR 0010), Android Lint. compileSdk 37.2, targetSdk 36, minSdk 30. Versions live only in `gradle/libs.versions.toml`.
+Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in Kotlin · JDK 21 (required by `gradle/gradle-daemon-jvm.properties`; bytecode target 17) · Jetpack Compose (BOM 2026.12.00) · Material 3 · Lifecycle 2.11 · Navigation 3 · Room 3 (KSP) · Firebase Remote Config (BoM 35.2, ADR 0017) · Coroutines and Flow · JUnit 4, Robolectric, Turbine · Spotless + ktlint, detekt 2 (alpha, ADR 0010), Android Lint. compileSdk 37.2, targetSdk 36, minSdk 30. Versions live only in `gradle/libs.versions.toml`.
 
 ## Architecture in one page
 
@@ -165,8 +165,8 @@ Kotlin 2.5 · Gradle 9.9 (wrapper pinned with checksum) · AGP 9.5 with built-in
   - started only while the app is visible; a delayed start waits inside the running service;
   - the draft night is checkpointed and recovered after process death.
 - **Permissions** are requested in context, with the reason. The app works, without recording, when the microphone is denied.
-- **Nothing leaves the device:**
-  - no `INTERNET` permission until a feature needs one;
+- **No user data leaves the device:**
+  - the network is Firebase Remote Config's alone (ADR 0017): it fetches config and sends Firebase's installation ID; no audio, nights, health data, profile or logs;
   - only the launcher Activity is exported, plus Health Connect's privacy screen in the brands that have it (ADR 0015);
   - clips are shared via `FileProvider`, started by the user;
   - no audio, paths or health data in logs;
