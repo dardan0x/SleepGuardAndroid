@@ -62,6 +62,7 @@ class AppRouteTest {
             mapOf(
                 Tab.STATISTICS to listOf(StatisticsKey),
                 Tab.HISTORY to listOf(HistoryKey, NightDetailKey("n")),
+                Tab.LEARN to listOf(LearnKey),
                 Tab.SETTINGS to listOf(SettingsKey)
             ),
             AppRoute.Night(NightId("n")).stacks()
@@ -70,6 +71,7 @@ class AppRouteTest {
             mapOf(
                 Tab.STATISTICS to listOf(StatisticsKey),
                 Tab.HISTORY to listOf(HistoryKey),
+                Tab.LEARN to listOf(LearnKey),
                 Tab.SETTINGS to listOf(SettingsKey)
             ),
             AppRoute.Home.stacks()

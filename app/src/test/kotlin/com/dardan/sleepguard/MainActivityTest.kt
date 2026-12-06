@@ -87,6 +87,15 @@ class MainActivityTest {
     }
 
     @Test
+    fun `the Learn tab, without a page, shows iOS's empty state`() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tab("Learn").performClick()
+            title("Learn").assertIsDisplayed()
+            compose.onNodeWithText("No content available.").assertIsDisplayed()
+        }
+    }
+
+    @Test
     fun `the start link opens the prestart over the dashboard, and Cancel goes back to it`() {
         ActivityScenario.launch<MainActivity>(link("start")).use {
             title("Ready to track your sleep?").assertIsDisplayed()

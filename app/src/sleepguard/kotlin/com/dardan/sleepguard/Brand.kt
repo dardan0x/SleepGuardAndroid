@@ -13,6 +13,7 @@ object Brand {
             store = { HealthAdapters(it, it.getString(R.string.app_name)).store },
             requestAccess = HealthAdapters.requestAccess
         ),
-        interrupter = { MelodyAdapters(it, Dispatchers.Main, Dispatchers.IO).sounds }
+        interrupter = { MelodyAdapters(it, Dispatchers.Main, Dispatchers.IO).sounds },
+        learnUrl = null
     )
 }

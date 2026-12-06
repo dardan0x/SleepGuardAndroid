@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F15 — Learn, morning briefing, report and sharing |
-| Task | F15-T4 — Learn tab |
-| Branch | `feature/f15/t4-learn` (local, off `feature/f15-learn-briefing-report`) |
-| Step | `building` |
-| Next action | Get each brand's Learn URL from the owner, then build F15-T4: the Learn tab, its page in a Custom Tab from `BrandConfiguration`, no `INTERNET` |
+| Task | — (F15 done) |
+| Branch | `feature/f15-learn-briefing-report` (pushed) |
+| Step | `awaiting-github-merge` |
+| Next action | Owner opens and merges the pull request `feature/f15-learn-briefing-report` → `main` on GitHub; then the next feature, from an up-to-date `main` (none planned in `Roadmap.md`) |
 
 ---
 
@@ -25,18 +25,18 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 16 |
-| Done | 15 |
-| In Progress | 1 |
+| Done | 16 |
+| In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 27 |
-| Tasks Done | 26 |
-| Tasks In Progress | 1 |
+| Tasks Done | 27 |
+| Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **96%** |
+| **Progress** | **100%** |
 
 
 ## Features
@@ -58,7 +58,7 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
 | F13 | Health Connect | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f13-health-connect.md) |
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
-| F15 | Learn, morning briefing, report and sharing | P1 | In Progress | 3/4 | ████████░░ 75% | [tracker](trackers/f15-learn-briefing-report.md) |
+| F15 | Learn, morning briefing, report and sharing | P1 | Done | 4/4 | ██████████ 100% | [tracker](trackers/f15-learn-briefing-report.md) |
 
 ## Activity Log
 
@@ -66,7 +66,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
-| 2026-12-06 | F15-T4 | Started | Branch `feature/f15/t4-learn`; waiting for each brand's Learn URL |
+| 2026-12-06 | F15-T4 | Completed | `:feature:learn`: the Learn tab, third in both brands, iOS's empty state without a page; `BrandConfiguration.learnUrl` (`null` in both for now); Open Learn opens a Custom Tab (`androidx.browser` 1.10.0); no `INTERNET` permission (tested); `assemble check` green (776 tests); emulator: both brands show the tab and its empty state. F15 done, waiting for the GitHub merge |
+| 2026-12-06 | F15-T4 | Started | Branch `feature/f15/t4-learn`; owner: build with no URL yet (empty state) |
 | 2026-12-06 | F15-T3 | Completed | SleepCore's `Briefing`, `BriefingEngine`, `BriefingSchedule` and `LifestyleLog` ported with their tests; `LifestyleLogStore` port, fake and contract, `FileLifestyleLogStore` (no backup); `briefingEnabled` and `lastBriefingShown` (iOS keys); `:feature:briefing`, the sheet over the tabs once per new night; Settings' Daily Sleep Briefing switch; `assemble check` green (766 tests); emulator: both brands, an answer stored, not reopened after a relaunch |
 | 2026-12-05 | F15-T3 | Started | Branch `feature/f15/t3-briefing` |
 | 2026-12-05 | F15-T2 | Completed | SleepCore's `SleepProfile` and `ProfilePrompt` ported; `ProfileStore` port, fake and contract; the profile in its own DataStore file (iOS's keys), never backed up; `:feature:profile`, iOS's four-page editor as a sheet from Settings and Statistics' "Make this yours" card; `assemble check` green (716 tests); emulator: profile filled, saved and kept (SleepGuard), card shown, opened and dismissed (Lite) |
@@ -138,7 +139,6 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F15-T4 | F15 | 2026-12-06 | AI |
 
 ## Blocked
 
@@ -156,6 +156,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F15-T4 | Learn tab | 2026-12-06 | 1 sitting |
 | F15-T3 | Morning briefing | 2026-12-06 | 1 sitting |
 | F15-T2 | Profile and its prompt | 2026-12-05 | 1 sitting |
 | F15-T1 | Night report and sharing | 2026-12-05 | 1 sitting |

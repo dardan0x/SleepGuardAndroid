@@ -20,7 +20,12 @@ data class BrandConfiguration(
      * context; `null` in a brand without it, which doesn't link `:adapter:melodies` (nor ship
      * its sound files).
      */
-    val interrupter: ((Context) -> InterrupterSounds)?
+    val interrupter: ((Context) -> InterrupterSounds)?,
+    /**
+     * The Learn tab's page, opened in a Custom Tab (iOS's `feature_learn` URL, fixed per brand
+     * here instead of Remote Config); `null` shows iOS's "No content available."
+     */
+    val learnUrl: String?
 )
 
 /**

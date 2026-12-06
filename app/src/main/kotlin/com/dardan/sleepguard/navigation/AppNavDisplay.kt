@@ -20,6 +20,7 @@ import com.dardan.sleepguard.R
 import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.feature.history.HistoryRoute
+import com.dardan.sleepguard.feature.learn.LearnScreen
 import com.dardan.sleepguard.feature.nightdetail.NightDetailRoute
 import com.dardan.sleepguard.feature.nightdetail.PlayerRoute
 import com.dardan.sleepguard.feature.nightdetail.ShareRequest
@@ -46,6 +47,7 @@ fun AppNavDisplay(
     onOpenSettings: () -> Unit,
     onOpenBatterySettings: () -> Unit,
     onShare: (ShareRequest) -> Unit,
+    onOpenLearn: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val provider = entryProvider<NavKey> {
@@ -94,6 +96,7 @@ fun AppNavDisplay(
         entry<HistoryKey> {
             HistoryRoute(viewModel { graph.historyViewModel() }, onOpenNight = navigator::openNight)
         }
+        entry<LearnKey> { LearnScreen(graph.brand.learnUrl, onOpen = onOpenLearn) }
         entry<SettingsKey> {
             SettingsRoute(
                 viewModel { graph.settingsViewModel() },

@@ -24,6 +24,9 @@ data object LastSevenNightsKey : NavKey
 data object HistoryKey : NavKey
 
 @Serializable
+data object LearnKey : NavKey
+
+@Serializable
 data object SettingsKey : NavKey
 
 @Serializable

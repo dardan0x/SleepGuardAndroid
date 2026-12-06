@@ -4,13 +4,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In Progress |
+| **Status** | Done |
 | **Priority** | P1 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
 | **Started** | 2026-12-05 |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Completed** | 2026-12-06 |
+| **Feature Doc** | [f15-learn-briefing-report.md](../features/f15-learn-briefing-report.md) |
 
 ## Summary
 
@@ -23,7 +23,7 @@ The rest of iOS's SleepGuard, in both brands. A night's PDF report and its clips
 | F15-T1 | Night report and sharing | Feature | Done | F14 | :core:domain, :adapter:*, :feature:nightdetail, :app | 2026-12-05 | 2026-12-05 |
 | F15-T2 | Profile and its prompt | Feature | Done | F15-T1 | :core:domain, :adapter:persistence, :feature:*, :app | 2026-12-05 | 2026-12-05 |
 | F15-T3 | Morning briefing | Feature | Done | F15-T2 | :core:domain, :adapter:persistence, :feature:*, :app | 2026-12-05 | 2026-12-06 |
-| F15-T4 | Learn tab | Feature | In Progress | F15-T1 | :feature:*, :app | 2026-12-06 | — |
+| F15-T4 | Learn tab | Feature | Done | F15-T1 | :feature:*, :app | 2026-12-06 | 2026-12-06 |
 
 ## Task Details
 
@@ -109,13 +109,23 @@ The rest of iOS's SleepGuard, in both brands. A night's PDF report and its clips
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/brands.md`, `navigation.md` |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-06 |
+| Completed | 2026-12-06 |
+| Prompt Used | "go on" after the F15-T4 handover |
 
 **Acceptance Criteria:**
-- [ ] A Learn tab in both brands; its page opens in a Custom Tab from the brand's Learn URL (`BrandConfiguration`); no URL shows iOS's empty state
-- [ ] No `INTERNET` permission in the app
-- [ ] Every brand variant assembles; `./gradlew check` green; emulator checked
+- [x] A Learn tab in both brands; its page opens in a Custom Tab from the brand's Learn URL (`BrandConfiguration`); no URL shows iOS's empty state
+- [x] No `INTERNET` permission in the app
+- [x] Every brand variant assembles; `./gradlew check` green; emulator checked
+
+**Notes (T4):**
+- Owner (2026-12-06): build with no URL yet; both brands' `learnUrl` is `null`, so the tab shows "No content available." Adding a URL is one line in the brand's `Brand.kt`.
+- `:feature:learn` (new): `LearnScreen` only, with no ViewModel (it shows one brand value and holds no state; deviation from "every screen has a ViewModel", for the owner). With a URL: a short intro and Open Learn (Android text, not on iOS, which embeds the page).
+- `:app`: `Tab.LEARN` third (iOS's default `order` 2), `LearnKey`, `BrandConfiguration.learnUrl`; `platform/openLearnPage` opens a Custom Tab (`androidx.browser` 1.10.0, new dependency: minCompileSdk 36, no permissions in its manifest) with the brand's background as its bar; a phone with no browser gets a toast.
+- iOS hides the Learn tab when Remote Config has no Learn entry; here it always shows (owner's choice of the empty state).
+- `assemble check` green (776 tests). Emulator (API 36), both brands: Learn third in the bar, the empty state in each palette; the installed app has no `INTERNET` permission (`dumpsys package`).
+- Not verified on a device: Open Learn and the Custom Tab (no brand has a URL); covered by `LearnPageTest` under Robolectric.
 
 **Notes:**
 - iOS sources: SleepGuardShared `SleepCore/Report/`, `SleepCore/Briefing/`, `SleepGuardContentKit/Report/`, `Briefing/`, `Learn/`; SleepGuard `Features/Sources/Recordings/Helpers/SessionShareCoordinator.swift`, `Features/Sources/Personalization/`, `Features/Sources/Learn/`.
