@@ -11,6 +11,7 @@ import com.dardan.sleepguard.core.domain.port.ClipFileStore
 import com.dardan.sleepguard.core.domain.port.ClipPlayer
 import com.dardan.sleepguard.core.domain.port.ClipWaveformSource
 import com.dardan.sleepguard.core.domain.port.HealthStore
+import com.dardan.sleepguard.core.domain.port.LifestyleLogStore
 import com.dardan.sleepguard.core.domain.port.NightReportWriter
 import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
@@ -27,6 +28,8 @@ class Infrastructure(
     val preferences: PreferencesStore,
     /** The person's profile, on this device only. */
     val profiles: ProfileStore,
+    /** The briefing survey's answers, on this device only. */
+    val lifestyleLogs: LifestyleLogStore,
     /** A microphone for one night. */
     val newCapture: () -> AudioCapture,
     /** Plugged in or full. */
@@ -61,6 +64,7 @@ class Infrastructure(
                 checkpoints = persistence.checkpoints,
                 preferences = persistence.preferences,
                 profiles = persistence.profile,
+                lifestyleLogs = persistence.lifestyleLogs,
                 newCapture = audio::newCapture,
                 isCharging = battery::isCharging,
                 newClipPlayer = audio::newClipPlayer,

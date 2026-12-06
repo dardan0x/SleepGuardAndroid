@@ -15,6 +15,7 @@ import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
 import com.dardan.sleepguard.core.domain.usecase.LoadNightDetailUseCase
 import com.dardan.sleepguard.core.domain.usecase.RecoverInterruptedNightUseCase
 import com.dardan.sleepguard.core.domain.usecase.SweepStorageUseCase
+import com.dardan.sleepguard.feature.briefing.BriefingViewModel
 import com.dardan.sleepguard.feature.history.HistoryViewModel
 import com.dardan.sleepguard.feature.nightdetail.NightDetailViewModel
 import com.dardan.sleepguard.feature.nightdetail.PlayerViewModel
@@ -125,6 +126,14 @@ class AppGraph(
 
     fun profileEditorViewModel(): ProfileEditorViewModel =
         ProfileEditorViewModel(infrastructure.profiles, infrastructure.preferences)
+
+    fun briefingViewModel(): BriefingViewModel = BriefingViewModel(
+        infrastructure.nights,
+        infrastructure.profiles,
+        infrastructure.lifestyleLogs,
+        infrastructure.preferences,
+        clock
+    )
 
     /** Health where the brand has Health Connect; Notifications where it is a permission. */
     fun onboardingViewModel(): OnboardingViewModel = OnboardingViewModel(

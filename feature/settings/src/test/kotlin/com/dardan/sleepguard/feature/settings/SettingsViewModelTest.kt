@@ -74,8 +74,10 @@ class SettingsViewModelTest {
         viewModel.onStorageLimitSelected(2000)
         viewModel.onLimitDaysChanged(false)
         viewModel.onMaxDaysSelected(90)
+        viewModel.onBriefingChanged(false)
 
-        val expected = SleepPreferences(DetectionSensitivity.HIGH, true, false, 2000, false, 90)
+        val expected =
+            SleepPreferences(DetectionSensitivity.HIGH, true, false, 2000, false, 90, briefingEnabled = false)
         assertEquals(expected, preferences.current.value)
         assertEquals(expected, shown)
     }

@@ -9,9 +9,11 @@ import com.dardan.sleepguard.adapter.persistence.datastore.DataStorePreferencesS
 import com.dardan.sleepguard.adapter.persistence.datastore.DataStoreProfileStore
 import com.dardan.sleepguard.adapter.persistence.files.FileCheckpointStore
 import com.dardan.sleepguard.adapter.persistence.files.FileClipStore
+import com.dardan.sleepguard.adapter.persistence.files.FileLifestyleLogStore
 import com.dardan.sleepguard.adapter.persistence.room.NightDatabase
 import com.dardan.sleepguard.adapter.persistence.room.RoomNightRepository
 import com.dardan.sleepguard.core.domain.port.ClipFileStore
+import com.dardan.sleepguard.core.domain.port.LifestyleLogStore
 import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.port.ProfileStore
@@ -56,6 +58,11 @@ public class PersistenceAdapters(context: Context, private val ioDispatcher: Cor
     /** The person's profile, in a file of its own that never leaves the phone (excluded from backup). */
     public val profile: ProfileStore by lazy { DataStoreProfileStore(dataStore(PROFILE_FILE)) }
 
+    /** The briefing survey's answers. In the no-backup folder: like the profile, they never leave the phone. */
+    public val lifestyleLogs: LifestyleLogStore by lazy {
+        FileLifestyleLogStore(File(appContext.noBackupFilesDir, LIFESTYLE_LOG_FILE), ioDispatcher)
+    }
+
     private fun dataStore(name: String) =
         PreferenceDataStoreFactory.create(scope = CoroutineScope(SupervisorJob() + ioDispatcher)) {
             appContext.preferencesDataStoreFile(name)
@@ -64,6 +71,7 @@ public class PersistenceAdapters(context: Context, private val ioDispatcher: Cor
     internal companion object {
         const val DATABASE_NAME = "sleepguard.db"
         const val CHECKPOINT_FILE = "recording-checkpoint.json"
+        const val LIFESTYLE_LOG_FILE = "lifestyle-logs.json"
 
         /** Backed up, like the database: settings come back with the history on a new phone. */
         const val PREFERENCES_FILE = "settings"

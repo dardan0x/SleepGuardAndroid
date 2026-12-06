@@ -6,6 +6,8 @@
     <string name="settings_section_storage">STORAGE</string>
     <string name="settings_section_profile">PROFILE</string>
     <string name="settings_profile">Profile</string>
+    <string name="settings_briefing">Daily Sleep Briefing</string>
+    <string name="settings_briefing_description">Show a daily recap when you open the app</string>
     <string name="settings_section_data">DATA</string>
     <string name="settings_section_about">ABOUT</string>
     <string name="settings_microphone_access">Microphone Access</string>
