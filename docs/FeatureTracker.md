@@ -2,7 +2,7 @@
 
 > Updated by the AI after every task. This is the source of truth for project state.
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 ---
 
@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F17 — Remote config |
-| Task | F17-T1 — Remote config and the Learn tab |
-| Branch | `feature/f17/t1-remote-config` (local, off `feature/f17-remote-config`) |
+| Task | F17-T2 — Feature flags, held through a night |
+| Branch | `feature/f17/t2-feature-flags` (local, off `feature/f17-remote-config`) |
 | Step | `building` |
-| Next action | Write the ADR, then the port, fake and contract, iOS's decoding, the Firebase adapter, and the Learn tab from `feature_learn` |
+| Next action | Read iOS's flag uses (`sleepBriefing`, `notifications`) and `holdRemoteUpdates`; gate the same on Android and hold remote values from a night's start to its end |
 
 ---
 
@@ -31,12 +31,12 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 32 |
-| Tasks Done | 28 |
+| Tasks Done | 29 |
 | Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 3 |
+| Tasks Backlog | 2 |
 | — | — |
-| **Progress** | **88%** |
+| **Progress** | **91%** |
 
 
 ## Features
@@ -60,7 +60,7 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
 | F15 | Learn, morning briefing, report and sharing | P1 | Done | 4/4 | ██████████ 100% | [tracker](trackers/f15-learn-briefing-report.md) |
 | F16 | Polish pass | P2 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f16-polish.md) |
-| F17 | Remote config | P1 | In Progress | 0/4 | ░░░░░░░░░░ 0% | [tracker](trackers/f17-remote-config.md) |
+| F17 | Remote config | P1 | In Progress | 1/4 | ██░░░░░░░░ 25% | [tracker](trackers/f17-remote-config.md) |
 
 ## Activity Log
 
@@ -68,6 +68,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-07 | F17-T2 | Started | Branch `feature/f17/t2-feature-flags` |
+| 2026-12-07 | F17-T1 | Completed | Domain `AppConfig` and `AppConfigSource` port (iOS's tab ordering ported with its tests), fake and contract; `:adapter:remoteconfig` (iOS's decoding, Firebase source, built-in fallback); tabs and the Learn page from remote config, refreshed on every return to the front; navigator handles hidden tabs; manifest test pins the permissions; SleepGuard's `google-services.json` (project `sleepguard-a7ca0`), Lite on built-in values by the owner's choice; `assemble check` green (834 tests); emulator: a real fetch moved Learn last and set its page |
 | 2026-12-06 | F17-T1 | Started | Branch `feature/f17/t1-remote-config` |
 | 2026-12-06 | F17 | Started | Feature branch `feature/f17-remote-config`; owner: Firebase Remote Config as iOS (same keys), both brands, all four parameter groups, flags gate what iOS gates today, a debug screen, build before the Firebase files exist; four tasks |
 | 2026-12-06 | F16 | Merged | Pull request #17 |
@@ -148,7 +150,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F17-T1 | F17 | 2026-12-06 | AI |
+| F17-T2 | F17 | 2026-12-07 | AI |
 
 ## Blocked
 
@@ -161,14 +163,14 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F17-T2 | F17 | P1 | After F17-T1 |
-| F17-T3 | F17 | P1 | After F17-T1 |
-| F17-T4 | F17 | P1 | After F17-T1 |
+| F17-T3 | F17 | P1 | F17-T1 done |
+| F17-T4 | F17 | P1 | F17-T1 done |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F17-T1 | Remote config and the Learn tab | 2026-12-07 | 2 sittings |
 | F16-T1 | Layout and accessibility audit, with fixes | 2026-12-06 | 1 sitting |
 | F15-T4 | Learn tab | 2026-12-06 | 1 sitting |
 | F15-T3 | Morning briefing | 2026-12-06 | 1 sitting |

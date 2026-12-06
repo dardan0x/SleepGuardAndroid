@@ -13,9 +13,11 @@ class AppNavigatorTest {
     private val history = mutableListOf<NavKey>(HistoryKey)
     private val selected = mutableStateOf(Tab.STATISTICS)
     private val settings = mutableListOf<NavKey>(SettingsKey)
+    private val shown = mutableStateOf(listOf(Tab.STATISTICS, Tab.HISTORY, Tab.SETTINGS))
     private val navigator = AppNavigator(
         mapOf(Tab.STATISTICS to statistics, Tab.HISTORY to history, Tab.SETTINGS to settings),
-        selected
+        selected,
+        shown
     )
 
     @Test
@@ -84,7 +86,48 @@ class AppNavigatorTest {
 
         navigator.back()
 
-        assertEquals(Tab.START, navigator.tab)
+        assertEquals(Tab.STATISTICS, navigator.tab)
         assertEquals(listOf<NavKey>(SettingsKey), settings)
+    }
+
+    @Test
+    fun `hiding the selected tab shows the first tab, and the hidden tab's stack waits`() {
+        navigator.select(Tab.HISTORY)
+        navigator.openNight(NightId("a"))
+
+        navigator.show(listOf(Tab.SETTINGS, Tab.STATISTICS))
+
+        assertEquals(Tab.SETTINGS, navigator.tab)
+        assertEquals(listOf(Tab.SETTINGS, Tab.STATISTICS), navigator.tabs)
+        assertEquals(listOf(HistoryKey, NightDetailKey("a")), history)
+    }
+
+    @Test
+    fun `Back from a root goes to the first tab shown`() {
+        navigator.show(listOf(Tab.SETTINGS, Tab.STATISTICS))
+        navigator.select(Tab.STATISTICS)
+        assertTrue(navigator.handlesRootBack)
+
+        navigator.back()
+
+        assertEquals(Tab.SETTINGS, navigator.tab)
+        assertFalse(navigator.handlesRootBack)
+    }
+
+    @Test
+    fun `a link to a tab that doesn't show does nothing`() {
+        navigator.show(listOf(Tab.STATISTICS, Tab.SETTINGS))
+
+        navigator.open(AppRoute.Night(NightId("a")))
+
+        assertEquals(Tab.STATISTICS, navigator.tab)
+        assertEquals(listOf<NavKey>(HistoryKey), history)
+    }
+
+    @Test
+    fun `a selected tab that still shows stays selected`() {
+        navigator.select(Tab.SETTINGS)
+        navigator.show(listOf(Tab.SETTINGS, Tab.HISTORY))
+        assertEquals(Tab.SETTINGS, navigator.tab)
     }
 }

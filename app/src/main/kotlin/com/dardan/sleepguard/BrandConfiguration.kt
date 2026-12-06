@@ -3,6 +3,7 @@ package com.dardan.sleepguard
 import android.content.Context
 import androidx.activity.result.contract.ActivityResultContract
 import com.dardan.sleepguard.core.designsystem.Palette
+import com.dardan.sleepguard.core.domain.config.LearnTab
 import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.port.HealthStore
 
@@ -22,10 +23,10 @@ data class BrandConfiguration(
      */
     val interrupter: ((Context) -> InterrupterSounds)?,
     /**
-     * The Learn tab's page, opened in a Custom Tab (iOS's `feature_learn` URL, fixed per brand
-     * here instead of Remote Config); `null` shows iOS's "No content available."
+     * The Learn tab until remote config's `feature_learn` says otherwise (ADR 0017): whether it
+     * shows, and the page it opens in a Custom Tab (none: iOS's "No content available.").
      */
-    val learnUrl: String?
+    val learn: LearnTab?
 )
 
 /**

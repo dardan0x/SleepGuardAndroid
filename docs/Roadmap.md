@@ -54,4 +54,4 @@ Before the owner switched this project to the task-by-task process (2026-12-02),
 
 ## Out of scope (until decided otherwise)
 
-Wear OS, widgets, cloud sync, analytics, Firebase. Sharing Kotlin code with iOS (Kotlin Multiplatform) is discussed in F1 as an alternative, not planned.
+Wear OS, widgets, cloud sync, analytics, Firebase beyond Remote Config (F17, ADR 0017). Sharing Kotlin code with iOS (Kotlin Multiplatform) is discussed in F1 as an alternative, not planned.

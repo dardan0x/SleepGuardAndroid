@@ -1,7 +1,10 @@
 package com.dardan.sleepguard
 
+import com.dardan.sleepguard.core.domain.config.AppConfig
 import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
+import com.dardan.sleepguard.core.domain.port.AppConfigSource
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
+import com.dardan.sleepguard.core.testing.FakeAppConfigSource
 import com.dardan.sleepguard.core.testing.FakeAudioCapture
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
 import com.dardan.sleepguard.core.testing.FakeClipPlayer
@@ -23,7 +26,10 @@ import java.io.File
  * Every port as an in-memory fake, charging; onboarding already finished unless [onboarded] is
  * false; a health store and the Snore Interrupter's sounds when this brand has them.
  */
-fun fakeInfrastructure(onboarded: Boolean = true): Infrastructure = Infrastructure(
+fun fakeInfrastructure(
+    onboarded: Boolean = true,
+    config: AppConfigSource = FakeAppConfigSource(AppConfig.defaults(Brand.configuration.learn))
+): Infrastructure = Infrastructure(
     FakeNightRepository(),
     FakeClipFileStore(),
     FakeRecordingCheckpointStore(),
@@ -39,7 +45,8 @@ fun fakeInfrastructure(onboarded: Boolean = true): Infrastructure = Infrastructu
         InterrupterSounds(::FakeMelodyPlayer, ::FakeMelodyRecorder, FakeCustomMelodyStore())
     },
     reports = FakeNightReportWriter(),
-    sharing = FileSharing(reports = File("reports"), clips = File("clips"))
+    sharing = FileSharing(reports = File("reports"), clips = File("clips")),
+    config = config
 )
 
 /**

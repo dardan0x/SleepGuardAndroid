@@ -29,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
@@ -45,11 +46,13 @@ import com.dardan.sleepguard.platform.NightPermissions
 import com.dardan.sleepguard.platform.openLearnPage
 import com.dardan.sleepguard.recording.RecordingService
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /**
  * The one Activity. Opens on the start tab, or where a deep link points. Until onboarding
  * is finished it shows onboarding instead (iOS's root swap); while a night is under way its
- * screens replace the tabs. Links wait for both.
+ * screens replace the tabs. Links wait for both. The tabs, and the Learn tab's page, are remote
+ * config's (ADR 0017), fetched whenever the app comes to the front.
  */
 class MainActivity : ComponentActivity() {
     /** A link that arrived while running, opened once by the composition (UI events are state). */
@@ -72,7 +75,14 @@ class MainActivity : ComponentActivity() {
                     key(tab) { rememberNavBackStack(*initial.getValue(tab).toTypedArray()) }
                 }
                 val selected = rememberSaveable { mutableStateOf(start.tab) }
-                val navigator = remember { AppNavigator(stacks, selected) }
+                val navigator = remember { AppNavigator(stacks, selected, mutableStateOf(Tab.entries)) }
+                val config by remember { graph.infrastructure.config.observe() }.collectAsStateWithLifecycle(null)
+                // The tabs wait for the config, as they wait for the onboarding flag: nothing flashes by.
+                var configured by remember { mutableStateOf(false) }
+                LaunchedEffect(config) {
+                    config?.let { navigator.show(Tab.shown(it)) }
+                    configured = config != null
+                }
                 val night by graph.nightRecorder.state.collectAsStateWithLifecycle()
                 val idle = night == NightRecorder.State.Idle
                 // Read once: from then on only finishing onboarding ends it, so the stored flag
@@ -83,41 +93,55 @@ class MainActivity : ComponentActivity() {
                         onboarded = graph.infrastructure.preferences.observe().first().hasCompletedOnboarding
                     }
                 }
-                LaunchedEffect(pendingLink, idle, onboarded) {
-                    if (idle && onboarded == true) {
+                LaunchedEffect(pendingLink, idle, onboarded, configured) {
+                    if (idle && onboarded == true && configured) {
                         pendingLink?.let(navigator::open)
                         pendingLink = null
                     }
                 }
                 if (!idle) {
                     RecordingFlow(night, graph)
-                } else if (onboarded != true) {
+                } else if (onboarded != true || !configured) {
                     Onboarding(graph, shows = onboarded == false) { how ->
                         if (how == OnboardingFinish.START_RECORDING) navigator.open(AppRoute.StartRecording)
                         onboarded = true
                     }
                 } else {
-                    Scaffold(
-                        containerColor = SleepGuardTheme.palette.bgPrimary,
-                        bottomBar = { AppTabBar(navigator.tab, navigator::select) }
-                    ) { padding ->
-                        AppNavDisplay(
-                            stacks = stacks,
-                            navigator = navigator,
-                            graph = graph,
-                            onStartNight = { startNight(graph, it) },
-                            onOpenSettings = ::openAppSettings,
-                            onOpenBatterySettings = ::openBatterySettings,
-                            onShare = { graph.infrastructure.sharing.share(this, it) },
-                            onOpenLearn = { openLearnPage(it, graph.brand.palette) },
-                            modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
-                        )
-                    }
-                    // Once per launch, over the tabs: never over onboarding or a night under way.
-                    BriefingRoute(viewModel(key = "briefing") { graph.briefingViewModel() })
+                    Tabs(graph, stacks, navigator, learnUrl = config?.learn?.url)
                 }
             }
         }
+    }
+
+    /** The tab bar over the selected tab's stack, and the morning briefing over both. */
+    @Composable
+    private fun Tabs(graph: AppGraph, stacks: Map<Tab, List<NavKey>>, navigator: AppNavigator, learnUrl: String?) {
+        Scaffold(
+            containerColor = SleepGuardTheme.palette.bgPrimary,
+            bottomBar = { AppTabBar(navigator.tabs, navigator.tab, navigator::select) }
+        ) { padding ->
+            AppNavDisplay(
+                stacks = stacks,
+                navigator = navigator,
+                graph = graph,
+                onStartNight = { startNight(graph, it) },
+                onOpenSettings = ::openAppSettings,
+                onOpenBatterySettings = ::openBatterySettings,
+                onShare = { graph.infrastructure.sharing.share(this, it) },
+                learnUrl = learnUrl,
+                onOpenLearn = { openLearnPage(it, graph.brand.palette) },
+                modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
+            )
+        }
+        // Once per launch, over the tabs: never over onboarding or a night under way.
+        BriefingRoute(viewModel(key = "briefing") { graph.briefingViewModel() })
+    }
+
+    /** Launch and every return to the front: new remote config (Firebase throttles the fetches). */
+    override fun onStart() {
+        super.onStart()
+        val graph = (application as SleepGuardApplication).graph
+        graph.applicationScope.launch { graph.infrastructure.config.refresh() }
     }
 
     override fun onNewIntent(intent: Intent) {

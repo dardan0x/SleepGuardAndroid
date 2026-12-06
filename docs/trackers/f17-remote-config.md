@@ -20,8 +20,8 @@ Firebase Remote Config, with iOS's keys and schema (`feature_flags`, `tabs`, `fe
 
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
-| F17-T1 | Remote config and the Learn tab | Data + UI | Backlog | F16 | :core:domain, :core:testing, :adapter:remoteconfig, :app, :feature:learn | — | — |
-| F17-T2 | Tabs and feature flags | UI | Backlog | F17-T1 | :app, :feature:* | — | — |
+| F17-T1 | Remote config and the Learn tab | Data + UI | Done | F16 | :core:domain, :core:testing, :adapter:remoteconfig, :app, :feature:learn | 2026-12-06 | 2026-12-07 |
+| F17-T2 | Feature flags, held through a night | UI | In Progress | F17-T1 | :app, :feature:* | — | — |
 | F17-T3 | Update gate | UI | Backlog | F17-T1 | :core:domain, :app, new feature | — | — |
 | F17-T4 | Debug Config screen (debug builds) | UI | Backlog | F17-T1 | :app, new feature | — | — |
 
@@ -32,23 +32,37 @@ Firebase Remote Config, with iOS's keys and schema (`feature_flags`, `tabs`, `fe
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/data-layer.md`, `brands.md`, `security-and-privacy.md` |
-| Status | Backlog |
+| Status | Done |
+| Started | 2026-12-06 |
+| Completed | 2026-12-07 |
 
 **Acceptance Criteria:**
-- [ ] ADR: `INTERNET`, Firebase (installation ID, what is sent), remote config over static per-brand values; roadmap's out-of-scope line and CLAUDE.md's "Nothing leaves the device" updated
-- [ ] A remote config port in the domain (iOS's values: flags, tabs, Learn, update gate), its fake and a contract
-- [ ] `:adapter:remoteconfig` behind it: Firebase Remote Config, fetched at launch and when the app comes to the front (1 h in release, every time in debug), last good fetch kept, built-in defaults
-- [ ] iOS's decoding rules ported with their cases: unknown keys ignored, missing keys default, `feature_learn` as an object or a plain boolean, bad JSON falls back
-- [ ] The Learn tab follows `feature_learn` (visibility, URL, order); the brand's value is the default
-- [ ] Both brands; works offline and with no Firebase file (each brand's `google-services.json` comes later from the owner)
-- [ ] Every brand variant assembles; `./gradlew check` green; emulator checked
+- [x] ADR: `INTERNET`, Firebase (installation ID, what is sent), remote config over static per-brand values; roadmap's out-of-scope line and CLAUDE.md's "Nothing leaves the device" updated
+- [x] A remote config port in the domain (iOS's values: flags, tabs, Learn, update gate), its fake and a contract
+- [x] `:adapter:remoteconfig` behind it: Firebase Remote Config, fetched at launch and when the app comes to the front (1 h in release, every time in debug), last good fetch kept, built-in defaults
+- [x] iOS's decoding rules ported with their cases: unknown keys ignored, missing keys default, `feature_learn` as an object or a plain boolean, bad JSON falls back
+- [x] The Learn tab follows `feature_learn` (visibility, URL, order); the brand's value is the default
+- [x] `tabs` hides and orders tabs; a set that hides every tab falls back to all, in their order (iOS); moved here from T2, as iOS places Learn and the tabs in one rule (`visibleTabsInOrder`)
+- [x] Both brands; works offline and with no Firebase file (each brand's `google-services.json` comes later from the owner)
+- [x] Every brand variant assembles; `./gradlew check` green; emulator checked
 
-### F17-T2 — Tabs and feature flags
+**Prompt Used:**
+"I want to add remote config for android aswell" → F17 planned with the owner (Firebase as iOS, both brands, all four parameter groups); "ok continue with f17 now, i merged f16" → built and verified; owner added SleepGuard's `google-services.json` ("i will handle only sleepguard for now"); owner: "go on" (2026-12-07).
+
+**Notes:**
+- Scope: `tabs` moved here from T2, as iOS orders Learn and the tabs in one rule; T2 became flags held through a night.
+- `google-services.json` for SleepGuard is committed (Firebase's ids and an API key that isn't secret; it ships in the APK anyway).
+- The first fetch after a fresh install failed once on the emulator and succeeded on the next launch; a failed fetch keeps the values in effect.
+- The project also has `sleep_score_config`, which Android doesn't read (its score uses the ported constants); a separate decision if wanted.
+- Firebase is set up for SleepGuard only, by the owner's choice (2026-12-06): `app/src/sleepguard/google-services.json`, project `sleepguard-a7ca0` (iOS's). On the emulator it fetched the project's values (Learn moved last, `feature_learn`'s page). Lite isn't registered in Firebase for now: it has no file, the plugin warns at build time, and it runs on its built-in values. Registering Lite later is one Android app (`com.dardan.sleepguard.lite`) in the same project and its file in `app/src/lite/`; no code change.
+- A link to a tab remote config hides does nothing. A bad `feature_learn` keeps the brand's value (iOS: no Learn tab).
+
+
+### F17-T2 — Feature flags, held through a night
 
 **Acceptance Criteria:**
-- [ ] `tabs` hides and orders tabs; a set that hides every tab falls back to all, in their order (iOS)
 - [ ] `feature_flags` hides what iOS hides today: `sleepBriefing` (the briefing) and `notifications` (Android's notification ask); every other flag is read and changes nothing yet (owner, 2026-12-06)
-- [ ] Changes apply when the app next comes to the front; a night under way is never interrupted
+- [ ] Remote values are held from a night's start to its end (iOS's `holdRemoteUpdates`): a flag never changes partway through
 
 ### F17-T3 — Update gate
 
