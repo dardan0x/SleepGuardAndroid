@@ -8,6 +8,7 @@ import com.dardan.sleepguard.core.testing.FakeClipPlayer
 import com.dardan.sleepguard.core.testing.FakeClipWaveformSource
 import com.dardan.sleepguard.core.testing.FakeCustomMelodyStore
 import com.dardan.sleepguard.core.testing.FakeHealthStore
+import com.dardan.sleepguard.core.testing.FakeLifestyleLogStore
 import com.dardan.sleepguard.core.testing.FakeMelodyPlayer
 import com.dardan.sleepguard.core.testing.FakeMelodyRecorder
 import com.dardan.sleepguard.core.testing.FakeNightReportWriter
@@ -28,6 +29,7 @@ fun fakeInfrastructure(onboarded: Boolean = true): Infrastructure = Infrastructu
     FakeRecordingCheckpointStore(),
     FakePreferencesStore(SleepPreferences(hasCompletedOnboarding = onboarded)),
     FakeProfileStore(),
+    FakeLifestyleLogStore(),
     newCapture = ::FakeAudioCapture,
     isCharging = { true },
     newClipPlayer = ::FakeClipPlayer,

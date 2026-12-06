@@ -9,7 +9,7 @@ import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 
-private val noActions = SettingsActions({}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {}, {}, {}, {}, {})
+private val noActions = SettingsActions({}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {}, {}, {}, {}, {}, {})
 
 private val loaded =
     SettingsUiState(

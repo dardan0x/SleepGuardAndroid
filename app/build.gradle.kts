@@ -59,6 +59,7 @@ dependencies {
     implementation(projects.feature.recording)
     implementation(projects.feature.settings)
     implementation(projects.feature.profile)
+    implementation(projects.feature.briefing)
     implementation(projects.feature.onboarding)
 
     implementation(libs.androidx.core.ktx)

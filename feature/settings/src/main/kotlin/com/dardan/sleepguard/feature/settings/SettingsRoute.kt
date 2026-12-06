@@ -60,6 +60,7 @@ public fun SettingsRoute(
             onOpenSystemSettings = onOpenSystemSettings,
             onOpenBatterySettings = onOpenBatterySettings,
             onOpenProfile = onOpenProfile,
+            onBriefingChanged = viewModel::onBriefingChanged,
             onDeleteAllRequested = viewModel::onDeleteAllRequested,
             onAlertConfirmed = viewModel::onAlertConfirmed,
             onAlertDismissed = viewModel::onAlertDismissed

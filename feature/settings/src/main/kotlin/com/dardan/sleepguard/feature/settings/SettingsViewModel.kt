@@ -52,6 +52,8 @@ public class SettingsViewModel(
 
     public fun onSleepTalkingChanged(on: Boolean): Unit = save { it.copy(detectSleepTalking = on) }
 
+    public fun onBriefingChanged(on: Boolean): Unit = save { it.copy(briefingEnabled = on) }
+
     public fun onLimitStorageChanged(on: Boolean) {
         val stored = uiState.value.stored
         if (on && stored != null) {

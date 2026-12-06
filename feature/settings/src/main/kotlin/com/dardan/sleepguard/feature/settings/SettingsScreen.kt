@@ -42,6 +42,7 @@ internal class SettingsActions(
     val onOpenSystemSettings: () -> Unit,
     val onOpenBatterySettings: () -> Unit,
     val onOpenProfile: () -> Unit,
+    val onBriefingChanged: (Boolean) -> Unit,
     val onDeleteAllRequested: () -> Unit,
     val onAlertConfirmed: () -> Unit,
     val onAlertDismissed: () -> Unit
@@ -71,6 +72,12 @@ internal fun SettingsScreen(state: SettingsUiState, version: String, actions: Se
                 DetectionSection(content.preferences, actions)
                 SettingsCard(stringResource(R.string.settings_section_profile)) {
                     SettingsLinkRow(stringResource(R.string.settings_profile), actions.onOpenProfile)
+                    SettingsToggleRow(
+                        stringResource(R.string.settings_briefing),
+                        content.preferences.briefingEnabled,
+                        actions.onBriefingChanged,
+                        stringResource(R.string.settings_briefing_description)
+                    )
                 }
                 StorageSection(content.preferences, actions)
                 DataSection(content.preferences.takeIf { state.hasHealth }, actions)

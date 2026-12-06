@@ -23,8 +23,10 @@ import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.testing.FakePreferencesStore
 import com.dardan.sleepguard.core.testing.Sample
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -97,7 +99,11 @@ class MainActivityTest {
     fun `tapping an event opens the player sheet over the night, and Close goes back to it`() {
         val graph = ApplicationProvider.getApplicationContext<TestApplication>().graph
         val night = Sample.night(events = listOf(Sample.event(at = 600.seconds)))
-        runBlocking { graph.commitNight(night) }
+        runBlocking {
+            graph.commitNight(night)
+            // A past night opens the morning briefing; this test is about the player sheet.
+            graph.infrastructure.preferences.update { it.copy(briefingEnabled = false) }
+        }
         ActivityScenario.launch<MainActivity>(link("night/${night.id.value}")).use {
             val row = hasContentDescription("Snoring,", substring = true)
             compose.onNode(hasScrollToIndexAction()).performScrollToNode(row)
@@ -110,6 +116,19 @@ class MainActivityTest {
             compose.onNodeWithText("Snoring Player").assertDoesNotExist()
             compose.onNode(row).assertIsDisplayed()
         }
+    }
+
+    @Test
+    fun `a past night opens the morning briefing over the tabs, and closing it marks it shown`() {
+        val graph = ApplicationProvider.getApplicationContext<TestApplication>().graph
+        runBlocking { graph.commitNight(Sample.night(hours = 8.0)) }
+        ActivityScenario.launch(MainActivity::class.java).use {
+            // What it says depends on the day it runs; its Close button is the sheet's alone.
+            compose.onNodeWithText("Close").performScrollTo().assertIsDisplayed().performClick()
+            compose.waitForIdle()
+            compose.onNodeWithText("Close").assertDoesNotExist()
+        }
+        assertNotNull(runBlocking { graph.infrastructure.preferences.observe().first() }.lastBriefingShown)
     }
 
     @Test

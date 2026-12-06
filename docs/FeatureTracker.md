@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F15 — Learn, morning briefing, report and sharing |
-| Task | F15-T3 — Morning briefing |
-| Branch | `feature/f15/t3-briefing` (local, off `feature/f15-learn-briefing-report`) |
+| Task | F15-T4 — Learn tab |
+| Branch | `feature/f15/t4-learn` (local, off `feature/f15-learn-briefing-report`) |
 | Step | `building` |
-| Next action | Read iOS's briefing (SleepCore `Briefing`, `BriefingEngine`, `BriefingSchedule`, `LifestyleLog`; Personalization's `BriefingSheet`, `BriefingController`), port the rules with their tests, then the log store, the sheet and Settings' briefing switch |
+| Next action | Get each brand's Learn URL from the owner, then build F15-T4: the Learn tab, its page in a Custom Tab from `BrandConfiguration`, no `INTERNET` |
 
 ---
 
@@ -31,12 +31,12 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 27 |
-| Tasks Done | 25 |
+| Tasks Done | 26 |
 | Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 1 |
+| Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **93%** |
+| **Progress** | **96%** |
 
 
 ## Features
@@ -58,7 +58,7 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
 | F13 | Health Connect | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f13-health-connect.md) |
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
-| F15 | Learn, morning briefing, report and sharing | P1 | In Progress | 2/4 | █████░░░░░ 50% | [tracker](trackers/f15-learn-briefing-report.md) |
+| F15 | Learn, morning briefing, report and sharing | P1 | In Progress | 3/4 | ████████░░ 75% | [tracker](trackers/f15-learn-briefing-report.md) |
 
 ## Activity Log
 
@@ -66,6 +66,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-06 | F15-T4 | Started | Branch `feature/f15/t4-learn`; waiting for each brand's Learn URL |
+| 2026-12-06 | F15-T3 | Completed | SleepCore's `Briefing`, `BriefingEngine`, `BriefingSchedule` and `LifestyleLog` ported with their tests; `LifestyleLogStore` port, fake and contract, `FileLifestyleLogStore` (no backup); `briefingEnabled` and `lastBriefingShown` (iOS keys); `:feature:briefing`, the sheet over the tabs once per new night; Settings' Daily Sleep Briefing switch; `assemble check` green (766 tests); emulator: both brands, an answer stored, not reopened after a relaunch |
 | 2026-12-05 | F15-T3 | Started | Branch `feature/f15/t3-briefing` |
 | 2026-12-05 | F15-T2 | Completed | SleepCore's `SleepProfile` and `ProfilePrompt` ported; `ProfileStore` port, fake and contract; the profile in its own DataStore file (iOS's keys), never backed up; `:feature:profile`, iOS's four-page editor as a sheet from Settings and Statistics' "Make this yours" card; `assemble check` green (716 tests); emulator: profile filled, saved and kept (SleepGuard), card shown, opened and dismissed (Lite) |
 | 2026-12-05 | F15-T2 | Started | Branch `feature/f15/t2-profile` |
@@ -136,7 +138,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F15-T3 | F15 | 2026-12-05 | AI |
+| F15-T4 | F15 | 2026-12-06 | AI |
 
 ## Blocked
 
@@ -149,12 +151,14 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F15-T4 | F15 | P1 | Needs each brand's Learn URL (owner) |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F15-T3 | Morning briefing | 2026-12-06 | 1 sitting |
+| F15-T2 | Profile and its prompt | 2026-12-05 | 1 sitting |
+| F15-T1 | Night report and sharing | 2026-12-05 | 1 sitting |
 | F14-T2 | Recording one's own sound | 2026-12-05 | 1 sitting |
 | F14-T1 | The interrupter in the night | 2026-12-05 | 1 sitting |
 | F13-T2 | Sleep stages in, and the stages card | 2026-12-04 | 1 sitting |

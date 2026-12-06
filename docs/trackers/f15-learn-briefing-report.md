@@ -22,8 +22,8 @@ The rest of iOS's SleepGuard, in both brands. A night's PDF report and its clips
 |----|------|------|--------|------------|--------|---------|-----------|
 | F15-T1 | Night report and sharing | Feature | Done | F14 | :core:domain, :adapter:*, :feature:nightdetail, :app | 2026-12-05 | 2026-12-05 |
 | F15-T2 | Profile and its prompt | Feature | Done | F15-T1 | :core:domain, :adapter:persistence, :feature:*, :app | 2026-12-05 | 2026-12-05 |
-| F15-T3 | Morning briefing | Feature | In Progress | F15-T2 | :core:domain, :adapter:persistence, :feature:*, :app | 2026-12-05 | — |
-| F15-T4 | Learn tab | Feature | Backlog | F15-T1 | :feature:*, :app | — | — |
+| F15-T3 | Morning briefing | Feature | Done | F15-T2 | :core:domain, :adapter:persistence, :feature:*, :app | 2026-12-05 | 2026-12-06 |
+| F15-T4 | Learn tab | Feature | In Progress | F15-T1 | :feature:*, :app | 2026-12-06 | — |
 
 ## Task Details
 
@@ -84,20 +84,33 @@ The rest of iOS's SleepGuard, in both brands. A night's PDF report and its clips
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/domain-layer.md`, `presentation-layer.md` |
-| Status | In Progress |
+| Status | Done |
 | Started | 2026-12-05 |
+| Completed | 2026-12-06 |
+| Prompt Used | "go on" after the F15-T3 handover |
 
 **Acceptance Criteria:**
-- [ ] SleepCore's `Briefing`, `BriefingEngine`, `BriefingSchedule` and `LifestyleLog` ported with their tests
-- [ ] The briefing sheet opens once per new night, as on iOS (greeting, headline, stats, insight, trend quote, profile nudge, survey); the survey's answers kept as lifestyle logs
-- [ ] Both brands; every brand variant assembles; `./gradlew check` green; emulator checked
+- [x] SleepCore's `Briefing`, `BriefingEngine`, `BriefingSchedule` and `LifestyleLog` ported with their tests
+- [x] The briefing sheet opens once per new night, as on iOS (greeting, headline, stats, insight, trend quote, profile nudge, survey); the survey's answers kept as lifestyle logs
+- [x] Both brands; every brand variant assembles; `./gradlew check` green; emulator checked
+
+**Notes:**
+- Ported tests: `BriefingEngineTest` (iOS's 18 plus 2: the mode for a day matches Foundation's era-day count, checked with Swift; under a minute of snoring is quiet) and `BriefingRulesTest` (3), with iOS's expected values.
+- `:feature:briefing` (new): `BriefingViewModel` prepares once per launch (the Activity keeps it), as iOS's `BriefingController`; `BriefingRoute` is a sheet over the tabs, never over onboarding or a night under way. Settings gains the "Daily Sleep Briefing" switch.
+- Survey answers: `LifestyleLogStore` (port, fake, contract), `FileLifestyleLogStore` (JSON in `noBackupFilesDir`: never backed up, like the profile). Preferences gain `briefingEnabled` and `lastBriefingShown` (iOS's keys).
+- Deviations: if the nights or answers can't be read, the briefing doesn't open (it is unrequested); an answer that can't be saved shows an alert (iOS drops it silently).
+- Lint: five score strings carry `tools:ignore="PluralsCandidate"` (the number is a score), as `statistics_score_out_of_100` does; the two "points" strings are plurals.
+- Emulator (API 36), both brands: the sheet opened with iOS's text and the brand palette; an answer was stored for its night and closed the sheet; a relaunch didn't open it again; Settings' switch toggles. Cosmetic: "Weekly Avg" wraps in its stat card at this width.
+- Not verified: a real morning after a real night on a device; other screen sizes.
+- Open (owner): lifestyle logs are never backed up (with the profile question); the five `tools:ignore` score strings, or reword them; preparing once per launch, as iOS.
 
 ### F15-T4 — Learn tab
 
 | Field | Value |
 |-------|-------|
 | Arch Ref | `docs/architecture/brands.md`, `navigation.md` |
-| Status | Backlog |
+| Status | In Progress |
+| Started | 2026-12-06 |
 
 **Acceptance Criteria:**
 - [ ] A Learn tab in both brands; its page opens in a Custom Tab from the brand's Learn URL (`BrandConfiguration`); no URL shows iOS's empty state

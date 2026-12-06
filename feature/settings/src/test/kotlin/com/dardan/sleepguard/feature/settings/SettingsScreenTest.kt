@@ -35,6 +35,7 @@ class SettingsScreenTest {
         onOpenSystemSettings = { calls += "system settings" },
         onOpenBatterySettings = { calls += "battery settings" },
         onOpenProfile = { calls += "profile" },
+        onBriefingChanged = { calls += "briefing $it" },
         onDeleteAllRequested = { calls += "delete all?" },
         onAlertConfirmed = { calls += "confirmed" },
         onAlertDismissed = { calls += "dismissed" }
@@ -88,6 +89,7 @@ class SettingsScreenTest {
         show(loaded())
         compose.onNodeWithText("High").performClick()
         compose.onNodeWithText("Detect Sleep Talking").performClick()
+        compose.onNodeWithText("Daily Sleep Briefing").performScrollTo().performClick()
         compose.onNodeWithText("Delete Old Audio").performScrollTo().performClick()
         compose.onNodeWithText("Max Size").performScrollTo().performClick()
         compose.onNodeWithText("2000 MB").performClick()
@@ -97,6 +99,7 @@ class SettingsScreenTest {
             listOf(
                 "sensitivity ${DetectionSensitivity.HIGH}",
                 "sleep talking true",
+                "briefing false",
                 "limit days false",
                 "storage 2000",
                 "delete all?"
