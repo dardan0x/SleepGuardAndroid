@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 11 (minSdk 30) reads fullBackupContent, not dataExtractionRules.
-     Same rule: clips and one's own interrupter recordings are never backed up. -->
+     Same rule: clips, one's own interrupter recordings and the profile are never backed up. -->
 <full-backup-content>
     <exclude domain="file" path="clips/" />
     <exclude domain="file" path="melodies/" />
+    <exclude domain="file" path="datastore/profile.preferences_pb" />
 </full-backup-content>

@@ -15,10 +15,12 @@ import com.dardan.sleepguard.core.domain.usecase.DiscardRecordingUseCase
 import com.dardan.sleepguard.core.domain.usecase.LoadNightDetailUseCase
 import com.dardan.sleepguard.core.domain.usecase.RecoverInterruptedNightUseCase
 import com.dardan.sleepguard.core.domain.usecase.SweepStorageUseCase
+import com.dardan.sleepguard.feature.briefing.BriefingViewModel
 import com.dardan.sleepguard.feature.history.HistoryViewModel
 import com.dardan.sleepguard.feature.nightdetail.NightDetailViewModel
 import com.dardan.sleepguard.feature.nightdetail.PlayerViewModel
 import com.dardan.sleepguard.feature.onboarding.OnboardingViewModel
+import com.dardan.sleepguard.feature.profile.ProfileEditorViewModel
 import com.dardan.sleepguard.feature.recording.BedsideClockViewModel
 import com.dardan.sleepguard.feature.recording.CountdownViewModel
 import com.dardan.sleepguard.feature.recording.PrestartViewModel
@@ -31,6 +33,7 @@ import com.dardan.sleepguard.feature.statistics.StatisticsViewModel
 import com.dardan.sleepguard.feature.statistics.TrendsViewModel
 import com.dardan.sleepguard.platform.NightPermissions
 import java.time.Clock
+import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -97,13 +100,19 @@ class AppGraph(
     fun historyViewModel(): HistoryViewModel = HistoryViewModel(infrastructure.nights, deleteNights)
 
     fun nightDetailViewModel(id: NightId): NightDetailViewModel =
-        NightDetailViewModel(id, loadNightDetail, addHealthStages)
+        NightDetailViewModel(id, loadNightDetail, addHealthStages, infrastructure.reports, infrastructure.clips)
 
     /** A new player for each sheet; the ViewModel frees it. */
     fun playerViewModel(night: NightId, event: NightEventId): PlayerViewModel =
         PlayerViewModel(night, event, infrastructure.nights, infrastructure.newClipPlayer(), infrastructure.waveforms)
 
-    fun statisticsViewModel(): StatisticsViewModel = StatisticsViewModel(infrastructure.nights, clock)
+    fun statisticsViewModel(): StatisticsViewModel = StatisticsViewModel(
+        infrastructure.nights,
+        clock,
+        infrastructure.profiles,
+        infrastructure.preferences,
+        Random.Default
+    )
 
     fun trendsViewModel(): TrendsViewModel = TrendsViewModel(infrastructure.nights, clock)
 
@@ -114,6 +123,17 @@ class AppGraph(
 
     fun settingsViewModel(): SettingsViewModel =
         SettingsViewModel(infrastructure.preferences, infrastructure.nights, deleteNights, infrastructure.health)
+
+    fun profileEditorViewModel(): ProfileEditorViewModel =
+        ProfileEditorViewModel(infrastructure.profiles, infrastructure.preferences)
+
+    fun briefingViewModel(): BriefingViewModel = BriefingViewModel(
+        infrastructure.nights,
+        infrastructure.profiles,
+        infrastructure.lifestyleLogs,
+        infrastructure.preferences,
+        clock
+    )
 
     /** Health where the brand has Health Connect; Notifications where it is a permission. */
     fun onboardingViewModel(): OnboardingViewModel = OnboardingViewModel(

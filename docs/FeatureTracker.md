@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F14 — Snore Interrupter |
-| Task | — (F14 done) |
-| Branch | `feature/f14-snore-interrupter` (pushed) |
+| Feature | F15 — Learn, morning briefing, report and sharing |
+| Task | — (F15 done) |
+| Branch | `feature/f15-learn-briefing-report` (pushed) |
 | Step | `awaiting-github-merge` |
-| Next action | Owner opens and merges the pull request `feature/f14-snore-interrupter` → `main` on GitHub; then plan F15 (Learn, morning briefing, report and sharing) from an up-to-date `main` |
+| Next action | Owner opens and merges the pull request `feature/f15-learn-briefing-report` → `main` on GitHub; then the next feature, from an up-to-date `main` (none planned in `Roadmap.md`) |
 
 ---
 
@@ -24,21 +24,20 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 15 |
-| Done | 15 |
+| Features (tracked) | 16 |
+| Done | 16 |
 | In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 23 |
-| Tasks Done | 23 |
+| Total Tasks | 27 |
+| Tasks Done | 27 |
 | Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
 | **Progress** | **100%** |
 
-F15 is planned in `Roadmap.md`; it gets a tracker and enters the counts when it is planned.
 
 ## Features
 
@@ -59,6 +58,7 @@ F15 is planned in `Roadmap.md`; it gets a tracker and enters the counts when it 
 | F12 | Onboarding and permissions | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f12-onboarding.md) |
 | F13 | Health Connect | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f13-health-connect.md) |
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
+| F15 | Learn, morning briefing, report and sharing | P1 | Done | 4/4 | ██████████ 100% | [tracker](trackers/f15-learn-briefing-report.md) |
 
 ## Activity Log
 
@@ -66,6 +66,16 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-06 | F15-T4 | Completed | `:feature:learn`: the Learn tab, third in both brands, iOS's empty state without a page; `BrandConfiguration.learnUrl` (`null` in both for now); Open Learn opens a Custom Tab (`androidx.browser` 1.10.0); no `INTERNET` permission (tested); `assemble check` green (776 tests); emulator: both brands show the tab and its empty state. F15 done, waiting for the GitHub merge |
+| 2026-12-06 | F15-T4 | Started | Branch `feature/f15/t4-learn`; owner: build with no URL yet (empty state) |
+| 2026-12-06 | F15-T3 | Completed | SleepCore's `Briefing`, `BriefingEngine`, `BriefingSchedule` and `LifestyleLog` ported with their tests; `LifestyleLogStore` port, fake and contract, `FileLifestyleLogStore` (no backup); `briefingEnabled` and `lastBriefingShown` (iOS keys); `:feature:briefing`, the sheet over the tabs once per new night; Settings' Daily Sleep Briefing switch; `assemble check` green (766 tests); emulator: both brands, an answer stored, not reopened after a relaunch |
+| 2026-12-05 | F15-T3 | Started | Branch `feature/f15/t3-briefing` |
+| 2026-12-05 | F15-T2 | Completed | SleepCore's `SleepProfile` and `ProfilePrompt` ported; `ProfileStore` port, fake and contract; the profile in its own DataStore file (iOS's keys), never backed up; `:feature:profile`, iOS's four-page editor as a sheet from Settings and Statistics' "Make this yours" card; `assemble check` green (716 tests); emulator: profile filled, saved and kept (SleepGuard), card shown, opened and dismissed (Lite) |
+| 2026-12-05 | F15-T2 | Started | Branch `feature/f15/t2-profile` |
+| 2026-12-05 | F15-T1 | Completed | SleepCore's `NightReport` ported; `NightReportWriter` port and fake; `:adapter:report` (PdfDocument, iOS's layout, US Letter, `cache/reports`); night detail's Export PDF report and Share on rows whose clip is on disk; `FileSharing` through a non-exported `FileProvider`; both brands; `assemble check` green (673 tests); emulator: reports in both brands and a clip reached the share sheet. Sleep-talking card moves to page 2 when page 1 overflows (deviation) |
+| 2026-12-05 | F15-T1 | Started | Branch `feature/f15/t1-report-sharing` |
+| 2026-12-05 | F15 | Started | Feature branch `feature/f15-learn-briefing-report`; four tasks (owner): T1 report and sharing, T2 profile, T3 morning briefing, T4 Learn. Both brands; Learn in a Custom Tab from a brand URL |
+| 2026-12-05 | F14 | Merged | Pull request #15 |
 | 2026-12-05 | F14-T2 | Completed | SleepCore's `CustomMelodies` ported; `MelodyRecorder` and `CustomMelodyStore` ports with fakes and a contract; microphone take as AAC (MediaCodec, MediaMuxer), recordings in `filesDir/melodies` (excluded from backup); picker's Record yours, recordings with Delete, the Record page; the night plays one's recording; `assemble check` green (646 tests); emulator: recorded, played back, kept, chosen, stored, deleted. F14 done, waiting for the GitHub merge |
 | 2026-12-05 | F14-T2 | Started | Branch `feature/f14/t2-custom-sound` |
 | 2026-12-05 | F14-T1 | Completed | SleepCore's `SnoreInterrupterMode` and `Melody` ported; `SnoreInterrupter` plays on detection's request with the microphone paused and reports every stop as a melody gap; `:adapter:melodies` (Media3, iOS's eleven sounds, SleepGuard only); prestart row, settings sheet, picker with preview; bedside banner, Stop and Mute; `assemble check` green (608 tests); emulator: settings saved, preview played, banner and Mute; Lite without it. Snore-triggered play not verified (no snore recording) |
@@ -146,6 +156,10 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F15-T4 | Learn tab | 2026-12-06 | 1 sitting |
+| F15-T3 | Morning briefing | 2026-12-06 | 1 sitting |
+| F15-T2 | Profile and its prompt | 2026-12-05 | 1 sitting |
+| F15-T1 | Night report and sharing | 2026-12-05 | 1 sitting |
 | F14-T2 | Recording one's own sound | 2026-12-05 | 1 sitting |
 | F14-T1 | The interrupter in the night | 2026-12-05 | 1 sitting |
 | F13-T2 | Sleep stages in, and the stages card | 2026-12-04 | 1 sitting |

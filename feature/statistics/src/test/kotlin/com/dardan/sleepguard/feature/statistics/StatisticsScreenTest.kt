@@ -32,10 +32,14 @@ class StatisticsScreenTest {
 
     private val asked = mutableListOf<String>()
     private val actions =
-        StatisticsActions({ asked += "trends" }, { asked += "calendar" }, { asked += "last7" }, {
-            asked +=
-                "start"
-        })
+        StatisticsActions(
+            onShowTrends = { asked += "trends" },
+            onShowCalendar = { asked += "calendar" },
+            onShowLastSevenNights = { asked += "last7" },
+            onStartRecording = { asked += "start" },
+            onOpenProfile = { asked += "profile" },
+            onProfilePromptDismissed = { asked += "dismiss" }
+        )
 
     private fun show(state: StatisticsUiState) = compose.setContent {
         SleepGuardTheme(SleepGuardPalette) { StatisticsScreen(state, actions) }
@@ -49,6 +53,21 @@ class StatisticsScreenTest {
             NightDay.days(dashboard.recent, zone),
             zone
         )
+    }
+
+    @Test
+    fun `the profile prompt opens the editor or is dismissed, and is absent when not due`() {
+        show(loaded(1, 2, 3).copy(showsProfilePrompt = true))
+        compose.onNodeWithText("Make this yours").assertIsDisplayed()
+        compose.onNodeWithText("Set Up Profile").performClick()
+        compose.onNodeWithContentDescription("Close").performClick()
+        assertEquals(listOf("profile", "dismiss"), asked)
+    }
+
+    @Test
+    fun `without the prompt due, there is no card`() {
+        show(loaded(1, 2, 3))
+        compose.onNodeWithText("Make this yours").assertDoesNotExist()
     }
 
     @Test

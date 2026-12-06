@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -22,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -68,6 +70,14 @@ internal fun SettingsRow(
         if (description != null) {
             Text(description, color = SleepGuardTheme.palette.textTertiary, fontSize = 13.sp)
         }
+    }
+}
+
+/** A row that opens another screen, with a chevron (decorative: the row is the button). */
+@Composable
+internal fun SettingsLinkRow(title: String, onClick: () -> Unit) {
+    SettingsRow(title, Modifier.clickable(role = Role.Button, onClick = onClick)) {
+        Icon(painterResource(R.drawable.ic_settings_chevron), null, tint = SleepGuardTheme.palette.textTertiary)
     }
 }
 

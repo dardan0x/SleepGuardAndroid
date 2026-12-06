@@ -29,12 +29,14 @@ internal class StatisticsActions(
     val onShowTrends: () -> Unit,
     val onShowCalendar: () -> Unit,
     val onShowLastSevenNights: () -> Unit,
-    val onStartRecording: () -> Unit
+    val onStartRecording: () -> Unit,
+    val onOpenProfile: () -> Unit,
+    val onProfilePromptDismissed: () -> Unit
 )
 
 /**
- * The Statistics tab: its title with Calendar, then the dashboard, or its
- * loading and empty states. The empty state starts the first recording.
+ * The Statistics tab: its title with Calendar, then the profile prompt when due and the
+ * dashboard, or its loading and empty states. The empty state starts the first recording.
  */
 @Composable
 internal fun StatisticsScreen(state: StatisticsUiState, actions: StatisticsActions) {
@@ -69,6 +71,7 @@ internal fun StatisticsScreen(state: StatisticsUiState, actions: StatisticsActio
                     .padding(horizontal = Spacing.l, vertical = Spacing.s + Spacing.xs / 2),
                 verticalArrangement = Arrangement.spacedBy(Spacing.m)
             ) {
+                if (state.showsProfilePrompt) ProfilePromptCard(actions.onOpenProfile, actions.onProfilePromptDismissed)
                 DashboardContent(state, actions)
             }
         }

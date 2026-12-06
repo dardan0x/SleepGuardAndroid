@@ -32,6 +32,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
+import com.dardan.sleepguard.feature.briefing.BriefingRoute
 import com.dardan.sleepguard.feature.onboarding.OnboardingFinish
 import com.dardan.sleepguard.feature.onboarding.OnboardingRoute
 import com.dardan.sleepguard.navigation.AppNavDisplay
@@ -41,6 +42,7 @@ import com.dardan.sleepguard.navigation.AppTabBar
 import com.dardan.sleepguard.navigation.RecordingFlow
 import com.dardan.sleepguard.navigation.Tab
 import com.dardan.sleepguard.platform.NightPermissions
+import com.dardan.sleepguard.platform.openLearnPage
 import com.dardan.sleepguard.recording.RecordingService
 import kotlinx.coroutines.flow.first
 
@@ -106,9 +108,13 @@ class MainActivity : ComponentActivity() {
                             onStartNight = { startNight(graph, it) },
                             onOpenSettings = ::openAppSettings,
                             onOpenBatterySettings = ::openBatterySettings,
+                            onShare = { graph.infrastructure.sharing.share(this, it) },
+                            onOpenLearn = { openLearnPage(it, graph.brand.palette) },
                             modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
                         )
                     }
+                    // Once per launch, over the tabs: never over onboarding or a night under way.
+                    BriefingRoute(viewModel(key = "briefing") { graph.briefingViewModel() })
                 }
             }
         }

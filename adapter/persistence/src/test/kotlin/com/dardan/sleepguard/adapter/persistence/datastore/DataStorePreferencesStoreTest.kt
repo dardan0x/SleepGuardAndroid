@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
 import com.dardan.sleepguard.core.domain.interrupter.SnoreInterrupterMode
@@ -13,6 +14,7 @@ import com.dardan.sleepguard.core.domain.port.PreferencesStore
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.testing.PreferencesStoreContract
 import java.io.File
+import java.time.Instant
 import kotlin.test.assertEquals
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -66,7 +68,11 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
                 syncToHealth = true,
                 enhancedSleepTracking = true,
                 interrupterMode = SnoreInterrupterMode.FIFTEEN_SECONDS,
-                melodyId = 3
+                melodyId = 3,
+                hasCompletedProfile = true,
+                profilePromptDismissCount = 2,
+                briefingEnabled = false,
+                lastBriefingShown = Instant.ofEpochMilli(1_700_000_000_000)
             )
         }
         val stored = dataStore.data.first()
@@ -78,5 +84,9 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
         assertEquals(true, stored[booleanPreferencesKey("enhancedSleepTracking")])
         assertEquals("fifteenSeconds", stored[stringPreferencesKey("snoreInterrupterMode")])
         assertEquals(3, stored[intPreferencesKey("snoreInterrupterMelodyID")])
+        assertEquals(true, stored[booleanPreferencesKey("hasCompletedProfile")])
+        assertEquals(2, stored[intPreferencesKey("profilePromptDismissCount")])
+        assertEquals(false, stored[booleanPreferencesKey("briefingEnabled")])
+        assertEquals(1_700_000_000_000, stored[longPreferencesKey("lastBriefingShownDate")])
     }
 }

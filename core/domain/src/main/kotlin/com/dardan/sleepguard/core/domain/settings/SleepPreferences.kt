@@ -4,11 +4,11 @@ import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
 import com.dardan.sleepguard.core.domain.interrupter.Melody
 import com.dardan.sleepguard.core.domain.interrupter.SnoreInterrupterMode
 import com.dardan.sleepguard.core.domain.recording.RecordingDelay
+import java.time.Instant
 
 /**
  * The user's settings that the app has a feature for, with their defaults in one place
- * (SleepCore's `SleepPreferences`, plus SleepGuard's `enhancedSleepTracking`; its other fields
- * arrive with their features: the briefing and profile in F15).
+ * (SleepCore's `SleepPreferences`, plus SleepGuard's `enhancedSleepTracking`).
  */
 public data class SleepPreferences(
     val sensitivity: DetectionSensitivity = DetectionSensitivity.MEDIUM,
@@ -28,7 +28,15 @@ public data class SleepPreferences(
     /** How long the Snore Interrupter plays (brands that have it). */
     val interrupterMode: SnoreInterrupterMode = SnoreInterrupterMode.NEVER,
     /** The Snore Interrupter's melody; [Melody.resolve] reads it, so a deleted one falls back. */
-    val melodyId: Int = Melody.DEFAULT_ID
+    val melodyId: Int = Melody.DEFAULT_ID,
+    /** The profile editor was finished with Save Profile. */
+    val hasCompletedProfile: Boolean = false,
+    /** Each dismissal of the profile prompt halves its chance of coming back. */
+    val profilePromptDismissCount: Int = 0,
+    /** The morning briefing opens once per new night. */
+    val briefingEnabled: Boolean = true,
+    /** When the morning briefing was last closed (it shows once per new night). */
+    val lastBriefingShown: Instant? = null
 ) {
     init {
         require(recordingDelayMinutes in RecordingDelay.options) { "A delay is one of the options" }

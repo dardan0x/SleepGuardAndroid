@@ -17,6 +17,11 @@
     <string name="statistics_date_and_times">%1$s · %2$s – %3$s</string>
     <string name="statistics_empty_title">No sessions yet</string>
     <string name="statistics_start_recording">Start Recording</string>
+    <!-- The profile prompt card (iOS's profile.prompt.*). -->
+    <string name="statistics_profile_prompt_title">Make this yours</string>
+    <string name="statistics_profile_prompt_subtitle">Add your profile to get personalized insights.</string>
+    <string name="statistics_profile_prompt_action">Set Up Profile</string>
+    <string name="statistics_profile_prompt_close">Close</string>
     <string name="statistics_empty_message">Start your first recording to see how you slept and detect snoring patterns.</string>
     <!-- Trends -->
     <string name="statistics_trends_title">Trends</string>

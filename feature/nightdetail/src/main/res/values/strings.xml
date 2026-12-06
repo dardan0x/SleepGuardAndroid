@@ -79,4 +79,11 @@
     <string name="player_intensity_loud">Loud</string>
     <string name="player_intensity_epic">Epic</string>
     <string name="nightdetail_play_event">Play</string>
+    <!-- Sharing (SleepGuard's night detail). -->
+    <string name="nightdetail_share">Share</string>
+    <string name="nightdetail_export_report">Export PDF report</string>
+    <string name="nightdetail_making_report">Generating report</string>
+    <string name="nightdetail_report_failed_title">Couldn\'t Create Report</string>
+    <string name="nightdetail_report_failed_message">Something went wrong while creating the PDF. Try again.</string>
+    <string name="nightdetail_ok">OK</string>
 </resources>

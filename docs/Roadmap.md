@@ -36,7 +36,7 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 | F12 | Onboarding and permissions | Done | Microphone, notifications, battery guidance ([tracker](trackers/f12-onboarding.md)) |
 | F13 | Health Connect | Done | Sleep stages in, nights out; a brand capability ([tracker](trackers/f13-health-connect.md)) |
 | F14 | Snore Interrupter | Done | Melody on snoring, capture paused while it plays; a brand capability ([tracker](trackers/f14-snore-interrupter.md)) |
-| F15 | Learn, morning briefing, report and sharing | Planned | Custom Tabs, briefing engine, PDF report, clip sharing |
+| F15 | Learn, morning briefing, report and sharing | Done | PDF report and clip sharing, profile, morning briefing, Learn in a Custom Tab; both brands ([tracker](trackers/f15-learn-briefing-report.md)) |
 
 ## Dependencies between features
 

@@ -48,6 +48,7 @@ dependencies {
     implementation(projects.core.designsystem)
     implementation(projects.adapter.persistence)
     implementation(projects.adapter.audio)
+    implementation(projects.adapter.report)
     // A capability: only the brands that have Health Connect link it (brands.md).
     "sleepguardImplementation"(projects.adapter.health)
     // The Snore Interrupter: its player and sound files, only in the brands that have it.
@@ -57,10 +58,14 @@ dependencies {
     implementation(projects.feature.statistics)
     implementation(projects.feature.recording)
     implementation(projects.feature.settings)
+    implementation(projects.feature.profile)
+    implementation(projects.feature.briefing)
+    implementation(projects.feature.learn)
     implementation(projects.feature.onboarding)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.browser)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)

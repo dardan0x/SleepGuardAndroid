@@ -24,6 +24,9 @@ data object LastSevenNightsKey : NavKey
 data object HistoryKey : NavKey
 
 @Serializable
+data object LearnKey : NavKey
+
+@Serializable
 data object SettingsKey : NavKey
 
 @Serializable
@@ -31,6 +34,10 @@ data class NightDetailKey(val nightId: String) : NavKey
 
 @Serializable
 data object PrestartKey : NavKey
+
+/** The profile editor sheet, over Statistics or Settings. */
+@Serializable
+data object ProfileKey : NavKey
 
 /** The player sheet, over the night detail: the row's event it starts on. */
 @Serializable

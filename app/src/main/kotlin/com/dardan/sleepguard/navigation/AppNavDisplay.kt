@@ -20,8 +20,11 @@ import com.dardan.sleepguard.R
 import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.feature.history.HistoryRoute
+import com.dardan.sleepguard.feature.learn.LearnScreen
 import com.dardan.sleepguard.feature.nightdetail.NightDetailRoute
 import com.dardan.sleepguard.feature.nightdetail.PlayerRoute
+import com.dardan.sleepguard.feature.nightdetail.ShareRequest
+import com.dardan.sleepguard.feature.profile.ProfileEditorRoute
 import com.dardan.sleepguard.feature.recording.PrestartRoute
 import com.dardan.sleepguard.feature.settings.SettingsRoute
 import com.dardan.sleepguard.feature.statistics.CalendarRoute
@@ -43,6 +46,8 @@ fun AppNavDisplay(
     onStartNight: (delayMinutes: Int) -> Unit,
     onOpenSettings: () -> Unit,
     onOpenBatterySettings: () -> Unit,
+    onShare: (ShareRequest) -> Unit,
+    onOpenLearn: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val provider = entryProvider<NavKey> {
@@ -52,7 +57,8 @@ fun AppNavDisplay(
                 onShowTrends = { navigator.push(TrendsKey) },
                 onShowCalendar = { navigator.push(CalendarKey) },
                 onShowLastSevenNights = { navigator.push(LastSevenNightsKey) },
-                onStartRecording = { navigator.push(PrestartKey) }
+                onStartRecording = { navigator.push(PrestartKey) },
+                onOpenProfile = { navigator.push(ProfileKey) }
             )
         }
         entry<PrestartKey> {
@@ -90,20 +96,26 @@ fun AppNavDisplay(
         entry<HistoryKey> {
             HistoryRoute(viewModel { graph.historyViewModel() }, onOpenNight = navigator::openNight)
         }
+        entry<LearnKey> { LearnScreen(graph.brand.learnUrl, onOpen = onOpenLearn) }
         entry<SettingsKey> {
             SettingsRoute(
                 viewModel { graph.settingsViewModel() },
                 version = BuildConfig.VERSION_NAME,
                 healthAccess = graph.brand.health?.requestAccess,
                 onOpenSystemSettings = onOpenSettings,
-                onOpenBatterySettings = onOpenBatterySettings
+                onOpenBatterySettings = onOpenBatterySettings,
+                onOpenProfile = { navigator.push(ProfileKey) }
             )
+        }
+        entry<ProfileKey>(metadata = BottomSheetSceneStrategy.bottomSheet()) {
+            ProfileEditorRoute(viewModel { graph.profileEditorViewModel() }, onClose = navigator::back)
         }
         entry<NightDetailKey> { key ->
             NightDetailRoute(
                 viewModel { graph.nightDetailViewModel(NightId(key.nightId)) },
                 onBack = navigator::back,
-                onPlayEvent = { navigator.push(PlayerKey(key.nightId, it.value)) }
+                onPlayEvent = { navigator.push(PlayerKey(key.nightId, it.value)) },
+                onShare = onShare
             )
         }
         entry<PlayerKey>(metadata = BottomSheetSceneStrategy.bottomSheet()) { key ->

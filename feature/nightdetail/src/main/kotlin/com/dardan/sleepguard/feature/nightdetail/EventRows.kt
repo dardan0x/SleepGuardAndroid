@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -20,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -39,9 +42,12 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** One event (or snoring episode): kind, start time, length; tap to play. Read as "Snoring, 23:15, 2:30". */
+/**
+ * One event (or snoring episode): kind, start time, length; tap to play. Read as "Snoring, 23:15,
+ * 2:30". [onShare], when given, adds Share for its clip.
+ */
 @Composable
-internal fun EventRow(row: EventListRow, zone: ZoneId, onPlay: () -> Unit) {
+internal fun EventRow(row: EventListRow, zone: ZoneId, onPlay: () -> Unit, onShare: (() -> Unit)? = null) {
     val palette = SleepGuardTheme.palette
     val locale = LocalConfiguration.current.locales[0]
     val time = remember(row.start, zone, locale) {
@@ -50,18 +56,32 @@ internal fun EventRow(row: EventListRow, zone: ZoneId, onPlay: () -> Unit) {
     val length = clock(row.duration)
     val kind = stringResource(row.category.label)
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(palette.bgCard, Radii.card)
-            .clickable(onClickLabel = stringResource(R.string.nightdetail_play_event), onClick = onPlay)
-            .clearAndSetSemantics { contentDescription = "$kind, $time, $length" }
-            .padding(horizontal = Spacing.m, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        Modifier.fillMaxWidth().background(palette.bgCard, Radii.card),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Spacer(Modifier.size(10.dp).background(palette.eventColor(row.category, row.intensity), CircleShape))
-        Text(time, color = palette.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
-        Text(length, color = palette.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .clickable(onClickLabel = stringResource(R.string.nightdetail_play_event), onClick = onPlay)
+                .clearAndSetSemantics { contentDescription = "$kind, $time, $length" }
+                .padding(horizontal = Spacing.m, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Spacer(Modifier.size(10.dp).background(palette.eventColor(row.category, row.intensity), CircleShape))
+            Text(time, color = palette.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text(length, color = palette.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+        }
+        if (onShare != null) {
+            IconButton(onClick = onShare) {
+                Icon(
+                    painterResource(R.drawable.ic_nightdetail_share),
+                    contentDescription = stringResource(R.string.nightdetail_share),
+                    tint = palette.textTertiary,
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+        }
     }
 }
 

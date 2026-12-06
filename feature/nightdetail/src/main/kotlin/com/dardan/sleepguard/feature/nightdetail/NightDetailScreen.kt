@@ -35,7 +35,10 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** One night: score and stats, then its events under a filter; or loading, not found, or an error. */
+/**
+ * One night: score and stats, then its events under a filter; or loading, not found, or an error.
+ * Loaded, the top bar offers the PDF report and each row with a clip offers Share.
+ */
 @Composable
 internal fun NightDetailScreen(
     state: NightDetailUiState,
@@ -43,15 +46,21 @@ internal fun NightDetailScreen(
     onRetry: () -> Unit,
     onFilterSelected: (EventFilter) -> Unit,
     onPlayEvent: (NightEventId) -> Unit = {},
-    zone: ZoneId = ZoneId.systemDefault()
+    zone: ZoneId = ZoneId.systemDefault(),
+    onExportReport: () -> Unit = {},
+    onShareClip: (NightEventId) -> Unit = {},
+    onAlertDismissed: () -> Unit = {}
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val dateFormat = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale) }
+    val loaded = state as? NightDetailUiState.Loaded
     Column(Modifier.fillMaxSize()) {
         BackBar(
-            title = (state as? NightDetailUiState.Loaded)?.let { dateFormat.format(it.summary.start.atZone(zone)) },
+            title = loaded?.let { dateFormat.format(it.summary.start.atZone(zone)) },
             onBack = onBack
-        )
+        ) {
+            if (loaded != null) ReportButton(loaded.isMakingReport, onExportReport)
+        }
         when (state) {
             NightDetailUiState.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
@@ -68,9 +77,10 @@ internal fun NightDetailScreen(
                 action = MessageAction(stringResource(R.string.nightdetail_try_again), onRetry)
             )
 
-            is NightDetailUiState.Loaded -> LoadedNight(state, onFilterSelected, onPlayEvent, zone)
+            is NightDetailUiState.Loaded -> LoadedNight(state, onFilterSelected, onPlayEvent, onShareClip, zone)
         }
     }
+    loaded?.alert?.let { NightDetailAlertDialog(it, onAlertDismissed) }
 }
 
 @Composable
@@ -78,6 +88,7 @@ private fun LoadedNight(
     state: NightDetailUiState.Loaded,
     onFilterSelected: (EventFilter) -> Unit,
     onPlayEvent: (NightEventId) -> Unit,
+    onShareClip: (NightEventId) -> Unit,
     zone: ZoneId
 ) {
     var isStagesSheetShown by rememberSaveable { mutableStateOf(false) }
@@ -101,7 +112,10 @@ private fun LoadedNight(
                 modifier = Modifier.padding(top = Spacing.m).semantics { heading() }
             )
         }
-        items(state.rows, key = { it.id.value }) { row -> EventRow(row, zone) { onPlayEvent(row.id) } }
+        items(state.rows, key = { it.id.value }) { row ->
+            val share = if (row.id in state.clips) ({ onShareClip(row.id) }) else null
+            EventRow(row, zone, onPlay = { onPlayEvent(row.id) }, onShare = share)
+        }
     }
     val stages = state.stages
     if (isStagesSheetShown && stages != null) {

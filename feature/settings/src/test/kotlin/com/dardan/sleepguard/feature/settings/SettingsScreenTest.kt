@@ -34,6 +34,8 @@ class SettingsScreenTest {
         onHealthSettingChanged = { setting, on -> calls += "health $setting $on" },
         onOpenSystemSettings = { calls += "system settings" },
         onOpenBatterySettings = { calls += "battery settings" },
+        onOpenProfile = { calls += "profile" },
+        onBriefingChanged = { calls += "briefing $it" },
         onDeleteAllRequested = { calls += "delete all?" },
         onAlertConfirmed = { calls += "confirmed" },
         onAlertDismissed = { calls += "dismissed" }
@@ -68,6 +70,14 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun `the Profile row opens the profile editor`() {
+        show(loaded())
+        compose.onNodeWithText("PROFILE").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Profile").performScrollTo().performClick()
+        assertEquals(listOf("profile"), calls)
+    }
+
+    @Test
     fun `a limit that is off hides its value`() {
         show(loaded(SleepPreferences(limitStorage = false, limitDays = false)))
         compose.onNodeWithText("Max Size").assertDoesNotExist()
@@ -79,6 +89,7 @@ class SettingsScreenTest {
         show(loaded())
         compose.onNodeWithText("High").performClick()
         compose.onNodeWithText("Detect Sleep Talking").performClick()
+        compose.onNodeWithText("Daily Sleep Briefing").performScrollTo().performClick()
         compose.onNodeWithText("Delete Old Audio").performScrollTo().performClick()
         compose.onNodeWithText("Max Size").performScrollTo().performClick()
         compose.onNodeWithText("2000 MB").performClick()
@@ -88,6 +99,7 @@ class SettingsScreenTest {
             listOf(
                 "sensitivity ${DetectionSensitivity.HIGH}",
                 "sleep talking true",
+                "briefing false",
                 "limit days false",
                 "storage 2000",
                 "delete all?"

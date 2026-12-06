@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- iOS's briefing strings (SleepStrings), with numbered placeholders. -->
+    <string name="briefing_greeting_morning">Good morning.</string>
+    <string name="briefing_greeting_morning_name">Good morning, %1$s.</string>
+    <string name="briefing_greeting_afternoon">Good afternoon.</string>
+    <string name="briefing_greeting_afternoon_name">Good afternoon, %1$s.</string>
+    <string name="briefing_greeting_evening">Good evening.</string>
+    <string name="briefing_greeting_evening_name">Good evening, %1$s.</string>
+    <string name="briefing_greeting_night">Still up?</string>
+    <string name="briefing_greeting_night_name">Still up, %1$s?</string>
+
+    <string name="briefing_headline_welcome">Record your first night and I\'ll start learning your sleep.</string>
+    <string name="briefing_headline_quiet">Last night you slept %1$s. A quiet night — nice work.</string>
+    <string name="briefing_headline_quiet_last_time">Last time you slept %1$s. A quiet night — nice work.</string>
+    <string name="briefing_headline_normal">Last night you slept %1$s with %2$d min of snoring. Score: %3$d.</string>
+    <string name="briefing_headline_normal_last_time">Last time you slept %1$s with %2$d min of snoring. Score: %3$d.</string>
+    <string name="briefing_headline_weekly_snoring">%1$d min snoring last night vs %2$d min weekly avg.</string>
+    <string name="briefing_headline_weekly_snoring_last_time">%1$d min snoring last time vs %2$d min weekly avg.</string>
+    <!-- The number is a score, not a count. -->
+    <string name="briefing_headline_weekly_score" tools:ignore="PluralsCandidate">Score %1$d last night. Weekly average: %2$d.</string>
+    <!-- The number is a score, not a count. -->
+    <string name="briefing_headline_weekly_score_last_time" tools:ignore="PluralsCandidate">Score %1$d last time. Weekly average: %2$d.</string>
+    <string name="briefing_headline_weekly_duration">Slept %1$s last night vs %2$s weekly average.</string>
+    <string name="briefing_headline_weekly_duration_last_time">Slept %1$s last time vs %2$s weekly average.</string>
+    <string name="briefing_headline_combined_score_snoring">Score %1$d (avg %2$d) · Snoring %3$dm (avg %4$dm)</string>
+    <string name="briefing_headline_combined_duration_score">Slept %1$s (avg %2$s) · Score %3$d (avg %4$d)</string>
+
+    <string name="briefing_stat_sleep">Sleep</string>
+    <string name="briefing_stat_snoring">Snoring</string>
+    <string name="briefing_stat_score">Score</string>
+    <string name="briefing_stat_last_night">Last Night</string>
+    <string name="briefing_stat_last_time">Last Time</string>
+    <string name="briefing_stat_weekly_average">Weekly Avg</string>
+    <string name="briefing_stat_trend">Trend</string>
+
+    <string name="briefing_duration_hours">%1$dh %2$dm</string>
+    <string name="briefing_duration_minutes">%1$dm</string>
+    <string name="briefing_value_minutes">%1$dm</string>
+    <string name="briefing_value_minutes_rise">+%1$dm</string>
+    <string name="briefing_value_points">%1$d</string>
+    <string name="briefing_value_points_rise">+%1$d</string>
+
+    <!-- The number is a score, not a count. -->
+    <string name="briefing_insight_improving" tools:ignore="PluralsCandidate">Your score climbed to %1$d, up from a %2$d recent average.</string>
+    <!-- The number is a score, not a count. -->
+    <string name="briefing_insight_declining" tools:ignore="PluralsCandidate">%1$d tonight — below your %2$d recent average.</string>
+    <!-- The number is a score, not a count. -->
+    <string name="briefing_insight_steady" tools:ignore="PluralsCandidate">Holding steady around %1$d recently. Consistency is its own win.</string>
+    <string name="briefing_insight_goal_shortfall">You\'re averaging about %1$dh %2$dm — about %3$d min short of your %4$dh goal.</string>
+    <string name="briefing_insight_weekly_snoring_up">Snoring was up %1$d min from your weekly average.</string>
+    <string name="briefing_insight_weekly_snoring_down">Snoring was down %1$d min from your weekly average. Nice!</string>
+    <plurals name="briefing_insight_weekly_score_up">
+        <item quantity="one">Score up %1$d point from your weekly average.</item>
+        <item quantity="other">Score up %1$d points from your weekly average.</item>
+    </plurals>
+    <plurals name="briefing_insight_weekly_score_down">
+        <item quantity="one">Score down %1$d point from weekly average.</item>
+        <item quantity="other">Score down %1$d points from weekly average.</item>
+    </plurals>
+    <string name="briefing_insight_weekly_duration_up">You slept %1$dm more than your weekly average.</string>
+    <string name="briefing_insight_weekly_duration_down">You slept %1$dm less than your weekly average.</string>
+
+    <string name="briefing_profile_nudge">Complete your profile for more personalized insights.</string>
+
+    <string name="briefing_quote_improving">Sleep is the best meditation. Keep the momentum.</string>
+    <string name="briefing_quote_declining">One rough night doesn\'t define your rest. Try winding down 30 min earlier tonight.</string>
+    <string name="briefing_quote_steady">Good sleep compounds. You\'re building something.</string>
+    <string name="briefing_quote_first_night">Here\'s your first sleep recap. I\'ll keep learning as you record more nights.</string>
+    <string name="briefing_quote_no_data">Record your first night and I\'ll start learning your sleep.</string>
+    <string name="briefing_quote_returning">Welcome back. Let\'s pick up where you left off.</string>
+
+    <string name="briefing_survey_positive_title">Nice jump tonight. What did you do differently?</string>
+    <string name="briefing_survey_negative_title">Tougher night. Anything unusual yesterday?</string>
+    <string name="briefing_chip_exercised">Exercised</string>
+    <string name="briefing_chip_less_caffeine">Less caffeine</string>
+    <string name="briefing_chip_no_alcohol">No alcohol</string>
+    <string name="briefing_chip_slept_earlier">Slept earlier</string>
+    <string name="briefing_chip_less_stress">Less stress</string>
+    <string name="briefing_chip_late_caffeine">Late caffeine</string>
+    <string name="briefing_chip_alcohol">Alcohol</string>
+    <string name="briefing_chip_stressful_day">Stressful day</string>
+    <string name="briefing_chip_late_meal">Late meal</string>
+    <string name="briefing_chip_screens_in_bed">Screens in bed</string>
+
+    <string name="briefing_skip">Skip</string>
+    <string name="briefing_close">Close</string>
+    <string name="briefing_answer_failed_title">Answer Not Saved</string>
+    <string name="briefing_answer_failed_message">Your answer couldn\'t be saved. The briefing will close.</string>
+    <string name="briefing_ok">OK</string>
+</resources>
