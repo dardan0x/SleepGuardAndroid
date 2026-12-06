@@ -82,9 +82,11 @@ internal fun SettingsScreen(state: SettingsUiState, version: String, actions: Se
                 StorageSection(content.preferences, actions)
                 DataSection(content.preferences.takeIf { state.hasHealth }, actions)
                 SettingsCard(stringResource(R.string.settings_section_about)) {
-                    SettingsRow(stringResource(R.string.settings_version)) {
-                        Text(version, color = SleepGuardTheme.palette.textTertiary, fontSize = 16.sp)
-                    }
+                    SettingsValueRow(
+                        stringResource(R.string.settings_version),
+                        version,
+                        SleepGuardTheme.palette.textTertiary
+                    )
                 }
             }
         }

@@ -37,11 +37,12 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 | F13 | Health Connect | Done | Sleep stages in, nights out; a brand capability ([tracker](trackers/f13-health-connect.md)) |
 | F14 | Snore Interrupter | Done | Melody on snoring, capture paused while it plays; a brand capability ([tracker](trackers/f14-snore-interrupter.md)) |
 | F15 | Learn, morning briefing, report and sharing | Done | PDF report and clip sharing, profile, morning briefing, Learn in a Custom Tab; both brands ([tracker](trackers/f15-learn-briefing-report.md)) |
+| F16 | Polish pass | Done | Every screen in both brands at the largest text size and on a 360 × 640 dp screen; 48 dp touch targets; the briefing's compact stat card ([tracker](trackers/f16-polish.md)) |
 
 ## Dependencies between features
 
 ```
-F0 → F1 (approval) → F2 → F3 → F4 → F5 → F6 → F7 → F8 … F15
+F0 → F1 (approval) → F2 → F3 → F4 → F5 → F6 → F7 → F8 … F15 → F16
                                                  F9 → F10, F14
                                                  F11 → F12, F14
 ```

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -94,7 +95,7 @@ internal fun ProfileEditorScreen(state: ProfileEditorUiState, actions: ProfileEd
 private fun EditorBar(page: ProfilePage, actions: ProfileEditorActions) {
     val palette = SleepGuardTheme.palette
     Row(
-        Modifier.fillMaxWidth().height(56.dp).padding(horizontal = Spacing.s),
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = Spacing.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(onClick = actions.onClose) {
@@ -144,7 +145,7 @@ private fun EditorControls(page: ProfilePage, actions: ProfileEditorActions) {
                 containerColor = if (page.isLast) palette.textPrimary else palette.accent,
                 contentColor = palette.bgPrimary
             ),
-            modifier = Modifier.fillMaxWidth().height(56.dp)
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
         ) {
             Text(
                 stringResource(if (page.isLast) R.string.profile_save else R.string.profile_continue),

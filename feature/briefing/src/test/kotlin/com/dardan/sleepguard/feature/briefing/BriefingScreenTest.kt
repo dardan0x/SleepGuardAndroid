@@ -1,19 +1,26 @@
 package com.dardan.sleepguard.feature.briefing
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.TextLayoutResult
 import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.briefing.BriefingInsight
+import com.dardan.sleepguard.core.domain.briefing.BriefingStat
 import com.dardan.sleepguard.core.domain.briefing.LifestyleChip
 import kotlin.test.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 class BriefingScreenTest {
@@ -39,6 +46,34 @@ class BriefingScreenTest {
         compose.onNodeWithText("Complete your profile for more personalized insights.").performScrollTo()
         compose.onNodeWithText("Sleep is the best meditation. Keep the momentum.").performScrollTo()
         compose.onNodeWithText("Nice jump tonight. What did you do differently?").performScrollTo()
+    }
+
+    @Test
+    fun `each recap number reads as one element, with its label`() {
+        show(BriefingUiState.Showing(sampleBriefing))
+        compose.onNode(hasText("12m") and hasText("SNORING")).assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `on a small phone, the week's three labels each keep to one line`() {
+        val stats = listOf(
+            BriefingStat(BriefingStat.Label.LAST_NIGHT, BriefingStat.Value.Minutes(12)),
+            BriefingStat(BriefingStat.Label.WEEKLY_AVERAGE, BriefingStat.Value.Minutes(20)),
+            BriefingStat(BriefingStat.Label.TREND, BriefingStat.Value.MinutesChange(-8))
+        )
+        show(BriefingUiState.Showing(sampleBriefing.copy(stats = stats)))
+        listOf("LAST NIGHT", "WEEKLY AVG", "TREND").forEach {
+            assertEquals(1, compose.onNodeWithText(it, useUnmergedTree = true).textLayout().lineCount, it)
+        }
+    }
+
+    private fun SemanticsNodeInteraction.textLayout(): TextLayoutResult {
+        val layout = mutableListOf<TextLayoutResult>()
+        val measured = fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(layout)
+        check(measured == true)
+        return layout.single()
     }
 
     @Test

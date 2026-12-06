@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
@@ -59,7 +60,7 @@ internal fun CountdownScreen(seconds: Int, onCancel: () -> Unit, onStartNow: () 
         Spacer(Modifier.weight(1f))
         OutlinedButton(
             onClick = onCancel,
-            modifier = Modifier.fillMaxWidth().height(56.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
             shape = CircleShape,
             border = BorderStroke(1.dp, palette.border),
             colors = ButtonDefaults.outlinedButtonColors(containerColor = palette.bgCard)
@@ -74,7 +75,7 @@ internal fun CountdownScreen(seconds: Int, onCancel: () -> Unit, onStartNow: () 
         Spacer(Modifier.height(Spacing.m))
         Button(
             onClick = onStartNow,
-            modifier = Modifier.fillMaxWidth().height(56.dp),
+            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
             shape = CircleShape,
             colors = ButtonDefaults.buttonColors(containerColor = palette.accent)
         ) {

@@ -19,7 +19,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /** One day of a [WeekStrip]: "MON", "9", a dot in [dot]'s colour (none without a night). */
 public data class WeekStripDay(
@@ -31,7 +30,10 @@ public data class WeekStripDay(
     val description: String
 )
 
-/** Seven days in a row, today highlighted. Each day reads as one element. */
+/**
+ * Seven days in a row, today highlighted. Each day reads as one element. Its text grows with the
+ * text size up to [MAX_TEXT_SCALE], so "WED" still fits a seventh of a narrow screen.
+ */
 @Composable
 public fun WeekStrip(days: List<WeekStripDay>, modifier: Modifier = Modifier) {
     val palette = SleepGuardTheme.palette
@@ -52,17 +54,23 @@ public fun WeekStrip(days: List<WeekStripDay>, modifier: Modifier = Modifier) {
                 Text(
                     day.weekday,
                     color = if (day.isToday) palette.textPrimary else palette.textTertiary,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Medium
+                    fontSize = cappedTextSize(WEEKDAY_SIZE, MAX_TEXT_SCALE),
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1
                 )
                 Text(
                     day.day,
                     color = if (day.isToday) palette.textPrimary else palette.textSecondary,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.SemiBold
+                    fontSize = cappedTextSize(DAY_SIZE, MAX_TEXT_SCALE),
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1
                 )
                 Spacer(Modifier.size(4.dp).background(day.dot ?: Color.Transparent, CircleShape))
             }
         }
     }
 }
+
+private const val WEEKDAY_SIZE = 10f
+private const val DAY_SIZE = 18f
+private const val MAX_TEXT_SCALE = 1.5f

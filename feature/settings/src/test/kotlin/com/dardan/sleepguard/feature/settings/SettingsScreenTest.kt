@@ -1,22 +1,32 @@
 package com.dardan.sleepguard.feature.settings
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 class SettingsScreenTest {
@@ -114,6 +124,42 @@ class SettingsScreenTest {
         compose.onNodeWithText("Not Allowed").performClick()
         assertEquals(listOf("system settings"), calls)
     }
+
+    @Test
+    fun `each sensitivity is a 48 dp touch target`() {
+        show(loaded())
+        listOf("Low", "Medium", "High").forEach { compose.onNodeWithText(it).assertHeightIsAtLeast(48.dp) }
+    }
+
+    @Test
+    fun `a status sits beside its title when both fit`() {
+        show(loaded(microphone = false))
+        assertTrue(status().top < title().bottom)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `with the largest text on a narrow screen, a title wraps between words, never inside one`() {
+        RuntimeEnvironment.setFontScale(2f)
+        show(loaded(microphone = false, battery = false))
+        listOf("Microphone Access", "Background Battery Use").forEach { title ->
+            val layout = compose.onNodeWithText(title, useUnmergedTree = true).textLayout()
+            val breaks = (0 until layout.lineCount - 1).map { layout.getLineEnd(it) }
+            assertTrue(breaks.all { title[it - 1] == ' ' }, "$title breaks at $breaks")
+        }
+    }
+
+    private fun SemanticsNodeInteraction.textLayout(): TextLayoutResult {
+        val layout = mutableListOf<TextLayoutResult>()
+        val measured = fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(layout)
+        check(measured == true)
+        return layout.single()
+    }
+
+    private fun title() = compose.onNodeWithText("Microphone Access", useUnmergedTree = true).getUnclippedBoundsInRoot()
+
+    private fun status() = compose.onNodeWithText("Not Allowed", useUnmergedTree = true).getUnclippedBoundsInRoot()
 
     @Test
     fun `an allowed microphone says so, and does nothing on a tap`() {

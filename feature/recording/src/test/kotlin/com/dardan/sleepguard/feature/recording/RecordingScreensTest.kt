@@ -1,11 +1,16 @@
 package com.dardan.sleepguard.feature.recording
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.detection.DetectionState
@@ -13,11 +18,15 @@ import com.dardan.sleepguard.core.domain.rules.summary
 import com.dardan.sleepguard.core.testing.Sample
 import java.time.ZoneOffset
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.time.Duration.Companion.minutes
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 class RecordingScreensTest {
@@ -63,6 +72,12 @@ class RecordingScreensTest {
         compose.onNodeWithText("1h").performScrollTo().performClick()
         compose.onNodeWithText("Start Recording").performClick()
         assertEquals(listOf("delay 60", "start"), calls)
+    }
+
+    @Test
+    fun `each delay is a 48 dp touch target`() {
+        prestart(PrestartUiState())
+        listOf("Off", "15m", "1h").forEach { compose.onNodeWithText(it).performScrollTo().assertHeightIsAtLeast(48.dp) }
     }
 
     @Test
@@ -129,6 +144,32 @@ class RecordingScreensTest {
         compose.onNodeWithText("Recordings under 30 minutes can't be saved", substring = true).assertExists()
         compose.onNodeWithText("Stop Anyway").performClick()
         assertEquals(listOf("anyway"), calls)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `on a narrow screen the clock fits whole`() {
+        bedside(listening)
+        assertFalse(clock().overflows())
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `with the largest text on a narrow screen the clock fits whole`() {
+        RuntimeEnvironment.setFontScale(2f)
+        bedside(listening)
+        assertFalse(clock().overflows())
+    }
+
+    private fun clock() = compose.onNodeWithText("12:12", substring = true, useUnmergedTree = true)
+
+    private fun SemanticsNodeInteraction.overflows(): Boolean {
+        val layout = mutableListOf<TextLayoutResult>()
+        val measured = fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(layout)
+        check(measured == true)
+        return layout.single().hasVisualOverflow
     }
 
     @Test

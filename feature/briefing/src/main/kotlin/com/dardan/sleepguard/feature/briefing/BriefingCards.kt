@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.sp
 import com.dardan.sleepguard.core.designsystem.Radii
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
-import com.dardan.sleepguard.core.designsystem.StatCard
 import com.dardan.sleepguard.core.domain.briefing.BriefingHeadline
 import com.dardan.sleepguard.core.domain.briefing.BriefingStat
 import com.dardan.sleepguard.core.domain.briefing.BriefingSurvey
@@ -47,15 +46,12 @@ internal fun RecapCard(headline: BriefingHeadline, stats: List<BriefingStat>) {
             lineHeight = 24.sp
         )
         if (stats.isNotEmpty()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                stats.forEach { stat ->
-                    StatCard(
-                        title = stringResource(label(stat.label)),
-                        value = valueLine(stat.value).text(),
-                        accent = palette.accent,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
+            // Side by side as on iOS; with large text, a number that no longer fits moves to the next line.
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                stats.forEach { BriefingStatCard(it, Modifier.weight(1f)) }
             }
         }
     }

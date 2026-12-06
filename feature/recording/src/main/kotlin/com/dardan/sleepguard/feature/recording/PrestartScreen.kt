@@ -8,13 +8,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -36,7 +34,6 @@ import com.dardan.sleepguard.core.designsystem.Radii
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
 import com.dardan.sleepguard.core.designsystem.StartRecordingButton
-import com.dardan.sleepguard.core.domain.recording.RecordingDelay
 
 /** What the prestart asks for. The app maps [onCancel] and [onOpenSettings]; the rest go to the ViewModel. */
 internal class PrestartActions(
@@ -146,54 +143,4 @@ private fun TipRow(text: String, modifier: Modifier = Modifier, color: Color = S
     }
 }
 
-/** One choice per [RecordingDelay.options], the chosen one filled. */
-@Composable
-private fun DelayOptions(minutes: Int, onSelect: (Int) -> Unit) {
-    val palette = SleepGuardTheme.palette
-    Column(
-        Modifier.fillMaxWidth().background(palette.bgCard, Radii.card).padding(Spacing.m),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text(
-            stringResource(R.string.recording_prestart_delay_label),
-            color = palette.textPrimary,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            for (option in RecordingDelay.options) {
-                val selected = option == minutes
-                Box(
-                    Modifier.weight(1f)
-                        .height(44.dp)
-                        .background(if (selected) palette.accent else palette.bgElevated, Radii.small)
-                        .selectable(selected = selected, role = Role.RadioButton) { onSelect(option) },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        delayLabel(option),
-                        color = if (selected) palette.textPrimary else palette.textSecondary,
-                        fontSize = 15.sp,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** "Off", "15m", "1h". */
-@Composable
-private fun delayLabel(minutes: Int): String = when {
-    minutes <= 0 -> stringResource(R.string.recording_prestart_delay_off)
-
-    minutes % MINUTES_PER_HOUR == 0 -> stringResource(
-        R.string.recording_prestart_delay_hours,
-        minutes / MINUTES_PER_HOUR
-    )
-
-    else -> stringResource(R.string.recording_prestart_delay_minutes, minutes)
-}
-
 private const val MOON = "☾"
-private const val MINUTES_PER_HOUR = 60

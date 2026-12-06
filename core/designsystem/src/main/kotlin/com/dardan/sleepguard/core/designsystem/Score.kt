@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -30,10 +31,14 @@ private const val NUMBER_SIZE = 0.35f
 private const val BADGE_NUMBER_SIZE = 0.38f
 private val CAPTION_MIN_SIZE = 80.dp
 
-/** The score in a circle of its band's colour. One semantics node: "Sleep score, 81 out of 100". */
+/**
+ * The score in a circle of its band's colour. One semantics node: "Sleep score, 81 out of 100". The
+ * number is drawn to the circle's size, so large text can't spill out of it.
+ */
 @Composable
 public fun ScoreBadge(score: Int, size: Dp, modifier: Modifier = Modifier) {
     val palette = SleepGuardTheme.palette
+    val numberSize = with(LocalDensity.current) { (size * BADGE_NUMBER_SIZE).toSp() }
     Box(
         modifier = modifier
             .size(size)
@@ -45,17 +50,23 @@ public fun ScoreBadge(score: Int, size: Dp, modifier: Modifier = Modifier) {
             "$score",
             color = palette.textPrimary,
             fontWeight = FontWeight.Bold,
-            fontSize = (size.value * BADGE_NUMBER_SIZE).sp
+            fontSize = numberSize
         )
     }
 }
 
-/** The score ring (0–100) with the number in the middle. One semantics node. */
+/**
+ * The score ring (0–100) with the number in the middle. One semantics node. The ring grows with the
+ * text size, so its number and caption stay inside it; [size] is the ring at the default text size.
+ */
 @Composable
 public fun ScoreGauge(score: Int, modifier: Modifier = Modifier, size: Dp = 120.dp) {
     val palette = SleepGuardTheme.palette
-    Box(modifier = modifier.size(size).scoreSemantics(score), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.size(size)) {
+    val density = LocalDensity.current
+    val ring = size * density.fontScale
+    val numberSize = with(density) { (ring * NUMBER_SIZE).toSp() }
+    Box(modifier = modifier.size(ring).scoreSemantics(score), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.size(ring)) {
             val stroke = Stroke(width = this.size.minDimension * RING_WIDTH, cap = StrokeCap.Round)
             drawArc(palette.bgElevated, startAngle = 0f, sweepAngle = FULL_CIRCLE, useCenter = false, style = stroke)
             drawArc(
@@ -71,7 +82,7 @@ public fun ScoreGauge(score: Int, modifier: Modifier = Modifier, size: Dp = 120.
                 "$score",
                 color = palette.scoreColor(score),
                 fontWeight = FontWeight.Bold,
-                fontSize = (size.value * NUMBER_SIZE).sp
+                fontSize = numberSize
             )
             // A small ring (a row's) has room for the number only.
             if (size >= CAPTION_MIN_SIZE) {

@@ -90,7 +90,7 @@ internal fun OnboardingPrimaryButton(
             disabledContainerColor = color,
             disabledContentColor = Color.White
         ),
-        modifier = Modifier.fillMaxWidth().height(56.dp)
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (showsDot) Box(Modifier.size(10.dp).background(Color.White, CircleShape))
@@ -104,7 +104,13 @@ internal fun OnboardingPrimaryButton(
 @Composable
 internal fun OnboardingSecondaryButton(title: String, onClick: () -> Unit) {
     TextButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp)) {
-        Text(title, color = SleepGuardTheme.palette.textSecondary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
+        Text(
+            title,
+            color = SleepGuardTheme.palette.textSecondary,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Medium,
+            textAlign = TextAlign.Center
+        )
     }
 }
 
