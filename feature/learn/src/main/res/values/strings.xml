@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- iOS's `tab.learn` and `learn.error.noContent`. -->
+    <string name="learn_title">Learn</string>
+    <string name="learn_no_content">No content available.</string>
+    <!-- Android only: the page opens in the browser's Custom Tab, not inside the tab as on iOS. -->
+    <string name="learn_intro">Articles and guides about sleep and snoring.</string>
+    <string name="learn_open">Open Learn</string>
+</resources>

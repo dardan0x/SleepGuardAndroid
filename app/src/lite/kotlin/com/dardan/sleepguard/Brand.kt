@@ -16,6 +16,7 @@ object Brand {
             accent = Color(0xFF2EC4B6)
         ),
         health = null,
-        interrupter = null
+        interrupter = null,
+        learnUrl = null
     )
 }

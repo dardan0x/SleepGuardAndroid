@@ -60,10 +60,12 @@ dependencies {
     implementation(projects.feature.settings)
     implementation(projects.feature.profile)
     implementation(projects.feature.briefing)
+    implementation(projects.feature.learn)
     implementation(projects.feature.onboarding)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.browser)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)

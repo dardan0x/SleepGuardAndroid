@@ -42,6 +42,7 @@ import com.dardan.sleepguard.navigation.AppTabBar
 import com.dardan.sleepguard.navigation.RecordingFlow
 import com.dardan.sleepguard.navigation.Tab
 import com.dardan.sleepguard.platform.NightPermissions
+import com.dardan.sleepguard.platform.openLearnPage
 import com.dardan.sleepguard.recording.RecordingService
 import kotlinx.coroutines.flow.first
 
@@ -108,6 +109,7 @@ class MainActivity : ComponentActivity() {
                             onOpenSettings = ::openAppSettings,
                             onOpenBatterySettings = ::openBatterySettings,
                             onShare = { graph.infrastructure.sharing.share(this, it) },
+                            onOpenLearn = { openLearnPage(it, graph.brand.palette) },
                             modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
                         )
                     }
