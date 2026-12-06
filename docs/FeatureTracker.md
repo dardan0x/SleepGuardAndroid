@@ -2,7 +2,7 @@
 
 > Updated by the AI after every task. This is the source of truth for project state.
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ---
 
@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F16 — Polish pass |
-| Task | F16-T1 — Layout and accessibility audit, with fixes |
-| Branch | `feature/f16/t1-audit` (local, off `feature/f16-polish`) |
-| Step | `building` |
-| Next action | Audit every screen in both brands at font scale 2.0, at 360 × 640 dp and with TalkBack's tree; fix and test; then verify and hand over |
+| Task | — (F16 done) |
+| Branch | `feature/f16-polish` (pushed) |
+| Step | `awaiting-github-merge` |
+| Next action | Owner merges `feature/f16-polish` into `main` on GitHub; then choose the next feature |
 
 ---
 
@@ -25,18 +25,18 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 17 |
-| Done | 16 |
-| In Progress | 1 |
+| Done | 17 |
+| In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 28 |
-| Tasks Done | 27 |
-| Tasks In Progress | 1 |
+| Tasks Done | 28 |
+| Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **96%** |
+| **Progress** | **100%** |
 
 
 ## Features
@@ -59,7 +59,7 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | F13 | Health Connect | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f13-health-connect.md) |
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
 | F15 | Learn, morning briefing, report and sharing | P1 | Done | 4/4 | ██████████ 100% | [tracker](trackers/f15-learn-briefing-report.md) |
-| F16 | Polish pass | P2 | In Progress | 0/1 | ░░░░░░░░░░ 0% | [tracker](trackers/f16-polish.md) |
+| F16 | Polish pass | P2 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f16-polish.md) |
 
 ## Activity Log
 
@@ -67,6 +67,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-06 | F16-T1 | Completed | Every screen at font scale 2.0 and 360 × 640 dp, both brands: 16 layout faults fixed (theme line height, score ring, tab bar, week strip, Calendar, night detail, prestart, bedside clock, Settings value rows, 48 dp targets, briefing stat card) and the picker's deleted-recording bug; layout tests under native graphics, each failing before its fix; `assemble check` green (792 tests). No full TalkBack walk on a device. F16 done, waiting for the GitHub merge |
 | 2026-12-06 | F16-T1 | Started | Branch `feature/f16/t1-audit` |
 | 2026-12-06 | F16 | Started | Feature branch `feature/f16-polish`; owner chose a polish pass: large text, small screen, TalkBack, cosmetic faults; one task |
 | 2026-12-06 | F15 | Merged | Pull request #16 |
@@ -143,7 +144,6 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F16-T1 | F16 | 2026-12-06 | AI |
 
 ## Blocked
 
@@ -161,6 +161,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F16-T1 | Layout and accessibility audit, with fixes | 2026-12-06 | 1 sitting |
 | F15-T4 | Learn tab | 2026-12-06 | 1 sitting |
 | F15-T3 | Morning briefing | 2026-12-06 | 1 sitting |
 | F15-T2 | Profile and its prompt | 2026-12-05 | 1 sitting |

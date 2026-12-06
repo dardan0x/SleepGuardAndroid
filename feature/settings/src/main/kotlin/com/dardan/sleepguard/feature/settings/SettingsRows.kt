@@ -2,8 +2,10 @@ package com.dardan.sleepguard.feature.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -73,6 +75,22 @@ internal fun SettingsRow(
     }
 }
 
+/**
+ * A title and a text [value] on its right, in [valueColor]. The value moves under the title, rather
+ * than break the title's words, when both don't fit on one line (large text, a narrow screen).
+ */
+@Composable
+internal fun SettingsValueRow(title: String, value: String, valueColor: Color, modifier: Modifier = Modifier) {
+    FlowRow(
+        modifier.fillMaxWidth().heightIn(min = RowHeight).padding(vertical = Spacing.s),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+        itemVerticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(title, color = SleepGuardTheme.palette.textPrimary, fontSize = 16.sp, modifier = Modifier.weight(1f))
+        Text(value, color = valueColor, fontSize = 16.sp)
+    }
+}
+
 /** A row that opens another screen, with a chevron (decorative: the row is the button). */
 @Composable
 internal fun SettingsLinkRow(title: String, onClick: () -> Unit) {
@@ -121,14 +139,14 @@ internal fun SettingsChoiceRow(
     var expanded by rememberSaveable { mutableStateOf(false) }
     val selectedLabel = label(selected)
     Box {
-        SettingsRow(
+        SettingsValueRow(
             title = title,
+            value = selectedLabel,
+            valueColor = SleepGuardTheme.palette.accent,
             modifier = Modifier
                 .clickable(role = Role.DropdownList) { expanded = true }
                 .semantics { stateDescription = selectedLabel }
-        ) {
-            Text(selectedLabel, color = SleepGuardTheme.palette.accent, fontSize = 16.sp)
-        }
+        )
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { option ->
                 DropdownMenuItem(text = { Text(label(option)) }, onClick = {

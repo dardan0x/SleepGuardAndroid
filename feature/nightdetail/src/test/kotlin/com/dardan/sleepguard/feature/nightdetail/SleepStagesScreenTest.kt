@@ -4,10 +4,12 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.domain.model.NightId
@@ -61,6 +63,9 @@ class SleepStagesScreenTest {
         }
     }
 
+    /** A lazy list composes only what is on screen; on a small screen the card starts below it. */
+    private fun scrollTo(node: SemanticsMatcher) = compose.onNode(hasScrollToIndexAction()).performScrollToNode(node)
+
     @Test
     fun `a night without stages has no stages card`() {
         show(loaded.copy(stages = null))
@@ -72,6 +77,7 @@ class SleepStagesScreenTest {
     fun `the card shows the chart as one labelled node, and the legend's times`() {
         show(loaded)
 
+        scrollTo(chart)
         compose.onNodeWithText("SLEEP STAGES").assertIsDisplayed()
         compose.onNode(chart).assertIsDisplayed()
         compose.onNodeWithText("Deep Sleep: 2h 0 mins").assertExists()
@@ -82,10 +88,12 @@ class SleepStagesScreenTest {
     fun `the chevron collapses and expands the chart`() {
         show(loaded)
 
+        scrollTo(chart)
         compose.onNodeWithContentDescription("Collapse").performClick()
         compose.onNode(chart).assertDoesNotExist()
 
         compose.onNodeWithContentDescription("Expand").performClick()
+        scrollTo(chart)
         compose.onNode(chart).assertIsDisplayed()
     }
 

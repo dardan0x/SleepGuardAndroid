@@ -75,6 +75,15 @@ class PrestartInterrupterTest {
     }
 
     @Test
+    fun `a stored recording since deleted opens the sheet on the default it plays`() {
+        preferences.current.value = preferences.current.value.copy(melodyId = 101)
+
+        viewModel.onInterrupterOpened()
+
+        assertEquals(InterrupterDraft(SnoreInterrupterMode.FIFTEEN_SECONDS, Melody.DEFAULT_ID), draft)
+    }
+
+    @Test
     fun `a choice that can't be stored shows as it was`() {
         preferences.failure = IOException("disk")
         viewModel.onInterrupterOpened()

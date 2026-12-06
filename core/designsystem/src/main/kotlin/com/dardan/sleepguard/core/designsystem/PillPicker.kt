@@ -4,7 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,20 +27,28 @@ public fun PillPicker(options: List<String>, selected: Int, onSelect: (Int) -> U
     Row(modifier.fillMaxWidth().background(palette.bgCard, PillShape).selectableGroup()) {
         options.forEachIndexed { index, option ->
             val isSelected = index == selected
+            // The pill is 36 dp tall; its touch target, the whole 48 dp of the row.
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .height(36.dp)
-                    .background(if (isSelected) palette.accent else Color.Transparent, PillShape)
+                    .heightIn(min = 48.dp)
                     .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelect(index) }),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    option,
-                    color = if (isSelected) palette.textPrimary else palette.textTertiary,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 36.dp)
+                        .background(if (isSelected) palette.accent else Color.Transparent, PillShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        option,
+                        color = if (isSelected) palette.textPrimary else palette.textTertiary,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
         }
     }

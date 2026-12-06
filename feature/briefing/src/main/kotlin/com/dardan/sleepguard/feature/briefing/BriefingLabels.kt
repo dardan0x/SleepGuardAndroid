@@ -1,5 +1,6 @@
 package com.dardan.sleepguard.feature.briefing
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.dardan.sleepguard.core.domain.briefing.BriefingStat
 import com.dardan.sleepguard.core.domain.briefing.BriefingSurvey
@@ -14,6 +15,15 @@ internal fun label(label: BriefingStat.Label): Int = when (label) {
     BriefingStat.Label.LAST_TIME -> R.string.briefing_stat_last_time
     BriefingStat.Label.WEEKLY_AVERAGE -> R.string.briefing_stat_weekly_average
     BriefingStat.Label.TREND -> R.string.briefing_stat_trend
+}
+
+/** iOS's icon for each label: a bed, a waveform, a star, and bars for the comparisons. */
+@DrawableRes
+internal fun icon(label: BriefingStat.Label): Int = when (label) {
+    BriefingStat.Label.SLEEP -> R.drawable.ic_briefing_stat_sleep
+    BriefingStat.Label.SNORING -> R.drawable.ic_briefing_stat_snoring
+    BriefingStat.Label.SCORE -> R.drawable.ic_briefing_stat_score
+    else -> R.drawable.ic_briefing_stat_chart
 }
 
 /** "7h 30m", "12m", "82", "+12m" / "-4m", "+6" / "-3" (a rise carries its sign). */

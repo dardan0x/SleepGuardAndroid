@@ -109,7 +109,8 @@ public class PrestartViewModel(
     }
 
     public fun onInterrupterOpened() {
-        editInterrupter { InterrupterDraft(mode, melodyId) }
+        // A stored recording since deleted plays the default; the picker shows that one chosen.
+        editInterrupter { InterrupterDraft(mode, Melody.resolve(melodyId, recordings).id) }
     }
 
     public fun onInterrupterModeSelected(mode: SnoreInterrupterMode) {

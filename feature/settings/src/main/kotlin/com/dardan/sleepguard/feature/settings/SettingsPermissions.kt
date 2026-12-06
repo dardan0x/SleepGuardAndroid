@@ -2,12 +2,10 @@ package com.dardan.sleepguard.feature.settings
 
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.sp
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 
 /**
@@ -40,11 +38,10 @@ internal fun PermissionsSection(access: SettingsAccess?, actions: SettingsAction
 private fun AccessRow(title: String, given: Boolean, givenText: Int, notGivenText: Int, onOpen: () -> Unit) {
     val palette = SleepGuardTheme.palette
     val modifier = if (given) Modifier else Modifier.clickable(role = Role.Button, onClick = onOpen)
-    SettingsRow(title, modifier) {
-        Text(
-            stringResource(if (given) givenText else notGivenText),
-            color = if (given) palette.scoreGreen else palette.destructive,
-            fontSize = 16.sp
-        )
-    }
+    SettingsValueRow(
+        title,
+        stringResource(if (given) givenText else notGivenText),
+        if (given) palette.scoreGreen else palette.destructive,
+        modifier
+    )
 }

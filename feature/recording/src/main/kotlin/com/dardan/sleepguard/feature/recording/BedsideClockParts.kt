@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dardan.sleepguard.core.designsystem.Palette
@@ -55,7 +57,10 @@ internal fun EventsBadge(count: Int) {
     }
 }
 
-/** The big dim clock and the date under it, in the device's locale and zone. */
+/**
+ * The big dim clock and the date under it, in the device's locale and zone. The clock shrinks to fit
+ * a narrow screen or large text ("12:12 AM" at 96 sp is wider than 360 dp).
+ */
 @Composable
 internal fun ClockFace(time: Instant, zone: ZoneId) {
     val palette = SleepGuardTheme.palette
@@ -65,9 +70,10 @@ internal fun ClockFace(time: Instant, zone: ZoneId) {
         Text(
             local.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale)),
             color = palette.textTertiary,
-            fontSize = 96.sp,
             fontWeight = FontWeight.Thin,
-            maxLines = 1
+            maxLines = 1,
+            softWrap = false,
+            autoSize = TextAutoSize.StepBased(minFontSize = CLOCK_MIN_SIZE.sp, maxFontSize = CLOCK_SIZE.sp)
         )
         Text(
             local.format(DateTimeFormatter.ofPattern("EEE MMM d", locale)).uppercase(locale),
@@ -130,7 +136,13 @@ private fun LevelMeter(levels: List<Float>, color: Color) {
 @Composable
 internal fun SnoreStatus(state: DetectionState) {
     val palette = SleepGuardTheme.palette
-    Text(snoreLabel(state), color = snoreColor(state, palette), fontSize = 15.sp, fontWeight = FontWeight.Medium)
+    Text(
+        snoreLabel(state),
+        color = snoreColor(state, palette),
+        fontSize = 15.sp,
+        fontWeight = FontWeight.Medium,
+        textAlign = TextAlign.Center
+    )
 }
 
 @Composable
@@ -153,3 +165,6 @@ private fun snoreColor(state: DetectionState, palette: Palette): Color = when (s
 }
 
 private const val MINUTES_PER_HOUR = 60
+
+private const val CLOCK_SIZE = 96
+private const val CLOCK_MIN_SIZE = 32
