@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -43,13 +44,20 @@ internal fun InterrupterRow(mode: SnoreInterrupterMode, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             DecorativeIcon(R.drawable.ic_interrupter_timer, palette.accent)
-            Text(
-                stringResource(R.string.interrupter_title),
-                color = palette.textPrimary,
-                fontSize = 16.sp,
-                modifier = Modifier.weight(1f)
-            )
-            Text(stringResource(mode.label()), color = palette.textSecondary, fontSize = 16.sp)
+            // With large text, the mode moves under the title rather than break a word of it.
+            FlowRow(
+                Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                itemVerticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    stringResource(R.string.interrupter_title),
+                    color = palette.textPrimary,
+                    fontSize = 16.sp,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(stringResource(mode.label()), color = palette.textSecondary, fontSize = 16.sp)
+            }
             DecorativeIcon(R.drawable.ic_interrupter_chevron, palette.textTertiary, size = 18.dp)
         }
         Text(

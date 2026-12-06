@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,7 +20,8 @@ import androidx.compose.ui.unit.sp
 
 /**
  * A count over its label, centred, for a row of three: a dot of [accent], the value, the label.
- * Read as one element: "2, Loud nights".
+ * Read as one element: "2, Loud nights". The label stays on one line, shrinking when large text would
+ * not fit a third of a narrow screen ("LOUD NIGHTS").
  */
 @Composable
 public fun CenteredStatTile(label: String, value: String, accent: Color, modifier: Modifier = Modifier) {
@@ -37,10 +39,14 @@ public fun CenteredStatTile(label: String, value: String, accent: Color, modifie
         Text(
             label,
             color = palette.textTertiary,
-            fontSize = 10.sp,
             fontWeight = FontWeight.SemiBold,
             letterSpacing = 0.5.sp,
-            maxLines = 1
+            maxLines = 1,
+            softWrap = false,
+            autoSize = TextAutoSize.StepBased(minFontSize = LABEL_MIN_SIZE.sp, maxFontSize = LABEL_SIZE.sp)
         )
     }
 }
+
+private const val LABEL_SIZE = 10
+private const val LABEL_MIN_SIZE = 6

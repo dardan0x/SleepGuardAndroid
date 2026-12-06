@@ -4,7 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,7 +23,7 @@ internal fun SaveButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     val palette = SleepGuardTheme.palette
     Box(
         modifier.fillMaxWidth()
-            .height(56.dp)
+            .heightIn(min = 56.dp)
             .background(palette.bgCard, CircleShape)
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center

@@ -54,4 +54,17 @@ class BriefingTextTest {
             insightLine(BriefingInsight.GoalShortfall(5, 0, 180, 8))
         )
     }
+
+    @Test
+    fun `a stat's icon is iOS's for its label, a chart for the comparisons`() {
+        assertEquals(R.drawable.ic_briefing_stat_sleep, icon(BriefingStat.Label.SLEEP))
+        assertEquals(R.drawable.ic_briefing_stat_snoring, icon(BriefingStat.Label.SNORING))
+        assertEquals(R.drawable.ic_briefing_stat_score, icon(BriefingStat.Label.SCORE))
+        listOf(
+            BriefingStat.Label.LAST_NIGHT,
+            BriefingStat.Label.LAST_TIME,
+            BriefingStat.Label.WEEKLY_AVERAGE,
+            BriefingStat.Label.TREND
+        ).forEach { assertEquals(R.drawable.ic_briefing_stat_chart, icon(it), "$it") }
+    }
 }

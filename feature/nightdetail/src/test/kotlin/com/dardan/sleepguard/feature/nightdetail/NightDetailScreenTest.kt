@@ -3,6 +3,7 @@ package com.dardan.sleepguard.feature.nightdetail
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
@@ -23,6 +24,7 @@ import com.dardan.sleepguard.core.domain.rules.EventListRow
 import java.time.Instant
 import java.time.ZoneOffset
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -30,6 +32,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 class NightDetailScreenTest {
@@ -93,6 +97,27 @@ class NightDetailScreenTest {
     }
 
     @Test
+    @Config(qualifiers = "w411dp-h891dp")
+    fun `on a phone the stats sit beside the score`() {
+        show(loaded)
+        assertTrue(stats().top < ring().bottom)
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp")
+    fun `with the largest text the stats move under the score rather than squeeze beside it`() {
+        RuntimeEnvironment.setFontScale(2f)
+        show(loaded)
+        assertTrue(stats().top >= ring().bottom)
+    }
+
+    private fun ring() =
+        compose.onNode(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "81 out of 100"))
+            .getUnclippedBoundsInRoot()
+
+    private fun stats() = compose.onNodeWithText("8:00:00", useUnmergedTree = true).getUnclippedBoundsInRoot()
+
+    @Test
     fun `tapping an event plays it`() {
         show(loaded)
         val snoring = "Snoring, 11:30\u202FPM, 2:30"
@@ -106,6 +131,7 @@ class NightDetailScreenTest {
     fun `choosing a filter asks for it`() {
         show(loaded)
 
+        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Sleep Talking"))
         compose.onNodeWithText("Sleep Talking").performClick()
 
         assertEquals(listOf(EventFilter.SLEEP_TALKING), filters)

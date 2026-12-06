@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -128,7 +128,7 @@ private fun PlayButton(isPlaying: Boolean, onClick: () -> Unit) {
     val palette = SleepGuardTheme.palette
     Row(
         Modifier.width(140.dp)
-            .height(44.dp)
+            .heightIn(min = 48.dp)
             .border(1.5.dp, palette.accent, RoundedCornerShape(22.dp))
             .clickable(role = Role.Button, onClick = onClick),
         horizontalArrangement = Arrangement.Center,

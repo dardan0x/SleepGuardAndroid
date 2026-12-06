@@ -1,19 +1,22 @@
 package com.dardan.sleepguard.core.designsystem
 
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 
 private val LocalPalette = staticCompositionLocalOf { SleepGuardPalette }
 
 /**
  * The brand's theme: a dark Material theme built from [palette], with the
- * palette itself available to components as [SleepGuardTheme.palette].
+ * palette itself available to components as [SleepGuardTheme.palette], and text whose line height
+ * follows its size.
  */
 @Composable
 public fun SleepGuardTheme(palette: Palette, content: @Composable () -> Unit) {
@@ -31,7 +34,16 @@ public fun SleepGuardTheme(palette: Palette, content: @Composable () -> Unit) {
         outline = palette.border
     )
     CompositionLocalProvider(LocalPalette provides palette) {
-        MaterialTheme(colorScheme = colors, content = content)
+        MaterialTheme(colorScheme = colors) {
+            // Text sets its own size; Material's body style would keep a 24 sp line whatever that size,
+            // loose under small text and overlapping when large text wraps. The font's own line height
+            // follows the size, as on iOS.
+            // Provided, not merged: merging keeps a line height the new style leaves unspecified.
+            CompositionLocalProvider(
+                LocalTextStyle provides LocalTextStyle.current.copy(lineHeight = TextUnit.Unspecified),
+                content = content
+            )
+        }
     }
 }
 

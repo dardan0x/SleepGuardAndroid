@@ -3,6 +3,7 @@ package com.dardan.sleepguard.core.designsystem
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -28,11 +29,18 @@ import androidx.compose.ui.unit.sp
 
 private const val DAYS_IN_WEEK = 7
 
-/** Month title with previous and next, and Today when [onToday] is given. */
+/**
+ * Month title with previous and next, and Today when [onToday] is given. With large text, the
+ * buttons move under the title rather than break a word of it.
+ */
 @Composable
 public fun MonthHeader(title: String, onPrevious: () -> Unit, onNext: () -> Unit, onToday: (() -> Unit)? = null) {
     val palette = SleepGuardTheme.palette
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    FlowRow(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+        itemVerticalAlignment = Alignment.CenterVertically
+    ) {
         Text(
             title,
             color = palette.textPrimary,
@@ -40,9 +48,11 @@ public fun MonthHeader(title: String, onPrevious: () -> Unit, onNext: () -> Unit
             fontWeight = FontWeight.Bold,
             modifier = Modifier.weight(1f).semantics { heading() }
         )
-        if (onToday != null) TextButton(onClick = onToday) { Text(stringResource(R.string.designsystem_today)) }
-        ArrowButton("‹", stringResource(R.string.designsystem_previous_month), onPrevious)
-        ArrowButton("›", stringResource(R.string.designsystem_next_month), onNext)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (onToday != null) TextButton(onClick = onToday) { Text(stringResource(R.string.designsystem_today)) }
+            ArrowButton("‹", stringResource(R.string.designsystem_previous_month), onPrevious)
+            ArrowButton("›", stringResource(R.string.designsystem_next_month), onNext)
+        }
     }
 }
 
