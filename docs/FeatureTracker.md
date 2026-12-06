@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F16 — Polish pass |
-| Task | — (F16 done) |
-| Branch | `feature/f16-polish` (pushed) |
-| Step | `awaiting-github-merge` |
-| Next action | Owner merges `feature/f16-polish` into `main` on GitHub; then choose the next feature |
+| Feature | F17 — Remote config |
+| Task | F17-T1 — Remote config and the Learn tab |
+| Branch | `feature/f17/t1-remote-config` (local, off `feature/f17-remote-config`) |
+| Step | `building` |
+| Next action | Write the ADR, then the port, fake and contract, iOS's decoding, the Firebase adapter, and the Learn tab from `feature_learn` |
 
 ---
 
@@ -24,19 +24,19 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 17 |
+| Features (tracked) | 18 |
 | Done | 17 |
-| In Progress | 0 |
+| In Progress | 1 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 28 |
+| Total Tasks | 32 |
 | Tasks Done | 28 |
-| Tasks In Progress | 0 |
+| Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 0 |
+| Tasks Backlog | 3 |
 | — | — |
-| **Progress** | **100%** |
+| **Progress** | **88%** |
 
 
 ## Features
@@ -60,6 +60,7 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
 | F15 | Learn, morning briefing, report and sharing | P1 | Done | 4/4 | ██████████ 100% | [tracker](trackers/f15-learn-briefing-report.md) |
 | F16 | Polish pass | P2 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f16-polish.md) |
+| F17 | Remote config | P1 | In Progress | 0/4 | ░░░░░░░░░░ 0% | [tracker](trackers/f17-remote-config.md) |
 
 ## Activity Log
 
@@ -67,6 +68,9 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-06 | F17-T1 | Started | Branch `feature/f17/t1-remote-config` |
+| 2026-12-06 | F17 | Started | Feature branch `feature/f17-remote-config`; owner: Firebase Remote Config as iOS (same keys), both brands, all four parameter groups, flags gate what iOS gates today, a debug screen, build before the Firebase files exist; four tasks |
+| 2026-12-06 | F16 | Merged | Pull request #17 |
 | 2026-12-06 | F16-T1 | Completed | Every screen at font scale 2.0 and 360 × 640 dp, both brands: 16 layout faults fixed (theme line height, score ring, tab bar, week strip, Calendar, night detail, prestart, bedside clock, Settings value rows, 48 dp targets, briefing stat card) and the picker's deleted-recording bug; layout tests under native graphics, each failing before its fix; `assemble check` green (792 tests). No full TalkBack walk on a device. F16 done, waiting for the GitHub merge |
 | 2026-12-06 | F16-T1 | Started | Branch `feature/f16/t1-audit` |
 | 2026-12-06 | F16 | Started | Feature branch `feature/f16-polish`; owner chose a polish pass: large text, small screen, TalkBack, cosmetic faults; one task |
@@ -144,6 +148,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
+| F17-T1 | F17 | 2026-12-06 | AI |
 
 ## Blocked
 
@@ -156,6 +161,9 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
+| F17-T2 | F17 | P1 | After F17-T1 |
+| F17-T3 | F17 | P1 | After F17-T1 |
+| F17-T4 | F17 | P1 | After F17-T1 |
 
 ## Completed (last 10)
 
