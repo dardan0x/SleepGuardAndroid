@@ -15,12 +15,20 @@ import com.dardan.sleepguard.core.domain.config.AppConfig
 import com.dardan.sleepguard.core.domain.config.AppTab
 import com.dardan.sleepguard.core.domain.config.LearnTab
 import com.dardan.sleepguard.core.domain.config.TabSetting
+import com.dardan.sleepguard.core.domain.config.UpdateGate
 import com.dardan.sleepguard.core.testing.FakeAppConfigSource
+import com.dardan.sleepguard.core.testing.Sample
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** The tab bar and the Learn tab follow remote config (ADR 0017), on in-memory ports. */
@@ -30,8 +38,8 @@ class RemoteConfigActivityTest {
     @get:Rule
     val compose = createEmptyComposeRule()
 
-    private val config = ApplicationProvider.getApplicationContext<TestApplication>().graph.infrastructure.config
-        as FakeAppConfigSource
+    private val graph = ApplicationProvider.getApplicationContext<TestApplication>().graph
+    private val config = graph.infrastructure.config as FakeAppConfigSource
 
     private fun tab(label: String): SemanticsNodeInteraction = compose.onNode(hasText(label) and isSelectable())
 
@@ -81,5 +89,57 @@ class RemoteConfigActivityTest {
             tab("Learn").assertDoesNotExist()
             tab("Statistics").assertIsSelected()
         }
+    }
+
+    private fun gate(minimum: String, recommended: String) {
+        config.current.value = config.current.value.copy(updateGate = UpdateGate(minimum, recommended))
+    }
+
+    @Test
+    fun `a required update covers the app, Update Now opens the store, and Back leaves`() {
+        gate(minimum = "99.0.0", recommended = "99.0.0")
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            compose.onNodeWithText("Update Required").assertIsDisplayed()
+            compose.onNodeWithText("Not Now").assertDoesNotExist()
+
+            compose.onNodeWithText("Update Now").performClick()
+            scenario.onActivity { activity ->
+                val opened = assertNotNull(shadowOf(activity).nextStartedActivity)
+                assertEquals("market://details?id=${activity.packageName}", opened.dataString)
+            }
+
+            scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            scenario.onActivity { assertTrue(it.isFinishing) }
+        }
+    }
+
+    @Test
+    fun `a recommended update can be put off, and stays off for that version`() {
+        gate(minimum = "0.0.0", recommended = "99.0.0")
+        ActivityScenario.launch(MainActivity::class.java).use {
+            compose.onNodeWithText("Update Available").assertIsDisplayed()
+            compose.onNodeWithText("Not Now").performClick()
+            compose.onNodeWithText("Update Available").assertDoesNotExist()
+            tab("Statistics").assertIsSelected()
+        }
+        assertEquals(
+            "99.0.0",
+            runBlocking {
+                graph.infrastructure.preferences.observe().first()
+            }.lastSoftUpdatePromptVersion
+        )
+    }
+
+    @Test
+    fun `the gate never covers a night under way, and shows when it is over`() {
+        gate(minimum = "99.0.0", recommended = "99.0.0")
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup()
+        graph.nightRecorder.recovered(Sample.night(hours = 7.5))
+        compose.onNodeWithText("You slept 7h 30 mins").assertIsDisplayed()
+        compose.onNodeWithText("Update Required").assertDoesNotExist()
+
+        graph.nightRecorder.finish()
+        compose.onNodeWithText("Update Required").assertIsDisplayed()
+        activity.pause().stop().destroy()
     }
 }

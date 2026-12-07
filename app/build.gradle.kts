@@ -71,6 +71,7 @@ dependencies {
     implementation(projects.feature.profile)
     implementation(projects.feature.briefing)
     implementation(projects.feature.learn)
+    implementation(projects.feature.update)
     implementation(projects.feature.onboarding)
 
     implementation(libs.androidx.core.ktx)

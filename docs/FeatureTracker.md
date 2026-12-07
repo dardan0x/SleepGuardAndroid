@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F17 — Remote config |
-| Task | F17-T3 — Update gate |
-| Branch | `feature/f17/t3-update-gate` (local, off `feature/f17-remote-config`) |
+| Task | F17-T4 — Debug Config screen |
+| Branch | `feature/f17/t4-debug-config` (local, off `feature/f17-remote-config`) |
 | Step | `building` |
-| Next action | Read iOS's update gate (version comparison, hard screen, soft prompt once per recommended version); port its rule and tests, then the screens |
+| Next action | Build F17-T4: debug-only Config screen (overrides for flags, tabs, Learn and, for checking the gate, the update thresholds), then verify and hand over |
 
 ---
 
@@ -31,12 +31,12 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 32 |
-| Tasks Done | 30 |
+| Tasks Done | 31 |
 | Tasks In Progress | 1 |
 | Tasks Blocked | 0 |
-| Tasks Backlog | 1 |
+| Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **94%** |
+| **Progress** | **97%** |
 
 
 ## Features
@@ -60,7 +60,7 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
 | F15 | Learn, morning briefing, report and sharing | P1 | Done | 4/4 | ██████████ 100% | [tracker](trackers/f15-learn-briefing-report.md) |
 | F16 | Polish pass | P2 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f16-polish.md) |
-| F17 | Remote config | P1 | In Progress | 2/4 | █████░░░░░ 50% | [tracker](trackers/f17-remote-config.md) |
+| F17 | Remote config | P1 | In Progress | 3/4 | ████████░░ 75% | [tracker](trackers/f17-remote-config.md) |
 
 ## Activity Log
 
@@ -68,6 +68,8 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-07 | F17-T4 | Started | Branch `feature/f17/t4-debug-config` |
+| 2026-12-07 | F17-T3 | Completed | iOS's version comparison in the domain (tested; iOS has none); `:feature:update`: required screen and recommended prompt with iOS's text, Not Now once per version (`lastSoftUpdatePromptVersion`); Update Now opens the Play Store page; never over a night; `assemble check` green (867 tests); emulator: no gate at the project's 0.0.0 thresholds |
 | 2026-12-07 | F17-T3 | Started | Branch `feature/f17/t3-update-gate` |
 | 2026-12-07 | F17-T2 | Completed | `heldWhile` freezes remote config through a night (iOS's `holdRemoteUpdates`); `sleepBriefing` off hides the briefing and its Settings switch; `notifications` off drops onboarding's Notifications page; other flags read only (owner's scope, although iOS gates seven); `assemble check` green (842 tests); emulator: SleepGuard with the project's flags, nothing hidden |
 | 2026-12-07 | F17-T2 | Started | Branch `feature/f17/t2-feature-flags` |
@@ -152,7 +154,7 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F17-T3 | F17 | 2026-12-07 | AI |
+| F17-T4 | F17 | 2026-12-07 | AI |
 
 ## Blocked
 
@@ -165,12 +167,12 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Priority | Why Ready |
 |------|---------|----------|-----------|
-| F17-T4 | F17 | P1 | F17-T1 done |
 
 ## Completed (last 10)
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F17-T3 | Update gate | 2026-12-07 | 1 sitting |
 | F17-T2 | Feature flags, held through a night | 2026-12-07 | 1 sitting |
 | F17-T1 | Remote config and the Learn tab | 2026-12-07 | 2 sittings |
 | F16-T1 | Layout and accessibility audit, with fixes | 2026-12-06 | 1 sitting |

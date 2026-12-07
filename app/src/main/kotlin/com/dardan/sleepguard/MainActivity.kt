@@ -110,6 +110,7 @@ class MainActivity : ComponentActivity() {
                 } else {
                     Tabs(graph, stacks, navigator, learnUrl = config?.learn?.url)
                 }
+                if (idle) UpdateGate(graph)
             }
         }
     }

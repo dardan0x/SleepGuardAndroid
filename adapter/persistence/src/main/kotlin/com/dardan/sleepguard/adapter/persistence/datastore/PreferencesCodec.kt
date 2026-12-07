@@ -39,6 +39,9 @@ internal object PreferencesCodec {
     /** iOS keeps a `Date`; here, milliseconds since 1970 under the same key. */
     val LAST_BRIEFING_SHOWN = longPreferencesKey("lastBriefingShownDate")
 
+    /** iOS's `UpdateGateView` keeps it in `@AppStorage`, under this key. */
+    val LAST_SOFT_UPDATE_PROMPT_VERSION = stringPreferencesKey("lastSoftUpdatePromptVersion")
+
     private val fallback = SleepPreferences()
 
     fun read(stored: Preferences): SleepPreferences = SleepPreferences(
@@ -58,7 +61,8 @@ internal object PreferencesCodec {
         hasCompletedProfile = stored[HAS_COMPLETED_PROFILE] ?: fallback.hasCompletedProfile,
         profilePromptDismissCount = stored[PROFILE_PROMPT_DISMISS_COUNT] ?: fallback.profilePromptDismissCount,
         briefingEnabled = stored[BRIEFING_ENABLED] ?: fallback.briefingEnabled,
-        lastBriefingShown = stored[LAST_BRIEFING_SHOWN]?.let(Instant::ofEpochMilli)
+        lastBriefingShown = stored[LAST_BRIEFING_SHOWN]?.let(Instant::ofEpochMilli),
+        lastSoftUpdatePromptVersion = stored[LAST_SOFT_UPDATE_PROMPT_VERSION]
     )
 
     fun write(preferences: SleepPreferences, into: MutablePreferences) {
@@ -79,6 +83,12 @@ internal object PreferencesCodec {
         into[BRIEFING_ENABLED] = preferences.briefingEnabled
         val shown = preferences.lastBriefingShown
         if (shown == null) into.remove(LAST_BRIEFING_SHOWN) else into[LAST_BRIEFING_SHOWN] = shown.toEpochMilli()
+        val putOff = preferences.lastSoftUpdatePromptVersion
+        if (putOff == null) {
+            into.remove(LAST_SOFT_UPDATE_PROMPT_VERSION)
+        } else {
+            into[LAST_SOFT_UPDATE_PROMPT_VERSION] = putOff
+        }
     }
 
     /** A stored number that isn't positive reads as the default, as on iOS. */
