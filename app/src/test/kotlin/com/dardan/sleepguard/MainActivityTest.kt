@@ -87,11 +87,10 @@ class MainActivityTest {
     }
 
     @Test
-    fun `the Learn tab, without a page, shows iOS's empty state`() {
+    fun `the Learn tab is hidden until remote config shows it`() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            tab("Learn").performClick()
-            title("Learn").assertIsDisplayed()
-            compose.onNodeWithText("No content available.").assertIsDisplayed()
+            tab("Settings").assertIsDisplayed()
+            tab("Learn").assertDoesNotExist()
         }
     }
 

@@ -23,6 +23,7 @@ import com.dardan.sleepguard.core.designsystem.MessageAction
 import com.dardan.sleepguard.core.designsystem.MessageState
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
+import com.dardan.sleepguard.core.designsystem.StartRecordingButton
 
 /** Where the dashboard leads. The app maps each to navigation. */
 internal class StatisticsActions(
@@ -36,7 +37,8 @@ internal class StatisticsActions(
 
 /**
  * The Statistics tab: its title with Calendar, then the profile prompt when due and the
- * dashboard, or its loading and empty states. The empty state starts the first recording.
+ * dashboard with Start Recording pinned below it, or its loading and empty states. The empty
+ * state starts the first recording.
  */
 @Composable
 internal fun StatisticsScreen(state: StatisticsUiState, actions: StatisticsActions) {
@@ -65,14 +67,22 @@ internal fun StatisticsScreen(state: StatisticsUiState, actions: StatisticsActio
                 action = MessageAction(stringResource(R.string.statistics_start_recording), actions.onStartRecording)
             )
 
-            is StatisticsUiState.Loaded -> Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = Spacing.l, vertical = Spacing.s + Spacing.xs / 2),
-                verticalArrangement = Arrangement.spacedBy(Spacing.m)
-            ) {
-                if (state.showsProfilePrompt) ProfilePromptCard(actions.onOpenProfile, actions.onProfilePromptDismissed)
-                DashboardContent(state, actions)
+            is StatisticsUiState.Loaded -> {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = Spacing.l, vertical = Spacing.s + Spacing.xs / 2),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.m)
+                ) {
+                    if (state.showsProfilePrompt) {
+                        ProfilePromptCard(actions.onOpenProfile, actions.onProfilePromptDismissed)
+                    }
+                    DashboardContent(state, actions)
+                }
+                Box(Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s)) {
+                    StartRecordingButton(stringResource(R.string.statistics_start_recording), actions.onStartRecording)
+                }
             }
         }
     }

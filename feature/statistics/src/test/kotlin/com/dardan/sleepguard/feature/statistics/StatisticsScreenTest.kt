@@ -80,12 +80,21 @@ class StatisticsScreenTest {
     }
 
     @Test
+    fun `with nights, Start Recording stays in view below the dashboard`() {
+        show(loaded(1, 2, 3))
+
+        compose.onNodeWithText("See all").performScrollTo()
+        compose.onNodeWithText("Start Recording").assertIsDisplayed().performClick()
+        assertEquals(listOf("start"), asked)
+    }
+
+    @Test
     fun `the latest night reads as last night, with its date, times and stats`() {
         show(loaded(1, 3))
 
         compose.onNodeWithText("LAST NIGHT").assertIsDisplayed()
         // Android 16 writes a narrow no-break space (U+202F) before AM and PM.
-        compose.onNodeWithText("Dec 2 · 11:10\u202FPM – 6:45\u202FAM").assertIsDisplayed()
+        compose.onNodeWithText("Dec 2 · 11:10\u202FPM – 6:45\u202FAM").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("7:35:00").assertExists() // duration, in the stats grid
         compose.onNode(
             hasContentDescription("Sleep score") and

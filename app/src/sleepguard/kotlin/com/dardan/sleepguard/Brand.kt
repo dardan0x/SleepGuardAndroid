@@ -15,6 +15,6 @@ object Brand {
             requestAccess = HealthAdapters.requestAccess
         ),
         interrupter = { MelodyAdapters(it, Dispatchers.Main, Dispatchers.IO).sounds },
-        learn = LearnTab(isVisible = true, url = null)
+        learn = LearnTab(isVisible = false, url = null)
     )
 }

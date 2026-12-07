@@ -18,6 +18,6 @@ object Brand {
         ),
         health = null,
         interrupter = null,
-        learn = LearnTab(isVisible = true, url = null)
+        learn = LearnTab(isVisible = false, url = null)
     )
 }

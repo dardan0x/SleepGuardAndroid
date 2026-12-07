@@ -58,7 +58,7 @@ private fun RecordingActionButton(
     )
 }
 
-/** Start a night: the recording dot pulses beside [label]. On the prestart and the onboarding's last page. */
+/** Start a night: the recording dot pulses beside [label]. On the dashboard, prestart and onboarding. */
 @Composable
 public fun StartRecordingButton(label: String, onClick: () -> Unit) {
     val palette = SleepGuardTheme.palette

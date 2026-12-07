@@ -79,7 +79,21 @@ class RemoteConfigActivityTest {
     }
 
     @Test
+    fun `the Learn tab shows before Settings, and without a page has iOS's empty state`() {
+        config.current.value = AppConfig.defaults(LearnTab(isVisible = true, url = null))
+        ActivityScenario.launch(MainActivity::class.java).use {
+            val learn = tab("Learn").getUnclippedBoundsInRoot().left
+            assertTrue(tab("Sessions").getUnclippedBoundsInRoot().left < learn)
+            assertTrue(learn < tab("Settings").getUnclippedBoundsInRoot().left)
+
+            tab("Learn").performClick()
+            compose.onNodeWithText("No content available.").assertIsDisplayed()
+        }
+    }
+
+    @Test
     fun `a value that hides the tab showing moves to the first tab`() {
+        config.current.value = AppConfig.defaults(LearnTab(isVisible = true, url = null))
         ActivityScenario.launch(MainActivity::class.java).use {
             tab("Learn").performClick()
             tab("Learn").assertIsSelected()
