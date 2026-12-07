@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- iOS's SleepStrings (update.*); the app's name is the brand's. -->
+<resources>
+    <string name="update_hard_title">Update Required</string>
+    <string name="update_hard_body">This version is no longer supported. Please update to keep using %1$s.</string>
+    <string name="update_soft_title">Update Available</string>
+    <string name="update_soft_body">A new version of %1$s is available with improvements and fixes.</string>
+    <string name="update_action_update">Update Now</string>
+    <string name="update_action_later">Not Now</string>
+</resources>

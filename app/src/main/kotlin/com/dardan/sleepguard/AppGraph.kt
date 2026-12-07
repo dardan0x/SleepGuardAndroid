@@ -34,6 +34,7 @@ import com.dardan.sleepguard.feature.statistics.CalendarViewModel
 import com.dardan.sleepguard.feature.statistics.LastSevenNightsViewModel
 import com.dardan.sleepguard.feature.statistics.StatisticsViewModel
 import com.dardan.sleepguard.feature.statistics.TrendsViewModel
+import com.dardan.sleepguard.feature.update.UpdateGateViewModel
 import com.dardan.sleepguard.platform.NightPermissions
 import java.time.Clock
 import kotlin.random.Random
@@ -165,6 +166,10 @@ class AppGraph(
         infrastructure.preferences,
         infrastructure.health
     )
+
+    /** The update gate, against this build's version. */
+    fun updateGateViewModel(): UpdateGateViewModel =
+        UpdateGateViewModel(config, infrastructure.preferences, BuildConfig.VERSION_NAME)
 
     fun prestartViewModel(): PrestartViewModel =
         PrestartViewModel(infrastructure.isCharging, infrastructure.preferences, infrastructure.sounds)

@@ -38,6 +38,7 @@ class AppGraphTest {
         assertNotNull(graph.profileEditorViewModel())
         assertNotNull(graph.briefingViewModel())
         assertNotNull(graph.onboardingViewModel(config))
+        assertNotNull(graph.updateGateViewModel())
         assertNotNull(graph.prestartViewModel())
         graph.infrastructure.sounds?.let { assertNotNull(graph.recordMelodyViewModel(it)) }
         assertNotNull(graph.countdownViewModel())

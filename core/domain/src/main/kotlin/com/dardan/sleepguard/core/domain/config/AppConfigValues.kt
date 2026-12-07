@@ -32,8 +32,40 @@ public data class LearnTab(val isVisible: Boolean, val url: String?, val order: 
  * goes no further; below [recommendedVersion] it suggests one. Dot-separated numbers.
  */
 public data class UpdateGate(val minimumVersion: String, val recommendedVersion: String) {
+    /** What the gate says to the app at [version] (iOS's `UpdateGateView.state`). */
+    public fun status(version: String): UpdateStatus = when {
+        isLower(version, minimumVersion) -> UpdateStatus.REQUIRED
+        isLower(version, recommendedVersion) -> UpdateStatus.RECOMMENDED
+        else -> UpdateStatus.CURRENT
+    }
+
     public companion object {
         /** No gate: 0.0.0 is below every shipped version. */
         public val NONE: UpdateGate = UpdateGate("0.0.0", "0.0.0")
     }
+}
+
+/** Where the running version stands against an [UpdateGate]. */
+public enum class UpdateStatus {
+    /** At or above both thresholds: nothing to show. */
+    CURRENT,
+
+    /** Below the recommended version: a prompt the user can put off. */
+    RECOMMENDED,
+
+    /** Below the minimum version: the app goes no further until updated. */
+    REQUIRED
+}
+
+/**
+ * iOS's `isVersionLower(than:)`: dot-separated numbers compared in order, a missing part as 0
+ * ("1.4" equals "1.4.0") and a part that isn't a number as 0.
+ */
+internal fun isLower(version: String, than: String): Boolean {
+    val left = version.split('.').map { it.toIntOrNull() ?: 0 }
+    val right = than.split('.').map { it.toIntOrNull() ?: 0 }
+    val difference = (0 until maxOf(left.size, right.size))
+        .map { left.getOrElse(it) { 0 } compareTo right.getOrElse(it) { 0 } }
+        .firstOrNull { it != 0 }
+    return difference != null && difference < 0
 }

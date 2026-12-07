@@ -22,8 +22,8 @@ Firebase Remote Config, with iOS's keys and schema (`feature_flags`, `tabs`, `fe
 |----|------|------|--------|------------|--------|---------|-----------|
 | F17-T1 | Remote config and the Learn tab | Data + UI | Done | F16 | :core:domain, :core:testing, :adapter:remoteconfig, :app, :feature:learn | 2026-12-06 | 2026-12-07 |
 | F17-T2 | Feature flags, held through a night | UI | Done | F17-T1 | :core:domain, :app, :feature:briefing, :feature:settings | 2026-12-07 | 2026-12-07 |
-| F17-T3 | Update gate | UI | In Progress | F17-T1 | :core:domain, :app, new feature | — | — |
-| F17-T4 | Debug Config screen (debug builds) | UI | Backlog | F17-T1 | :app, new feature | — | — |
+| F17-T3 | Update gate | UI | Done | F17-T1 | :core:domain, :adapter:persistence, :feature:update, :app | 2026-12-07 | 2026-12-07 |
+| F17-T4 | Debug Config screen (debug builds) | UI | In Progress | F17-T1 | :app, new feature | — | — |
 
 ## Task Details
 
@@ -81,10 +81,26 @@ Firebase Remote Config, with iOS's keys and schema (`feature_flags`, `tabs`, `fe
 
 ### F17-T3 — Update gate
 
+| Field | Value |
+|-------|-------|
+| Arch Ref | `docs/architecture/presentation-layer.md`, `android-platform-integration.md` |
+| Status | Done |
+| Started | 2026-12-07 |
+| Completed | 2026-12-07 |
+
 **Acceptance Criteria:**
-- [ ] SleepCore's version comparison ported with its tests
-- [ ] Below `minimum_version`: a blocking update screen; below `recommended_version`: a dismissible prompt, once per recommended version
-- [ ] Never over a night under way
+- [x] iOS's version comparison ported, with tests written for it (it lives in iOS's `UpdateGateView`, not SleepCore, and iOS has none)
+- [x] Below `minimum_version`: a blocking update screen; below `recommended_version`: a dismissible prompt, once per recommended version (iOS's key, `lastSoftUpdatePromptVersion`)
+- [x] Never over a night under way
+- [x] Every brand variant assembles; `./gradlew check` green; emulator checked (the project's thresholds are 0.0.0, so no gate shows; the gate itself is seen only in Robolectric tests until F17-T4's debug screen can set one)
+
+**Prompt Used:**
+"go on for t2" then "continue" → built and verified; owner: "go on" (2026-12-07).
+
+**Notes:**
+- New module `:feature:update` (iOS's `UpdateGateView`, its strings from SleepStrings); Update Now opens the Play Store page, or its web page without the Play Store.
+- Back: Not Now on a recommended update; leaves the app on a required one (iOS has no Back).
+- Android's version is `0.1.0`: a `minimum_version` set for iOS would block it; give the two keys an Android condition in the console (told to the owner in F17-T1).
 
 ### F17-T4 — Debug Config screen
 

@@ -11,9 +11,8 @@ import com.dardan.sleepguard.R
 import com.dardan.sleepguard.core.designsystem.Palette
 
 /**
- * Opens the brand's Learn page in a Custom Tab, its bar in the brand's background. The browser
- * fetches the page, so the app itself needs no `INTERNET` permission. A phone with no browser
- * at all says so instead of opening nothing.
+ * Opens the Learn page in a Custom Tab, its bar in the brand's background; the browser fetches
+ * the page. A phone with no browser at all says so instead of opening nothing.
  */
 fun Activity.openLearnPage(url: String, palette: Palette) {
     val bar = CustomTabColorSchemeParams.Builder().setToolbarColor(palette.bgPrimary.toArgb()).build()
