@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room3.Room
 import androidx.sqlite.driver.AndroidSQLiteDriver
+import com.dardan.sleepguard.adapter.persistence.datastore.DataStoreConfigOverrideStore
 import com.dardan.sleepguard.adapter.persistence.datastore.DataStorePreferencesStore
 import com.dardan.sleepguard.adapter.persistence.datastore.DataStoreProfileStore
 import com.dardan.sleepguard.adapter.persistence.files.FileCheckpointStore
@@ -13,6 +14,7 @@ import com.dardan.sleepguard.adapter.persistence.files.FileLifestyleLogStore
 import com.dardan.sleepguard.adapter.persistence.room.NightDatabase
 import com.dardan.sleepguard.adapter.persistence.room.RoomNightRepository
 import com.dardan.sleepguard.core.domain.port.ClipFileStore
+import com.dardan.sleepguard.core.domain.port.ConfigOverrideStore
 import com.dardan.sleepguard.core.domain.port.LifestyleLogStore
 import com.dardan.sleepguard.core.domain.port.NightRepository
 import com.dardan.sleepguard.core.domain.port.PreferencesStore
@@ -63,6 +65,11 @@ public class PersistenceAdapters(context: Context, private val ioDispatcher: Cor
         FileLifestyleLogStore(File(appContext.noBackupFilesDir, LIFESTYLE_LOG_FILE), ioDispatcher)
     }
 
+    /** The Debug Config screen's overrides; only debug builds use them. */
+    public val configOverrides: ConfigOverrideStore by lazy {
+        DataStoreConfigOverrideStore(dataStore(CONFIG_OVERRIDES_FILE))
+    }
+
     private fun dataStore(name: String) =
         PreferenceDataStoreFactory.create(scope = CoroutineScope(SupervisorJob() + ioDispatcher)) {
             appContext.preferencesDataStoreFile(name)
@@ -78,6 +85,9 @@ public class PersistenceAdapters(context: Context, private val ioDispatcher: Cor
 
         /** `files/datastore/profile.preferences_pb`, excluded by this module's backup rules (`res/xml/`). */
         const val PROFILE_FILE = "profile"
+
+        /** `files/datastore/config-overrides.preferences_pb`. */
+        const val CONFIG_OVERRIDES_FILE = "config-overrides"
 
         /**
          * App-private, and excluded from cloud backup and device transfer by this

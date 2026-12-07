@@ -38,11 +38,12 @@ SleepGuard as a native Android app: the same product as on iOS, designed for And
 | F14 | Snore Interrupter | Done | Melody on snoring, capture paused while it plays; a brand capability ([tracker](trackers/f14-snore-interrupter.md)) |
 | F15 | Learn, morning briefing, report and sharing | Done | PDF report and clip sharing, profile, morning briefing, Learn in a Custom Tab; both brands ([tracker](trackers/f15-learn-briefing-report.md)) |
 | F16 | Polish pass | Done | Every screen in both brands at the largest text size and on a 360 × 640 dp screen; 48 dp touch targets; the briefing's compact stat card ([tracker](trackers/f16-polish.md)) |
+| F17 | Remote config | Done | Firebase Remote Config with iOS's keys (SleepGuard registered; Lite on built-in values): Learn tab, tabs, two feature flags, update gate, a debug screen; the first feature to use the network ([tracker](trackers/f17-remote-config.md)) |
 
 ## Dependencies between features
 
 ```
-F0 → F1 (approval) → F2 → F3 → F4 → F5 → F6 → F7 → F8 … F15 → F16
+F0 → F1 (approval) → F2 → F3 → F4 → F5 → F6 → F7 → F8 … F15 → F16 → F17
                                                  F9 → F10, F14
                                                  F11 → F12, F14
 ```
@@ -53,4 +54,4 @@ Before the owner switched this project to the task-by-task process (2026-12-02),
 
 ## Out of scope (until decided otherwise)
 
-Wear OS, widgets, cloud sync, analytics, Firebase. Sharing Kotlin code with iOS (Kotlin Multiplatform) is discussed in F1 as an alternative, not planned.
+Wear OS, widgets, cloud sync, analytics, Firebase beyond Remote Config (F17, ADR 0017). Sharing Kotlin code with iOS (Kotlin Multiplatform) is discussed in F1 as an alternative, not planned.

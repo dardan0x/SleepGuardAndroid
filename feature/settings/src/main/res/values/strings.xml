@@ -46,6 +46,8 @@
     <string name="settings_save_failed_title">Couldn\'t Save Setting</string>
     <string name="settings_save_failed_message">The setting couldn\'t be saved. Please try again.</string>
     <string name="settings_version">Version</string>
+    <!-- Debug builds only, as on iOS (not localized there either). -->
+    <string name="settings_debug_config" translatable="false">Debug Config</string>
     <string name="settings_action_delete_all">Delete All</string>
     <string name="settings_action_cancel">Cancel</string>
     <string name="settings_action_delete">Delete</string>

@@ -1,5 +1,7 @@
 package com.dardan.sleepguard.feature.settings
 
+import com.dardan.sleepguard.core.domain.config.AppConfig
+import com.dardan.sleepguard.core.domain.config.FeatureFlag
 import com.dardan.sleepguard.core.domain.detection.DetectionSensitivity
 import com.dardan.sleepguard.core.domain.model.NightId
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
@@ -19,6 +21,7 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.toJavaDuration
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -39,10 +42,11 @@ class SettingsViewModelTest {
     private val preferences = FakePreferencesStore()
     private val nights = FakeNightRepository(listOf(first, second))
     private val clips = FakeClipFileStore()
+    private val config = MutableStateFlow(AppConfig.defaults(learn = null))
 
     // Lazy: built inside the test, after the rule has replaced Dispatchers.Main.
     private val viewModel by lazy {
-        SettingsViewModel(preferences, nights, DeleteNightsUseCase(nights, clips), health = null)
+        SettingsViewModel(preferences, nights, DeleteNightsUseCase(nights, clips), health = null, config)
     }
 
     /** Collects the state for the test's length, as the screen would. */
@@ -55,6 +59,14 @@ class SettingsViewModelTest {
     @Test
     fun `starts loading`() {
         assertEquals(SettingsUiState(SettingsUiState.Content.Loading), viewModel.uiState.value)
+    }
+
+    @Test
+    fun `the briefing's switch follows remote config`() = runTest {
+        observe()
+        assertTrue(viewModel.uiState.value.hasBriefing)
+        config.value = config.value.copy(flags = mapOf(FeatureFlag.SLEEP_BRIEFING to false))
+        assertFalse(viewModel.uiState.value.hasBriefing)
     }
 
     @Test
@@ -185,7 +197,7 @@ class SettingsViewModelTest {
 
     private val health = FakeHealthStore()
     private val withHealth by lazy {
-        SettingsViewModel(preferences, nights, DeleteNightsUseCase(nights, clips), health)
+        SettingsViewModel(preferences, nights, DeleteNightsUseCase(nights, clips), health, config)
     }
 
     @Test

@@ -19,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
  * to the app, which opens the app's system settings or the battery-optimisation list;
  * [onOpenProfile] opens the profile editor.
  * [healthAccess] is Health Connect's screen asking for access (`null` in an app without it).
+ * [onOpenDebugConfig] opens Debug Config, in debug builds; `null` (release) shows no row for it.
  */
 @Composable
 public fun SettingsRoute(
@@ -27,7 +28,8 @@ public fun SettingsRoute(
     healthAccess: ActivityResultContract<Unit, Boolean>?,
     onOpenSystemSettings: () -> Unit,
     onOpenBatterySettings: () -> Unit,
-    onOpenProfile: () -> Unit
+    onOpenProfile: () -> Unit,
+    onOpenDebugConfig: (() -> Unit)? = null
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val requestHealth = healthAccess?.let { rememberLauncherForActivityResult(it, viewModel::onHealthAccessResult) }
@@ -63,7 +65,8 @@ public fun SettingsRoute(
             onBriefingChanged = viewModel::onBriefingChanged,
             onDeleteAllRequested = viewModel::onDeleteAllRequested,
             onAlertConfirmed = viewModel::onAlertConfirmed,
-            onAlertDismissed = viewModel::onAlertDismissed
+            onAlertDismissed = viewModel::onAlertDismissed,
+            onOpenDebugConfig = onOpenDebugConfig
         )
     )
 }

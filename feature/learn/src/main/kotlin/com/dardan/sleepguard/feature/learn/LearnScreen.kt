@@ -30,10 +30,10 @@ import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
 import com.dardan.sleepguard.core.designsystem.Spacing
 
 /**
- * The Learn tab (iOS's `LearnContent`): its title, then the brand's Learn page, or "No content
- * available." when the brand has no [url]. The page can't sit inside the tab without a web view
- * and the `INTERNET` permission, so Open Learn hands [url] to [onOpen], which the app opens in a
- * Custom Tab. No ViewModel: the screen shows one value fixed by the brand, and holds no state.
+ * The Learn tab (iOS's `LearnContent`): its title, then the Learn page, or "No content available."
+ * without a [url] (remote config's `feature_learn`). The page opens in a Custom Tab rather than a
+ * web view inside the tab, so Open Learn hands [url] to [onOpen]. No ViewModel: the screen shows
+ * one value the app passes in, and holds no state.
  */
 @Composable
 public fun LearnScreen(url: String?, onOpen: (String) -> Unit) {

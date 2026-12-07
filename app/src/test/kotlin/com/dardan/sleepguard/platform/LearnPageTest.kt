@@ -1,15 +1,12 @@
 package com.dardan.sleepguard.platform
 
-import android.Manifest
 import android.app.Activity
 import android.content.Intent
-import android.content.pm.PackageManager
 import androidx.browser.customtabs.CustomTabsIntent
 import com.dardan.sleepguard.TestApplication
 import com.dardan.sleepguard.core.designsystem.SleepGuardPalette
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -43,13 +40,5 @@ class LearnPageTest {
 
         assertNull(shadowOf(activity).nextStartedActivity)
         assertEquals("No browser is installed to open this page.", ShadowToast.getTextOfLatestToast())
-    }
-
-    @Test
-    fun `the app asks for no INTERNET permission`() {
-        val info = activity.packageManager.getPackageInfo(activity.packageName, PackageManager.GET_PERMISSIONS)
-        val requested = info.requestedPermissions.orEmpty()
-        assertTrue(Manifest.permission.RECORD_AUDIO in requested) // the merged manifest is the one read
-        assertFalse(Manifest.permission.INTERNET in requested)
     }
 }

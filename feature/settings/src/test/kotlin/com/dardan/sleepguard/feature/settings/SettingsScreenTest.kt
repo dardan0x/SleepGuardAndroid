@@ -34,7 +34,9 @@ class SettingsScreenTest {
     val compose = createComposeRule()
 
     private val calls = mutableListOf<String>()
-    private val actions = SettingsActions(
+    private val actions = actionsWith(onOpenDebugConfig = null)
+
+    private fun actionsWith(onOpenDebugConfig: (() -> Unit)?) = SettingsActions(
         onSensitivitySelected = { calls += "sensitivity $it" },
         onSleepTalkingChanged = { calls += "sleep talking $it" },
         onLimitStorageChanged = { calls += "limit storage $it" },
@@ -48,10 +50,11 @@ class SettingsScreenTest {
         onBriefingChanged = { calls += "briefing $it" },
         onDeleteAllRequested = { calls += "delete all?" },
         onAlertConfirmed = { calls += "confirmed" },
-        onAlertDismissed = { calls += "dismissed" }
+        onAlertDismissed = { calls += "dismissed" },
+        onOpenDebugConfig = onOpenDebugConfig
     )
 
-    private fun show(state: SettingsUiState) = compose.setContent {
+    private fun show(state: SettingsUiState, actions: SettingsActions = this.actions) = compose.setContent {
         SleepGuardTheme(SleepGuardPalette) { SettingsScreen(state, "1.2.3", actions) }
     }
 
@@ -85,6 +88,27 @@ class SettingsScreenTest {
         compose.onNodeWithText("PROFILE").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Profile").performScrollTo().performClick()
         assertEquals(listOf("profile"), calls)
+    }
+
+    @Test
+    fun `the briefing's switch goes when remote config has no briefing`() {
+        show(loaded().copy(hasBriefing = false))
+        compose.onNodeWithText("Profile").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Daily Sleep Briefing").assertDoesNotExist()
+    }
+
+    @Test
+    fun `without Debug Config from the app, there is no row for it`() {
+        show(loaded())
+        compose.onNodeWithText("1.2.3").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Debug Config").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Debug Config, given by the app, opens from About`() {
+        show(loaded(), actionsWith(onOpenDebugConfig = { calls += "debug config" }))
+        compose.onNodeWithText("Debug Config").performScrollTo().performClick()
+        assertEquals(listOf("debug config"), calls)
     }
 
     @Test

@@ -72,7 +72,8 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
                 hasCompletedProfile = true,
                 profilePromptDismissCount = 2,
                 briefingEnabled = false,
-                lastBriefingShown = Instant.ofEpochMilli(1_700_000_000_000)
+                lastBriefingShown = Instant.ofEpochMilli(1_700_000_000_000),
+                lastSoftUpdatePromptVersion = "1.5.0"
             )
         }
         val stored = dataStore.data.first()
@@ -88,5 +89,6 @@ class DataStorePreferencesStoreTest : PreferencesStoreContract() {
         assertEquals(2, stored[intPreferencesKey("profilePromptDismissCount")])
         assertEquals(false, stored[booleanPreferencesKey("briefingEnabled")])
         assertEquals(1_700_000_000_000, stored[longPreferencesKey("lastBriefingShownDate")])
+        assertEquals("1.5.0", stored[stringPreferencesKey("lastSoftUpdatePromptVersion")])
     }
 }

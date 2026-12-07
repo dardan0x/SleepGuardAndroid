@@ -14,9 +14,9 @@ sealed interface AppRoute {
     /** Every tab's starting stack: this route's for its tab, the others at their roots. */
     fun stacks(): Map<Tab, List<NavKey>> = Tab.entries.associateWith { if (it == tab) backStack() else listOf(it.root) }
 
-    /** The start tab at its root. */
+    /** Statistics at its root; the first tab shown instead when remote config hides Statistics. */
     data object Home : AppRoute {
-        override val tab = Tab.START
+        override val tab = Tab.STATISTICS
 
         override fun backStack(): List<NavKey> = listOf(tab.root)
     }

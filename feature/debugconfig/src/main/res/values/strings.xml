@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only; iOS's DebugConfigView, whose text is not localized either. -->
+<resources>
+    <string name="debug_config_title" translatable="false">Debug Config</string>
+    <string name="debug_config_flags" translatable="false">Feature Flags</string>
+    <string name="debug_config_tabs" translatable="false">Tabs</string>
+    <string name="debug_config_learn" translatable="false">Learn</string>
+    <string name="debug_config_learn_visible" translatable="false">Visible</string>
+    <string name="debug_config_learn_url" translatable="false">URL</string>
+    <string name="debug_config_apply" translatable="false">Apply</string>
+    <string name="debug_config_order" translatable="false">Order: %1$d</string>
+    <string name="debug_config_minus" translatable="false">−</string>
+    <string name="debug_config_plus" translatable="false">+</string>
+    <string name="debug_config_order_down" translatable="false">Order down</string>
+    <string name="debug_config_order_up" translatable="false">Order up</string>
+    <string name="debug_config_update_gate" translatable="false">Update Gate</string>
+    <string name="debug_config_update_gate_hint" translatable="false">This build is %1$s. Minimum %2$s, recommended %3$s. Mock values are 99.0.0, and last until the app process ends.</string>
+    <string name="debug_config_mock_recommended" translatable="false">Mock Soft Update</string>
+    <string name="debug_config_mock_required" translatable="false">Mock Hard Update</string>
+    <string name="debug_config_clear_update_gate" translatable="false">Clear Update Gate</string>
+    <string name="debug_config_reset" translatable="false">Reset All Overrides</string>
+    <string name="debug_config_error" translatable="false">The override couldn\'t be saved.</string>
+    <string name="debug_config_retry" translatable="false">Try Again</string>
+</resources>

@@ -2,7 +2,7 @@
 
 > Updated by the AI after every task. This is the source of truth for project state.
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 ---
 
@@ -12,11 +12,11 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Field | Value |
 |-------|-------|
-| Feature | F16 — Polish pass |
-| Task | — (F16 done) |
-| Branch | `feature/f16-polish` (pushed) |
+| Feature | F17 — Remote config |
+| Task | — (F17 done) |
+| Branch | `feature/f17-remote-config` (pushed) |
 | Step | `awaiting-github-merge` |
-| Next action | Owner merges `feature/f16-polish` into `main` on GitHub; then choose the next feature |
+| Next action | Owner merges `feature/f17-remote-config` into `main` on GitHub; then choose the next feature |
 
 ---
 
@@ -24,14 +24,14 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 
 | Metric | Count |
 |--------|-------|
-| Features (tracked) | 17 |
-| Done | 17 |
+| Features (tracked) | 18 |
+| Done | 18 |
 | In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
-| Total Tasks | 28 |
-| Tasks Done | 28 |
+| Total Tasks | 32 |
+| Tasks Done | 32 |
 | Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
@@ -60,6 +60,7 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
 | F15 | Learn, morning briefing, report and sharing | P1 | Done | 4/4 | ██████████ 100% | [tracker](trackers/f15-learn-briefing-report.md) |
 | F16 | Polish pass | P2 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f16-polish.md) |
+| F17 | Remote config | P1 | Done | 4/4 | ██████████ 100% | [tracker](trackers/f17-remote-config.md) |
 
 ## Activity Log
 
@@ -67,6 +68,16 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-07 | F17-T4 | Completed | Debug Config (debug builds): flags, tabs, Learn kept until Reset All; iOS's update gate mocks for the process; overrides apply after the night hold; `:feature:debugconfig` linked only in debug, and `check` fails if a release build's R8 mapping names it or the store; `assemble check` green (902 tests); emulator: both gate screens seen, overrides kept across a restart, the mocked gate not. F17 done, waiting for the GitHub merge |
+| 2026-12-07 | F17-T4 | Started | Branch `feature/f17/t4-debug-config` |
+| 2026-12-07 | F17-T3 | Completed | iOS's version comparison in the domain (tested; iOS has none); `:feature:update`: required screen and recommended prompt with iOS's text, Not Now once per version (`lastSoftUpdatePromptVersion`); Update Now opens the Play Store page; never over a night; `assemble check` green (867 tests); emulator: no gate at the project's 0.0.0 thresholds |
+| 2026-12-07 | F17-T3 | Started | Branch `feature/f17/t3-update-gate` |
+| 2026-12-07 | F17-T2 | Completed | `heldWhile` freezes remote config through a night (iOS's `holdRemoteUpdates`); `sleepBriefing` off hides the briefing and its Settings switch; `notifications` off drops onboarding's Notifications page; other flags read only (owner's scope, although iOS gates seven); `assemble check` green (842 tests); emulator: SleepGuard with the project's flags, nothing hidden |
+| 2026-12-07 | F17-T2 | Started | Branch `feature/f17/t2-feature-flags` |
+| 2026-12-07 | F17-T1 | Completed | Domain `AppConfig` and `AppConfigSource` port (iOS's tab ordering ported with its tests), fake and contract; `:adapter:remoteconfig` (iOS's decoding, Firebase source, built-in fallback); tabs and the Learn page from remote config, refreshed on every return to the front; navigator handles hidden tabs; manifest test pins the permissions; SleepGuard's `google-services.json` (project `sleepguard-a7ca0`), Lite on built-in values by the owner's choice; `assemble check` green (834 tests); emulator: a real fetch moved Learn last and set its page |
+| 2026-12-06 | F17-T1 | Started | Branch `feature/f17/t1-remote-config` |
+| 2026-12-06 | F17 | Started | Feature branch `feature/f17-remote-config`; owner: Firebase Remote Config as iOS (same keys), both brands, all four parameter groups, flags gate what iOS gates today, a debug screen, build before the Firebase files exist; four tasks |
+| 2026-12-06 | F16 | Merged | Pull request #17 |
 | 2026-12-06 | F16-T1 | Completed | Every screen at font scale 2.0 and 360 × 640 dp, both brands: 16 layout faults fixed (theme line height, score ring, tab bar, week strip, Calendar, night detail, prestart, bedside clock, Settings value rows, 48 dp targets, briefing stat card) and the picker's deleted-recording bug; layout tests under native graphics, each failing before its fix; `assemble check` green (792 tests). No full TalkBack walk on a device. F16 done, waiting for the GitHub merge |
 | 2026-12-06 | F16-T1 | Started | Branch `feature/f16/t1-audit` |
 | 2026-12-06 | F16 | Started | Feature branch `feature/f16-polish`; owner chose a polish pass: large text, small screen, TalkBack, cosmetic faults; one task |
@@ -161,6 +172,10 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F17-T4 | Debug Config screen (debug builds) | 2026-12-07 | 1 sitting |
+| F17-T3 | Update gate | 2026-12-07 | 1 sitting |
+| F17-T2 | Feature flags, held through a night | 2026-12-07 | 1 sitting |
+| F17-T1 | Remote config and the Learn tab | 2026-12-07 | 2 sittings |
 | F16-T1 | Layout and accessibility audit, with fixes | 2026-12-06 | 1 sitting |
 | F15-T4 | Learn tab | 2026-12-06 | 1 sitting |
 | F15-T3 | Morning briefing | 2026-12-06 | 1 sitting |

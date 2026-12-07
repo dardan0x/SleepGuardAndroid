@@ -36,7 +36,9 @@ public data class SleepPreferences(
     /** The morning briefing opens once per new night. */
     val briefingEnabled: Boolean = true,
     /** When the morning briefing was last closed (it shows once per new night). */
-    val lastBriefingShown: Instant? = null
+    val lastBriefingShown: Instant? = null,
+    /** The recommended version whose update prompt was put off: it doesn't come back for that version. */
+    val lastSoftUpdatePromptVersion: String? = null
 ) {
     init {
         require(recordingDelayMinutes in RecordingDelay.options) { "A delay is one of the options" }
