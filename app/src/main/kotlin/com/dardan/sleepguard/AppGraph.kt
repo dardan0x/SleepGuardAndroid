@@ -1,5 +1,8 @@
 package com.dardan.sleepguard
 
+import com.dardan.sleepguard.core.domain.config.AppConfig
+import com.dardan.sleepguard.core.domain.config.FeatureFlag
+import com.dardan.sleepguard.core.domain.config.heldWhile
 import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.model.NightEventId
@@ -37,6 +40,8 @@ import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 /**
  * The composition root: the one place that builds use cases and ViewModels
@@ -77,6 +82,11 @@ class AppGraph(
             preferences = infrastructure.preferences,
             sounds = infrastructure.sounds
         )
+    }
+
+    /** Remote config as the app uses it: held from a night's start to its end (iOS's `holdRemoteUpdates`). */
+    val config: Flow<AppConfig> by lazy {
+        infrastructure.config.observe().heldWhile(nightRecorder.state.map { it != NightRecorder.State.Idle })
     }
 
     /** Keeps the clips within the storage limits; `Application` runs it on [applicationScope]. */
@@ -121,8 +131,13 @@ class AppGraph(
     fun lastSevenNightsViewModel(): LastSevenNightsViewModel =
         LastSevenNightsViewModel(infrastructure.nights, clock.zone)
 
-    fun settingsViewModel(): SettingsViewModel =
-        SettingsViewModel(infrastructure.preferences, infrastructure.nights, deleteNights, infrastructure.health)
+    fun settingsViewModel(): SettingsViewModel = SettingsViewModel(
+        infrastructure.preferences,
+        infrastructure.nights,
+        deleteNights,
+        infrastructure.health,
+        config
+    )
 
     fun profileEditorViewModel(): ProfileEditorViewModel =
         ProfileEditorViewModel(infrastructure.profiles, infrastructure.preferences)
@@ -132,14 +147,19 @@ class AppGraph(
         infrastructure.profiles,
         infrastructure.lifestyleLogs,
         infrastructure.preferences,
+        config,
         clock
     )
 
-    /** Health where the brand has Health Connect; Notifications where it is a permission. */
-    fun onboardingViewModel(): OnboardingViewModel = OnboardingViewModel(
+    /**
+     * Health where the brand has Health Connect; Notifications where it is a permission and
+     * [config] has notifications ([FeatureFlag.NOTIFICATIONS]).
+     */
+    fun onboardingViewModel(config: AppConfig): OnboardingViewModel = OnboardingViewModel(
         OnboardingPages(
             hasHealth = infrastructure.health != null,
-            hasNotifications = OnboardingPage.NOTIFICATIONS in NightPermissions.onboarding,
+            hasNotifications = OnboardingPage.NOTIFICATIONS in NightPermissions.onboarding &&
+                config.isEnabled(FeatureFlag.NOTIFICATIONS),
             hasBattery = true
         ),
         infrastructure.preferences,

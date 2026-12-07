@@ -3,6 +3,8 @@ package com.dardan.sleepguard.feature.briefing
 import com.dardan.sleepguard.core.domain.briefing.BriefingTrend
 import com.dardan.sleepguard.core.domain.briefing.LifestyleChip
 import com.dardan.sleepguard.core.domain.briefing.LifestyleLog
+import com.dardan.sleepguard.core.domain.config.AppConfig
+import com.dardan.sleepguard.core.domain.config.FeatureFlag
 import com.dardan.sleepguard.core.domain.model.Night
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.testing.FakeLifestyleLogStore
@@ -21,6 +23,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.toJavaDuration
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
 import org.junit.Test
 
@@ -34,13 +37,14 @@ class BriefingViewModelTest {
 
     private val preferences = FakePreferencesStore()
     private val logs = FakeLifestyleLogStore()
+    private val config = MutableStateFlow(AppConfig.defaults(learn = null))
 
     /** A night that started [daysAfter] days after `Sample.start` (2001-01-01 23:00 UTC). */
     private fun nightOn(daysAfter: Int): Night =
         Sample.night(hours = 8.0, start = Sample.start.plus((daysAfter * 24).hours.toJavaDuration()))
 
     private fun briefing(vararg nights: Night) =
-        BriefingViewModel(FakeNightRepository(nights.toList()), FakeProfileStore(), logs, preferences, clock)
+        BriefingViewModel(FakeNightRepository(nights.toList()), FakeProfileStore(), logs, preferences, config, clock)
 
     @Test
     fun `a new night opens the briefing about it`() {
@@ -56,6 +60,12 @@ class BriefingViewModelTest {
         assertEquals(BriefingUiState.Hidden, briefing(nightOn(1)).uiState.value)
         preferences.current.value = SleepPreferences(briefingEnabled = false)
         assertEquals(BriefingUiState.Hidden, briefing(nightOn(1)).uiState.value)
+    }
+
+    @Test
+    fun `nothing opens while remote config turns the briefing off`() {
+        config.value = config.value.copy(flags = mapOf(FeatureFlag.SLEEP_BRIEFING to false))
+        assertEquals(BriefingUiState.Hidden, briefing(nightOn(0), nightOn(1)).uiState.value)
     }
 
     @Test

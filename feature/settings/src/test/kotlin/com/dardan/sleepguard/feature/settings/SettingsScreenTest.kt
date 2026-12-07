@@ -88,6 +88,13 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun `the briefing's switch goes when remote config has no briefing`() {
+        show(loaded().copy(hasBriefing = false))
+        compose.onNodeWithText("Profile").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Daily Sleep Briefing").assertDoesNotExist()
+    }
+
+    @Test
     fun `a limit that is off hides its value`() {
         show(loaded(SleepPreferences(limitStorage = false, limitDays = false)))
         compose.onNodeWithText("Max Size").assertDoesNotExist()
