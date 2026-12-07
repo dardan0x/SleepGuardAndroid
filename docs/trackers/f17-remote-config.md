@@ -4,13 +4,13 @@
 
 | Field | Value |
 |-------|-------|
-| **Status** | In Progress |
+| **Status** | Done |
 | **Priority** | P1 |
 | **Version** | V1.0 |
 | **Blocked By** | — |
 | **Started** | 2026-12-06 |
-| **Completed** | — |
-| **Feature Doc** | — |
+| **Completed** | 2026-12-07 |
+| **Feature Doc** | [f17-remote-config.md](../features/f17-remote-config.md) |
 
 ## Summary
 
@@ -23,7 +23,7 @@ Firebase Remote Config, with iOS's keys and schema (`feature_flags`, `tabs`, `fe
 | F17-T1 | Remote config and the Learn tab | Data + UI | Done | F16 | :core:domain, :core:testing, :adapter:remoteconfig, :app, :feature:learn | 2026-12-06 | 2026-12-07 |
 | F17-T2 | Feature flags, held through a night | UI | Done | F17-T1 | :core:domain, :app, :feature:briefing, :feature:settings | 2026-12-07 | 2026-12-07 |
 | F17-T3 | Update gate | UI | Done | F17-T1 | :core:domain, :adapter:persistence, :feature:update, :app | 2026-12-07 | 2026-12-07 |
-| F17-T4 | Debug Config screen (debug builds) | UI | In Progress | F17-T1 | :app, new feature | — | — |
+| F17-T4 | Debug Config screen (debug builds) | UI | Done | F17-T1 | :core:domain, :core:testing, :adapter:persistence, :feature:debugconfig, :feature:settings, :app | 2026-12-07 | 2026-12-07 |
 
 ## Task Details
 
@@ -104,9 +104,29 @@ Firebase Remote Config, with iOS's keys and schema (`feature_flags`, `tabs`, `fe
 
 ### F17-T4 — Debug Config screen
 
+| Field | Value |
+|-------|-------|
+| Arch Ref | `docs/architecture/presentation-layer.md`, `brands.md`, `security-and-privacy.md` |
+| Status | Done |
+| Started | 2026-12-07 |
+| Completed | 2026-12-07 |
+
 **Acceptance Criteria:**
-- [ ] Debug builds only: Settings → Debug Config flips flags, tabs and Learn locally; overrides kept until "Reset All Overrides", ahead of remote values
-- [ ] Release builds don't contain it (checked)
+- [x] Debug builds only: Settings → Debug Config flips flags, tabs and Learn locally; overrides kept until "Reset All Overrides", ahead of remote values
+- [x] iOS's update gate mocks (soft and hard, 99.0.0) and Clear; kept only for the process, as on iOS
+- [x] Release builds don't contain it (checked): `check` fails if R8's mapping for a release build names `:feature:debugconfig` or the override store
+- [x] Every brand variant assembles; `./gradlew check` green; emulator checked
+
+**Prompt Used:**
+"continue" → built and verified; owner: "go on" (2026-12-07).
+
+**Notes:**
+- Domain `ConfigOverrides` (applied over remote values) and port `ConfigOverrideStore`, with fake and contract; `DataStoreConfigOverrideStore` in `:adapter:persistence` (`config-overrides.preferences_pb`; the update gate in memory).
+- `AppGraph.config` applies overrides after the night hold, so they apply during a night, as on iOS.
+- `:feature:debugconfig` is `debugImplementation`; `app/src/debug/DebugConfig.kt` wires it, `app/src/release/DebugConfig.kt` shows nothing (SampleNights' pattern). Settings shows the row only when the app has an override store.
+- Unit tests run only for debug builds (AGP 9 default), hence the mapping check rather than a release unit test; it was seen to fail with a class that does ship.
+- Text not localized, as on iOS's panel (`translatable="false"`). iOS's Diagnostics (Crashlytics test crash) left out: Android has no Crashlytics.
+- Emulator (SleepGuard debug): the sheet over Settings; Mock Soft Update showed T3's prompt and Not Now hid it; Mock Hard Update showed the required screen; after a restart the gate was gone and a flag override still held; Reset All emptied the store. Seen after the emulator run and fixed: a disabled Reset All kept its red colour (now the button's colour); checked by the screen test's semantics, not seen again on the emulator.
 
 ## Notes
 - Owner (2026-12-06): Firebase as iOS (same project and keys); all four parameter groups; both brands; flags gate what iOS gates today; a debug screen; build before the `google-services.json` files exist.

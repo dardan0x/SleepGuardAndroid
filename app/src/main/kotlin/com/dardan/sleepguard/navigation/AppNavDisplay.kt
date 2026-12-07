@@ -16,6 +16,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.dardan.sleepguard.AppGraph
 import com.dardan.sleepguard.BuildConfig
+import com.dardan.sleepguard.DebugConfig
 import com.dardan.sleepguard.R
 import com.dardan.sleepguard.core.domain.model.NightEventId
 import com.dardan.sleepguard.core.domain.model.NightId
@@ -106,9 +107,11 @@ fun AppNavDisplay(
                 healthAccess = graph.brand.health?.requestAccess,
                 onOpenSystemSettings = onOpenSettings,
                 onOpenBatterySettings = onOpenBatterySettings,
-                onOpenProfile = { navigator.push(ProfileKey) }
+                onOpenProfile = { navigator.push(ProfileKey) },
+                onOpenDebugConfig = graph.infrastructure.configOverrides?.let { { navigator.push(DebugConfigKey) } }
             )
         }
+        entry<DebugConfigKey>(metadata = BottomSheetSceneStrategy.bottomSheet()) { DebugConfig.Screen(graph) }
         entry<ProfileKey>(metadata = BottomSheetSceneStrategy.bottomSheet()) {
             ProfileEditorRoute(viewModel { graph.profileEditorViewModel() }, onClose = navigator::back)
         }

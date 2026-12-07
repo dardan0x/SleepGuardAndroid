@@ -39,6 +39,10 @@ data object PrestartKey : NavKey
 @Serializable
 data object ProfileKey : NavKey
 
+/** Debug Config, over Settings; debug builds only (release shows nothing for it, and never opens it). */
+@Serializable
+data object DebugConfigKey : NavKey
+
 /** The player sheet, over the night detail: the row's event it starts on. */
 @Serializable
 data class PlayerKey(val nightId: String, val eventId: String) : NavKey

@@ -13,6 +13,7 @@ import com.dardan.sleepguard.core.domain.port.AudioCapture
 import com.dardan.sleepguard.core.domain.port.ClipFileStore
 import com.dardan.sleepguard.core.domain.port.ClipPlayer
 import com.dardan.sleepguard.core.domain.port.ClipWaveformSource
+import com.dardan.sleepguard.core.domain.port.ConfigOverrideStore
 import com.dardan.sleepguard.core.domain.port.HealthStore
 import com.dardan.sleepguard.core.domain.port.LifestyleLogStore
 import com.dardan.sleepguard.core.domain.port.NightReportWriter
@@ -51,7 +52,9 @@ class Infrastructure(
     /** Reports and clips to the share sheet, from the folders the adapters write. */
     val sharing: FileSharing,
     /** Remote configuration (ADR 0017): Firebase where the brand has its file, else the built-in values. */
-    val config: AppConfigSource
+    val config: AppConfigSource,
+    /** Debug Config's local overrides: debug builds only; `null` in release, which has no such screen. */
+    val configOverrides: ConfigOverrideStore?
 ) {
     companion object {
         fun production(context: Context, brand: BrandConfiguration): Infrastructure {
@@ -85,7 +88,9 @@ class Infrastructure(
                     defaults = AppConfig.defaults(brand.learn),
                     // iOS: every foreground fetches in debug builds, at most hourly in release.
                     minimumFetchInterval = if (BuildConfig.DEBUG) Duration.ZERO else 1.hours
-                ).config
+                ).config,
+                // A constant: R8 drops the store from release builds (checked by `check`).
+                configOverrides = if (BuildConfig.DEBUG) persistence.configOverrides else null
             )
         }
     }

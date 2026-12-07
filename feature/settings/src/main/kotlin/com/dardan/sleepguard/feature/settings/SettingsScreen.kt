@@ -45,7 +45,9 @@ internal class SettingsActions(
     val onBriefingChanged: (Boolean) -> Unit,
     val onDeleteAllRequested: () -> Unit,
     val onAlertConfirmed: () -> Unit,
-    val onAlertDismissed: () -> Unit
+    val onAlertDismissed: () -> Unit,
+    /** Debug builds only: the Debug Config screen; `null` hides its row. */
+    val onOpenDebugConfig: (() -> Unit)? = null
 )
 
 /** The settings, section by section (iOS's order), or loading; and the alert that is due. */
@@ -89,6 +91,9 @@ internal fun SettingsScreen(state: SettingsUiState, version: String, actions: Se
                         version,
                         SleepGuardTheme.palette.textTertiary
                     )
+                    actions.onOpenDebugConfig?.let {
+                        SettingsLinkRow(stringResource(R.string.settings_debug_config), it)
+                    }
                 }
             }
         }

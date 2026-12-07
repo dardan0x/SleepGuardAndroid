@@ -1,6 +1,7 @@
 package com.dardan.sleepguard
 
 import com.dardan.sleepguard.core.domain.config.AppConfig
+import com.dardan.sleepguard.core.domain.config.ConfigOverrides
 import com.dardan.sleepguard.core.domain.config.FeatureFlag
 import com.dardan.sleepguard.core.domain.config.heldWhile
 import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
@@ -42,6 +43,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
 /**
@@ -85,9 +89,18 @@ class AppGraph(
         )
     }
 
-    /** Remote config as the app uses it: held from a night's start to its end (iOS's `holdRemoteUpdates`). */
+    /**
+     * Remote config as the app uses it: held from a night's start to its end (iOS's `holdRemoteUpdates`),
+     * then Debug Config's overrides, which apply even during a night, as on iOS.
+     */
     val config: Flow<AppConfig> by lazy {
-        infrastructure.config.observe().heldWhile(nightRecorder.state.map { it != NightRecorder.State.Idle })
+        val remote = infrastructure.config.observe().heldWhile(
+            nightRecorder.state.map {
+                it != NightRecorder.State.Idle
+            }
+        )
+        val overrides = infrastructure.configOverrides?.observe() ?: flowOf(ConfigOverrides.NONE)
+        combine(remote, overrides) { config, overridden -> overridden.applyTo(config) }.distinctUntilChanged()
     }
 
     /** Keeps the clips within the storage limits; `Application` runs it on [applicationScope]. */

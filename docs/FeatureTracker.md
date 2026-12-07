@@ -13,10 +13,10 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Field | Value |
 |-------|-------|
 | Feature | F17 — Remote config |
-| Task | F17-T4 — Debug Config screen |
-| Branch | `feature/f17/t4-debug-config` (local, off `feature/f17-remote-config`) |
-| Step | `building` |
-| Next action | Build F17-T4: debug-only Config screen (overrides for flags, tabs, Learn and, for checking the gate, the update thresholds), then verify and hand over |
+| Task | — (F17 done) |
+| Branch | `feature/f17-remote-config` (pushed) |
+| Step | `awaiting-github-merge` |
+| Next action | Owner merges `feature/f17-remote-config` into `main` on GitHub; then choose the next feature |
 
 ---
 
@@ -25,18 +25,18 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | Metric | Count |
 |--------|-------|
 | Features (tracked) | 18 |
-| Done | 17 |
-| In Progress | 1 |
+| Done | 18 |
+| In Progress | 0 |
 | Backlog | 0 |
 | Blocked | 0 |
 | — | — |
 | Total Tasks | 32 |
-| Tasks Done | 31 |
-| Tasks In Progress | 1 |
+| Tasks Done | 32 |
+| Tasks In Progress | 0 |
 | Tasks Blocked | 0 |
 | Tasks Backlog | 0 |
 | — | — |
-| **Progress** | **97%** |
+| **Progress** | **100%** |
 
 
 ## Features
@@ -60,7 +60,7 @@ _Rewritten at every step (`CODING_WORKFLOW.md`, "Session start, and continue"). 
 | F14 | Snore Interrupter | P1 | Done | 2/2 | ██████████ 100% | [tracker](trackers/f14-snore-interrupter.md) |
 | F15 | Learn, morning briefing, report and sharing | P1 | Done | 4/4 | ██████████ 100% | [tracker](trackers/f15-learn-briefing-report.md) |
 | F16 | Polish pass | P2 | Done | 1/1 | ██████████ 100% | [tracker](trackers/f16-polish.md) |
-| F17 | Remote config | P1 | In Progress | 3/4 | ████████░░ 75% | [tracker](trackers/f17-remote-config.md) |
+| F17 | Remote config | P1 | Done | 4/4 | ██████████ 100% | [tracker](trackers/f17-remote-config.md) |
 
 ## Activity Log
 
@@ -68,6 +68,7 @@ _Most recent first. The AI appends here after every task._
 
 | Date | Task | Action | Notes |
 |------|------|--------|-------|
+| 2026-12-07 | F17-T4 | Completed | Debug Config (debug builds): flags, tabs, Learn kept until Reset All; iOS's update gate mocks for the process; overrides apply after the night hold; `:feature:debugconfig` linked only in debug, and `check` fails if a release build's R8 mapping names it or the store; `assemble check` green (902 tests); emulator: both gate screens seen, overrides kept across a restart, the mocked gate not. F17 done, waiting for the GitHub merge |
 | 2026-12-07 | F17-T4 | Started | Branch `feature/f17/t4-debug-config` |
 | 2026-12-07 | F17-T3 | Completed | iOS's version comparison in the domain (tested; iOS has none); `:feature:update`: required screen and recommended prompt with iOS's text, Not Now once per version (`lastSoftUpdatePromptVersion`); Update Now opens the Play Store page; never over a night; `assemble check` green (867 tests); emulator: no gate at the project's 0.0.0 thresholds |
 | 2026-12-07 | F17-T3 | Started | Branch `feature/f17/t3-update-gate` |
@@ -154,7 +155,6 @@ _Most recent first. The AI appends here after every task._
 
 | Task | Feature | Started | Assignee |
 |------|---------|---------|----------|
-| F17-T4 | F17 | 2026-12-07 | AI |
 
 ## Blocked
 
@@ -172,6 +172,7 @@ _Unblocked tasks in priority order. The AI updates this after every task._
 
 | Task | Feature | Completed | Duration |
 |------|---------|-----------|----------|
+| F17-T4 | Debug Config screen (debug builds) | 2026-12-07 | 1 sitting |
 | F17-T3 | Update gate | 2026-12-07 | 1 sitting |
 | F17-T2 | Feature flags, held through a night | 2026-12-07 | 1 sitting |
 | F17-T1 | Remote config and the Learn tab | 2026-12-07 | 2 sittings |
