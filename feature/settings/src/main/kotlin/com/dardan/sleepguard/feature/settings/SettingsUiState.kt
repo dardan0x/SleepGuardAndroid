@@ -13,7 +13,9 @@ public data class SettingsUiState(
     val access: SettingsAccess? = null,
     val alert: SettingsAlert? = null,
     val hasHealth: Boolean = false,
-    val askingHealth: HealthSetting? = null
+    val askingHealth: HealthSetting? = null,
+    /** The morning briefing's switch shows (remote config). */
+    val hasBriefing: Boolean = true
 ) {
     public sealed interface Content {
         public data object Loading : Content

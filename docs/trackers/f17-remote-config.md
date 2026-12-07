@@ -21,8 +21,8 @@ Firebase Remote Config, with iOS's keys and schema (`feature_flags`, `tabs`, `fe
 | ID | Task | Type | Status | Depends On | Module | Started | Completed |
 |----|------|------|--------|------------|--------|---------|-----------|
 | F17-T1 | Remote config and the Learn tab | Data + UI | Done | F16 | :core:domain, :core:testing, :adapter:remoteconfig, :app, :feature:learn | 2026-12-06 | 2026-12-07 |
-| F17-T2 | Feature flags, held through a night | UI | In Progress | F17-T1 | :app, :feature:* | — | — |
-| F17-T3 | Update gate | UI | Backlog | F17-T1 | :core:domain, :app, new feature | — | — |
+| F17-T2 | Feature flags, held through a night | UI | Done | F17-T1 | :core:domain, :app, :feature:briefing, :feature:settings | 2026-12-07 | 2026-12-07 |
+| F17-T3 | Update gate | UI | In Progress | F17-T1 | :core:domain, :app, new feature | — | — |
 | F17-T4 | Debug Config screen (debug builds) | UI | Backlog | F17-T1 | :app, new feature | — | — |
 
 ## Task Details
@@ -60,9 +60,24 @@ Firebase Remote Config, with iOS's keys and schema (`feature_flags`, `tabs`, `fe
 
 ### F17-T2 — Feature flags, held through a night
 
+| Field | Value |
+|-------|-------|
+| Arch Ref | `docs/architecture/presentation-layer.md`, `concurrency.md` |
+| Status | Done |
+| Started | 2026-12-07 |
+| Completed | 2026-12-07 |
+
 **Acceptance Criteria:**
-- [ ] `feature_flags` hides what iOS hides today: `sleepBriefing` (the briefing) and `notifications` (Android's notification ask); every other flag is read and changes nothing yet (owner, 2026-12-06)
-- [ ] Remote values are held from a night's start to its end (iOS's `holdRemoteUpdates`): a flag never changes partway through
+- [x] `sleepBriefing` off: no morning briefing, and no briefing switch in Settings (iOS's `BriefingController` and Settings)
+- [x] `notifications` off: onboarding has no Notifications page; the prestart still asks before a night, which needs the recording notification (owner, 2026-12-07)
+- [x] Every other flag is read and changes nothing yet (owner, 2026-12-07: only these two, although iOS also gates `soothingMelody`, `sleepTalkingDetection`, `pdfReport`, `enhancedSleepTracking`, `healthSync` and `watchApp`)
+- [x] Remote values are held from a night's start to its end (iOS's `holdRemoteUpdates`): a flag never changes partway through
+- [x] Every brand variant assembles; `./gradlew check` green; emulator checked
+
+**Prompt Used:**
+"continue" → scope asked (iOS gates seven flags, the plan named two): owner chose the two, and `notifications` hides onboarding's Notifications page; built and verified; owner: "go on for t2" (2026-12-07).
+
+**Notes:** The hold is `heldWhile` in the domain (tested on flows); `AppGraph.config` applies it with the recorder's state, a one-line wiring not tested end to end (that needs a night started in a test). Flags off were tested in unit and Compose tests; on the emulator the project's flags are all on, so only "nothing changes" was seen.
 
 ### F17-T3 — Update gate
 

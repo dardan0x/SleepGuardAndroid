@@ -32,6 +32,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import com.dardan.sleepguard.core.designsystem.SleepGuardTheme
+import com.dardan.sleepguard.core.domain.config.AppConfig
 import com.dardan.sleepguard.core.domain.recording.NightRecorder
 import com.dardan.sleepguard.feature.briefing.BriefingRoute
 import com.dardan.sleepguard.feature.onboarding.OnboardingFinish
@@ -76,7 +77,7 @@ class MainActivity : ComponentActivity() {
                 }
                 val selected = rememberSaveable { mutableStateOf(start.tab) }
                 val navigator = remember { AppNavigator(stacks, selected, mutableStateOf(Tab.entries)) }
-                val config by remember { graph.infrastructure.config.observe() }.collectAsStateWithLifecycle(null)
+                val config by remember { graph.config }.collectAsStateWithLifecycle(null)
                 // The tabs wait for the config, as they wait for the onboarding flag: nothing flashes by.
                 var configured by remember { mutableStateOf(false) }
                 LaunchedEffect(config) {
@@ -102,7 +103,7 @@ class MainActivity : ComponentActivity() {
                 if (!idle) {
                     RecordingFlow(night, graph)
                 } else if (onboarded != true || !configured) {
-                    Onboarding(graph, shows = onboarded == false) { how ->
+                    Onboarding(graph, config.takeIf { onboarded == false }) { how ->
                         if (how == OnboardingFinish.START_RECORDING) navigator.open(AppRoute.StartRecording)
                         onboarded = true
                     }
@@ -160,13 +161,16 @@ class MainActivity : ComponentActivity() {
         startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
     }
 
-    /** Onboarding when it [shows]; otherwise (the flag still being read) the bare background, so nothing flashes by. */
+    /**
+     * Onboarding, its pages as [config] has them; without one (the flag or the config still being
+     * read, or onboarding done) the bare background, so nothing flashes by.
+     */
     @Composable
-    private fun Onboarding(graph: AppGraph, shows: Boolean, onFinished: (OnboardingFinish) -> Unit) {
+    private fun Onboarding(graph: AppGraph, config: AppConfig?, onFinished: (OnboardingFinish) -> Unit) {
         Box(Modifier.fillMaxSize().background(SleepGuardTheme.palette.bgPrimary).safeDrawingPadding()) {
-            if (shows) {
+            if (config != null) {
                 OnboardingRoute(
-                    viewModel { graph.onboardingViewModel() },
+                    viewModel { graph.onboardingViewModel(config) },
                     appName = stringResource(R.string.app_name),
                     permissions = NightPermissions.onboarding,
                     healthAccess = graph.brand.health?.requestAccess,
