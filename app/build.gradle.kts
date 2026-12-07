@@ -52,6 +52,28 @@ googleServices {
         com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy.WARN
 }
 
+// Debug Config never ships: R8's mapping for each release build lists every class in its APK, and
+// must name none of Debug Config's screen or its override store. Part of `check`.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        val mapping = variant.artifacts.get(com.android.build.api.artifact.SingleArtifact.OBFUSCATION_MAPPING_FILE)
+        val variantName = variant.name
+        val checkRelease = tasks.register("check${variantName.replaceFirstChar(Char::uppercase)}HasNoDebugConfig") {
+            inputs.file(mapping)
+            doLast {
+                // A class entry is a line of its own, unindented: "original.Name -> a:".
+                val debugOnly = Regex(
+                    "^com\\.dardan\\.sleepguard\\.(feature\\.debugconfig\\." +
+                        "|adapter\\.persistence\\.datastore\\.(DataStoreConfigOverrideStore|ConfigOverridesCodec))\\S* ->"
+                )
+                val found = mapping.get().asFile.readLines().filter { debugOnly.containsMatchIn(it) }
+                check(found.isEmpty()) { "$variantName contains Debug Config, which is for debug builds only: $found" }
+            }
+        }
+        tasks.named("check") { dependsOn(checkRelease) }
+    }
+}
+
 dependencies {
     implementation(projects.core.domain)
     implementation(projects.core.designsystem)
@@ -73,6 +95,8 @@ dependencies {
     implementation(projects.feature.learn)
     implementation(projects.feature.update)
     implementation(projects.feature.onboarding)
+    // Debug Config (iOS's DebugConfigView): never in a release build.
+    debugImplementation(projects.feature.debugconfig)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

@@ -3,12 +3,14 @@ package com.dardan.sleepguard
 import com.dardan.sleepguard.core.domain.config.AppConfig
 import com.dardan.sleepguard.core.domain.interrupter.InterrupterSounds
 import com.dardan.sleepguard.core.domain.port.AppConfigSource
+import com.dardan.sleepguard.core.domain.port.ConfigOverrideStore
 import com.dardan.sleepguard.core.domain.settings.SleepPreferences
 import com.dardan.sleepguard.core.testing.FakeAppConfigSource
 import com.dardan.sleepguard.core.testing.FakeAudioCapture
 import com.dardan.sleepguard.core.testing.FakeClipFileStore
 import com.dardan.sleepguard.core.testing.FakeClipPlayer
 import com.dardan.sleepguard.core.testing.FakeClipWaveformSource
+import com.dardan.sleepguard.core.testing.FakeConfigOverrideStore
 import com.dardan.sleepguard.core.testing.FakeCustomMelodyStore
 import com.dardan.sleepguard.core.testing.FakeHealthStore
 import com.dardan.sleepguard.core.testing.FakeLifestyleLogStore
@@ -23,12 +25,14 @@ import com.dardan.sleepguard.platform.FileSharing
 import java.io.File
 
 /**
- * Every port as an in-memory fake, charging; onboarding already finished unless [onboarded] is
- * false; a health store and the Snore Interrupter's sounds when this brand has them.
+ * Every port as an in-memory fake (Debug Config's overrides too: unit tests run the debug build);
+ * charging; onboarding already finished unless [onboarded] is false; a health store and the Snore
+ * Interrupter's sounds when this brand has them.
  */
 fun fakeInfrastructure(
     onboarded: Boolean = true,
-    config: AppConfigSource = FakeAppConfigSource(AppConfig.defaults(Brand.configuration.learn))
+    config: AppConfigSource = FakeAppConfigSource(AppConfig.defaults(Brand.configuration.learn)),
+    configOverrides: ConfigOverrideStore? = FakeConfigOverrideStore()
 ): Infrastructure = Infrastructure(
     FakeNightRepository(),
     FakeClipFileStore(),
@@ -46,7 +50,8 @@ fun fakeInfrastructure(
     },
     reports = FakeNightReportWriter(),
     sharing = FileSharing(reports = File("reports"), clips = File("clips")),
-    config = config
+    config = config,
+    configOverrides = configOverrides
 )
 
 /**
