@@ -43,10 +43,10 @@ Start a night, put the phone on the nightstand, and it listens. In the morning y
 
 ### Brands
 
-| Brand | Application id | Theme | Health Connect | Snore Interrupter |
-|---|---|---|:---:|:---:|
-| **SleepGuard** | `com.dardan.sleepguard` | SleepGuard's black and blue | ✓ | ✓ |
-| **SleepGuard Lite** | `com.dardan.sleepguard.lite` | Teal | – | – |
+| Brand | Theme | Health Connect | Snore Interrupter |
+|---|---|:---:|:---:|
+| **SleepGuard** | SleepGuard's black and blue | ✓ | ✓ |
+| **SleepGuard Lite** | Teal | – | – |
 
 A brand is one product flavor and one folder, `app/src/<brand>/`. Its `BrandConfiguration` has no default values, so a brand that misses a field doesn't compile. A brand without a capability passes `null` and **doesn't link its adapter**: Lite contains no Health Connect code and none of the Interrupter's sounds. There is no `if (brand == …)` anywhere.
 
